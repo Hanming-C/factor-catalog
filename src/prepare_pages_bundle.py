@@ -53,7 +53,8 @@ DIRS = ("digests", "skills", "factor-library", "docs")
 SITE_DIRS = {"site/factor-db": "factor-db", "site/src": "src"}
 # 一并入包的生成脚本（GitHub 上备份源码，桌面丢了也能重建两版页面）
 SRC_SCRIPTS = ("build_factor_db_snapshot.py", "build_factor_db_site.py",
-               "build_factor_distributions.py", "prepare_pages_bundle.py")
+               "build_factor_distributions.py", "qa_formula_overview.py",
+               "prepare_pages_bundle.py")
 # 发布的目录（保留在仓库根的文件）
 ROOT_FILES = ("README.md",)
 
