@@ -140,6 +140,18 @@ h2 span{font-weight:400;color:var(--mut);font-size:12px}
 .impl b{color:var(--fg);font-weight:600;margin-right:7px}
 .impl .mono{background:none;border:none;padding:0;color:var(--mut)}
 .nomath{color:var(--mut);font-size:13px;padding:2px 0}
+.calcexpr{margin-top:13px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card-soft)}
+.ce-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;
+ border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.copybtn{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:7px;
+ padding:3px 10px;font:inherit;font-size:12px;cursor:pointer;transition:.16s}
+.copybtn:hover{border-color:var(--acc);color:var(--fg)}
+pre.code{margin:0;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;
+ line-height:1.7;white-space:pre-wrap;word-break:break-word;color:var(--fg)}
+.legend{margin-top:13px;font-size:12px;color:var(--mut)}
+.legend summary{cursor:pointer;color:var(--acc);font-size:12.5px}
+.legend .row{margin-top:7px;line-height:1.75}
+.legend b{color:var(--fg);font-weight:600;margin-right:6px}
 .metrics,.dist{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:9px}
 .metric{background:var(--card-soft);border:1px solid var(--line);border-radius:11px;padding:9px 11px;transition:.16s}
 .metric:hover{border-color:var(--acc);transform:translateY(-1px)}
@@ -192,7 +204,7 @@ footer b{color:var(--fg)}
 <script>
 const D = JSON.parse(document.getElementById('data').textContent);
 const TIERS = D.trust.tier_order, TD = D.trust.tier_definitions, TC = D.trust.tier_counts;
-const FACTORS = D.factors, MATH = D.math || {}, DIST = D.dist || {};
+const FACTORS = D.factors, MATH = D.math || {}, DIST = D.dist || {}, LEGEND = D.calc_legend || {};
 const esc = s => (s==null?'':String(s)).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uniq = a => [...new Set(a.filter(Boolean))];
 const fmt = v => { if(v==null||v===''||isNaN(v)) return '—'; const a=Math.abs(v);
@@ -323,7 +335,13 @@ function show(id){
   const fsec = `<section class="card"><h2>公式<span>LaTeX · MathJax 显示样式排版</span></h2>
     ${math ? `<div class="formula">${math}</div>` : `<div class="nomath">无闭式公式：${esc(f.formula_note||'模型/流程型因子，方法见定义与计算逻辑。')}</div>`}
     ${f.formula_impl?`<div class="impl"><b>实现表达式</b><span class="mono">${esc(f.formula_impl)}</span></div>`:''}
-    ${f.formula_note&&math?`<div class="impl"><b>说明</b><span>${esc(f.formula_note)}</span></div>`:''}</section>`;
+    ${f.formula_note&&math?`<div class="impl"><b>说明</b><span>${esc(f.formula_note)}</span></div>`:''}
+    ${f.calc_expr?`<div class="calcexpr">
+      <div class="ce-head"><span>计算表达式 · 函数式口径（可直接交给 agent 重算）</span>
+        <button class="copybtn" data-copy="${encodeURIComponent(fidOf(f)+' = '+f.calc_expr)}">复制</button></div>
+      <pre class="code">${esc(fidOf(f)+' = '+f.calc_expr)}</pre></div>`:''}
+    ${Object.keys(LEGEND).length?`<details class="legend"><summary>记号说明（变量 / 函数 / 说明）</summary>
+      ${Object.entries(LEGEND).map(([k,v])=>`<div class="row"><b>${esc(k)}</b>${esc(v)}</div>`).join('')}</details>`:''}</section>`;
   document.getElementById('detail').innerHTML = `
   <section class="card"><div class="hero">
     <div>${badge(f.trust_tier)}</div>
@@ -346,6 +364,11 @@ function show(id){
   ${f.cautions?`<section class="card"><h2>注意事项<span>A 股实施</span></h2><div>${esc(f.cautions)}</div></section>`:''}
   ${(f.source_refs||[]).length?`<section class="card"><h2>来源</h2><div class="ev">${f.source_refs.map(r=>`<span class="tag">${esc(r)}</span>`).join('')}</div></section>`:''}
   ${f.next_step?`<section class="card"><h2>下一步</h2><div>${esc(f.next_step)}</div></section>`:''}`;
+  document.getElementById('detail').querySelectorAll('.copybtn').forEach(b=>b.onclick=()=>{
+    const t=decodeURIComponent(b.dataset.copy||'');
+    if(navigator.clipboard) navigator.clipboard.writeText(t);
+    b.textContent='已复制'; setTimeout(()=>{b.textContent='复制';},1200);
+  });
   document.getElementById('detail').scrollIntoView({block:'nearest'});
 }
 

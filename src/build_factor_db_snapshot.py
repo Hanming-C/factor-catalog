@@ -34,6 +34,7 @@ LIB = QR / "factor-library"
 OUT = QR / "site" / "factor-db" / "data"
 FORMULAS = OUT / "formulas.json"          # 真公式（LaTeX）+ 实现表达式 + 无闭式说明
 DEFINITIONS = OUT / "definitions.json"    # 简短文字定义（定义栏只显示这段，不含公式）
+CALC = OUT / "calc_exprs.json"            # 计算表达式（函数式，供 AI agent 直接照着重算）+ 记号说明
 NS = "HM"                      # 因子 ID 命名空间：HM:<因子ID>
 
 # 与老师 factor_db/trust.py 对齐的分级定义（照抄口径，颜色沿用）
@@ -90,6 +91,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     formulas = json.loads(FORMULAS.read_text(encoding="utf-8")) if FORMULAS.exists() else {}
     defs = json.loads(DEFINITIONS.read_text(encoding="utf-8")) if DEFINITIONS.exists() else {}
+    calc = json.loads(CALC.read_text(encoding="utf-8")) if CALC.exists() else {}
     dic = load(LIB / "因子字典.csv")
     lib = {r["因子ID"]: r for r in load(LIB / "A股中低频因子库.csv")}
     val = {r["因子ID"]: r for r in load(LIB / "validation_summary.csv")}
@@ -133,6 +135,7 @@ def main() -> None:
             "formula_expr": formula,
             "formula_latex": (formulas.get(fid) or {}).get("latex", ""),
             "formula_impl": (formulas.get(fid) or {}).get("impl", formula),
+            "calc_expr": (calc.get(fid) or "").strip(),
             "formula_note": (formulas.get(fid) or {}).get("note", ""),
             "logic_notes": " · ".join(x for x in [pit, (f"ICIR 口径：{icir_basis}" if icir_basis else "")] if x),
             "application": application,
@@ -158,7 +161,7 @@ def main() -> None:
         factors.append(rec)
         dictionary.append({k: rec[k] for k in (
             "factor_id", "name_cn", "name_en", "category", "subcategory", "data_source", "frequency",
-            "coverage", "history_start",            "definition", "formula_expr", "formula_latex", "formula_impl",
+            "coverage", "history_start",            "definition", "formula_expr", "formula_latex", "formula_impl", "calc_expr",
             "application", "cautions", "trust_tier", "icir_tier", "priority")})
 
     by_source: dict[str, int] = {}
@@ -182,6 +185,7 @@ def main() -> None:
                   "by_source": {}, "note": ("口径与老师 factor_db/trust.py 对齐；我们的验证器为 8 门，"
                                             "与九道闸门（G2 闸门4—12）的缺口见 gate_map/missing_gates。")},
         "gate_map": GATE_MAP, "missing_gates": MISSING_GATES,
+        "calc_legend": calc.get("_legend", {}),
         "factors": factors, "dictionary": dictionary,
     }
     (OUT / "factors.json").write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
