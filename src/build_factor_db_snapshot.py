@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """生成「A股因子库目录 · 因子字典」的数据快照 `factors.json` + 数据字典。
 
-收录口径（2026-12-11 与老师沟通后定）：**多多益善**——文献/研报只要给出因子定义与
+收录口径（2026-12-11 定）：**多多益善**——文献/研报只要给出因子定义与
 IC / IR 值即可入库，**不走验证器**；因此**不输出三色、门禁、失败门、复现状态**，
 trust_tier 一律「未评级」。分类按**因子变化周期**（源自主表更新频率，不推断）。
 
@@ -22,6 +22,7 @@ from __future__ import annotations
 import csv
 import json
 import os
+import re
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -32,6 +33,68 @@ FORMULAS = OUT / "formulas.json"          # 真公式（LaTeX）+ 实现表达�
 DEFINITIONS = OUT / "definitions.json"    # 简短文字定义（定义栏只显示这段，不含公式）
 CALC = OUT / "calc_exprs.json"            # 计算表达式（函数式，供 AI agent 直接照着重算）+ 记号说明
 NS = "HM"                      # 因子 ID 命名空间：HM:<因子ID>
+LIT = Path(os.path.expanduser("~/Desktop/factor-lit/literature.json"))   # 文献库（取已存档原文 PDF）
+LIT_SITE = "https://hanming-c.github.io/factor-lit"
+LIB_CSV_URL = "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"[\s\-—·:：,，。()（）《》【】]", "", (s or "").lower())
+
+
+def load_lit_entries() -> list[dict]:
+    if not LIT.exists():
+        return []
+    try:
+        return json.loads(LIT.read_text(encoding="utf-8")).get("entries", [])
+    except Exception:
+        return []
+
+
+def match_archive(src_text: str, entries: list[dict]):
+    """按报告名 / arXiv·SSRN 编号，在文献库里找已存档的原文 PDF。"""
+    titles = re.findall(r"《([^》]+)》", src_text or "")
+    ax = re.findall(r"arXiv:(\d+\.\d+)", src_text or "")
+    ssrn = re.findall(r"SSRN\s*(\d+)", src_text or "")
+    names = re.findall(r"([A-Z][a-z]+ [A-Z][a-z]+)", src_text or "")
+    best = None
+    for e in entries:
+        blob = _norm(" ".join([e.get("title", ""), e.get("series", ""), e.get("institution", ""),
+                               e.get("id", ""), (e.get("summary") or "")[:400]]))
+        fblob = _norm(e.get("file") or "")
+        sc = 0
+        for t in titles:
+            if len(t) >= 4 and _norm(t)[:12] in blob:
+                sc += 3
+            if len(t) >= 4 and _norm(t)[:10] in fblob:
+                sc += 3
+        for a in ax:
+            if a in blob:
+                sc += 4
+        for s in ssrn:
+            if s in blob:
+                sc += 4
+        for n in names:
+            if n and n in (e.get("authors") or ""):
+                sc += 4
+        if sc >= 3 and (best is None or sc > best[0]):
+            best = (sc, e)
+    return best[1] if best else None
+
+
+def resolve_links(src_text: str, src_url: str, entries: list[dict]) -> list[dict]:
+    """每个因子的可点来源：原文外链 / 文献库存档 PDF / 本库出处。"""
+    out: list[dict] = []
+    if src_url:
+        out.append({"kind": "原文", "label": "原文链接", "url": src_url})
+    e = match_archive(src_text, entries) if entries else None
+    if e and e.get("file_published"):
+        label = e.get("series") or e.get("title") or e.get("id")
+        out.append({"kind": "存档", "label": "文献库存档 PDF · " + str(label),
+                    "url": LIT_SITE + "/" + str(e["file_published"])})
+    if not out or src_text.startswith("库内既有") or src_text.startswith("deterministic_validation"):
+        out.append({"kind": "本库", "label": "本库因子库 CSV（该因子所在主表）", "url": LIB_CSV_URL})
+    return out
 
 # 因子变化周期：从主表「推荐更新/调仓频率」抽出"更新/计算频率"部分归类（不做推断，原文没写的记「未标注」）
 CYCLE_MAP = {
@@ -60,6 +123,7 @@ def main() -> None:
     dic = load(LIB / "因子字典.csv")
     lib = {r["因子ID"]: r for r in load(LIB / "A股中低频因子库.csv")}
     val = {r["因子ID"]: r for r in load(LIB / "validation_summary.csv")}
+    lit_entries = load_lit_entries()
 
     factors, dictionary = [], []
     for d in dic:
@@ -78,6 +142,8 @@ def main() -> None:
         refs = [x for x in [(m.get("文献/报告来源") or "").strip(), (d.get("source") or "").strip(),
                             (d.get("link") or "").strip()] if x]
         measured = bool(d.get("icir") or v.get("rank_ic_10d"))
+        src_text = (d.get("source") or "").strip()
+        links = resolve_links(src_text, (d.get("link") or "").strip(), lit_entries)
 
         rec = {
             "factor_id": f"{NS}:{fid}",
@@ -116,6 +182,7 @@ def main() -> None:
                 "evidence": d.get("evidence"),
             }.items() if v2 not in (None, "", [])},
             "source_refs": sorted(set(refs)),
+            "source_links": links,
             "src_type": (d.get("src_type") or "").strip(),
         }
         factors.append(rec)
@@ -124,6 +191,10 @@ def main() -> None:
             "coverage", "history_start",            "definition", "formula_expr", "formula_latex", "formula_impl", "calc_expr",
             "application", "cautions", "cycle", "cycle_bucket", "frequency_raw",
             "trust_tier", "priority")})
+        by_kind = {l["kind"]: l["url"] for l in links}
+        dictionary[-1].update({"link_original": by_kind.get("原文", ""),
+                               "link_archive": by_kind.get("存档", ""),
+                               "link_local": by_kind.get("本库", "")})
 
     by_source: dict[str, int] = {}
     for r in factors:
@@ -137,8 +208,8 @@ def main() -> None:
         "generated_at": now,
         "mode": "static-snapshot",
         "note": ("自有因子字典快照：收录口径为「多多益善」，只要文献/研报给出因子定义与 IC / IR 值即可入库，"
-                 "不走验证器，因此不输出三色/门禁/分级字段；字段与分类口径对齐老师的 A股因子库目录，"
-                 "分类按因子变化周期。我们未向老师库提交任何数据。"),
+                 "不走验证器，因此不输出三色/门禁/分级字段；字段为自有一套（因子 ID / 名称 / 大类·子类 / 数据来源 / "
+                 "频率·覆盖 / 样本起始 / 定义 / 公式 / 逻辑 / 应用 / 注意 / 来源与原文链接），分类按因子变化周期。"),
         "stats": {"total_factors": len(factors), "by_source": by_source, "by_category": cat},
         "calc_legend": calc.get("_legend", {}),
         "factors": factors, "dictionary": dictionary,

@@ -20,7 +20,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日计算；月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:AMPLITUDE_20",
@@ -43,7 +46,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日计算；月调仓",
   "trust_tier": "未评级",
-  "priority": "B"
+  "priority": "B",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:MAXRET_20",
@@ -66,7 +72,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日更新；周/月调仓",
   "trust_tier": "未评级",
-  "priority": "B"
+  "priority": "B",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:TURNOVER_CHANGE",
@@ -89,7 +98,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日更新；周/月调仓",
   "trust_tier": "未评级",
-  "priority": "B"
+  "priority": "B",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:VOL_20",
@@ -112,7 +124,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日更新；周/月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:VOL_60",
@@ -135,7 +150,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日更新；周/月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:TURNOVER_20",
@@ -158,7 +176,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日更新；周/月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:TURNOVER_VOL_60",
@@ -181,7 +202,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日更新；周/月调仓",
   "trust_tier": "未评级",
-  "priority": "C"
+  "priority": "C",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:BETA_252",
@@ -204,7 +228,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:SIZE_FLOAT",
@@ -227,7 +254,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日计算；月/周调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:MOM_12_1",
@@ -250,7 +280,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日计算；周/月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:REV_3M",
@@ -273,7 +306,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日计算；月调仓",
   "trust_tier": "未评级",
-  "priority": "B"
+  "priority": "B",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:AMIHUD_20",
@@ -296,7 +332,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日更新；周/月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:INTRADAY_REV_20",
@@ -319,7 +358,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日计算；周/月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:NRET_20",
@@ -342,7 +384,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日计算；月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:REV_1M",
@@ -365,7 +410,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日计算；周/月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:SHADOW_RATIO_20",
@@ -388,7 +436,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日计算；月调仓",
   "trust_tier": "未评级",
-  "priority": "B"
+  "priority": "B",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:KPLUS_20",
@@ -411,7 +462,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日计算；月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:MOM_6_1",
@@ -434,7 +488,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日计算；周/月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:PLUS_20",
@@ -457,7 +514,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日计算；周/月调仓",
   "trust_tier": "未评级",
-  "priority": "B"
+  "priority": "B",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:综合量价因子（16个高频量价合成）",
@@ -480,7 +540,10 @@
   "cycle_bucket": "未标注",
   "frequency_raw": "",
   "trust_tier": "未评级",
-  "priority": "中"
+  "priority": "中",
+  "link_original": "https://finance.sina.com.cn/roll/2026-12-01/doc-inkarnqf2924307.shtml",
+  "link_archive": "",
+  "link_local": ""
  },
  {
   "factor_id": "HM:产能周期文本因子",
@@ -503,7 +566,10 @@
   "cycle_bucket": "未标注",
   "frequency_raw": "",
   "trust_tier": "未评级",
-  "priority": "中"
+  "priority": "中",
+  "link_original": "https://finance.sina.com.cn/stock/stockzmt/2026-12-04/doc-inkaxhpq8738594.shtml",
+  "link_archive": "",
+  "link_local": ""
  },
  {
   "factor_id": "HM:研报文本复合因子",
@@ -526,7 +592,10 @@
   "cycle_bucket": "未标注",
   "frequency_raw": "",
   "trust_tier": "未评级",
-  "priority": "中"
+  "priority": "中",
+  "link_original": "https://finance.sina.com.cn/stock/stockzmt/2026-12-04/doc-inkaxhpq8738594.shtml",
+  "link_archive": "",
+  "link_local": ""
  },
  {
   "factor_id": "HM:深度学习全频段融合因子",
@@ -549,7 +618,10 @@
   "cycle_bucket": "未标注",
   "frequency_raw": "",
   "trust_tier": "未评级",
-  "priority": "高"
+  "priority": "高",
+  "link_original": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/849880898945/index.phtml",
+  "link_archive": "https://hanming-c.github.io/factor-lit/pdf/券商研报_华泰证券_金工量化投资周报_AI因子超额收益维持稳定_20261206.pdf",
+  "link_local": ""
  },
  {
   "factor_id": "HM:Score_v5 深度学习因子",
@@ -572,7 +644,10 @@
   "cycle_bucket": "未标注",
   "frequency_raw": "",
   "trust_tier": "未评级",
-  "priority": "中"
+  "priority": "中",
+  "link_original": "https://www.nxny.com/stype_1009/",
+  "link_archive": "https://hanming-c.github.io/factor-lit/pdf/券商研报_华源证券_深度学习因子周报_Score_v5_20261013.pdf",
+  "link_local": ""
  },
  {
   "factor_id": "HM:GAN_GRU 因子",
@@ -595,7 +670,10 @@
   "cycle_bucket": "未标注",
   "frequency_raw": "",
   "trust_tier": "未评级",
-  "priority": "中"
+  "priority": "中",
+  "link_original": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/849455026967/index.phtml",
+  "link_archive": "https://hanming-c.github.io/factor-lit/pdf/券商研报_西南证券_机器学习因子选股月报_2026年12月_20261201.pdf",
+  "link_local": ""
  },
  {
   "factor_id": "HM:因子状态切换/因子轮动",
@@ -618,7 +696,10 @@
   "cycle_bucket": "未标注",
   "frequency_raw": "",
   "trust_tier": "未评级",
-  "priority": "低"
+  "priority": "低",
+  "link_original": "https://www.vzkoo.com/read/123621152059000178f77ad1d27c.html",
+  "link_archive": "",
+  "link_local": ""
  },
  {
   "factor_id": "HM:结构化情绪因子（特征解释 vs 残差）",
@@ -641,7 +722,10 @@
   "cycle_bucket": "未标注",
   "frequency_raw": "",
   "trust_tier": "未评级",
-  "priority": "中"
+  "priority": "中",
+  "link_original": "https://arxiv.org/abs/2612.09376",
+  "link_archive": "https://hanming-c.github.io/factor-lit/pdf/Structural_Attention_and_Sentiment.pdf",
+  "link_local": ""
  },
  {
   "factor_id": "HM:VolSDEFactor 符号波动率因子",
@@ -664,7 +748,10 @@
   "cycle_bucket": "未标注",
   "frequency_raw": "",
   "trust_tier": "未评级",
-  "priority": "中"
+  "priority": "中",
+  "link_original": "https://arxiv.org/abs/2612.03947",
+  "link_archive": "",
+  "link_local": ""
  },
  {
   "factor_id": "HM:宏观新闻跳跃风险因子",
@@ -687,7 +774,10 @@
   "cycle_bucket": "未标注",
   "frequency_raw": "",
   "trust_tier": "未评级",
-  "priority": "低"
+  "priority": "低",
+  "link_original": "https://arxiv.org/abs/2604.13458",
+  "link_archive": "https://hanming-c.github.io/factor-lit/pdf/Interpretable_Systematic_Risk_around_the_Clock_v2_.pdf",
+  "link_local": ""
  },
  {
   "factor_id": "HM:同行相对现金盈利 PR-CP",
@@ -710,7 +800,10 @@
   "cycle_bucket": "未标注",
   "frequency_raw": "",
   "trust_tier": "未评级",
-  "priority": "高"
+  "priority": "高",
+  "link_original": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7734979",
+  "link_archive": "",
+  "link_local": ""
  },
  {
   "factor_id": "HM:预期特质波动率 Expected IVOL",
@@ -733,7 +826,10 @@
   "cycle_bucket": "未标注",
   "frequency_raw": "",
   "trust_tier": "未评级",
-  "priority": "中"
+  "priority": "中",
+  "link_original": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7731819",
+  "link_archive": "",
+  "link_local": ""
  },
  {
   "factor_id": "HM:债券信号股票因子",
@@ -756,7 +852,10 @@
   "cycle_bucket": "未标注",
   "frequency_raw": "",
   "trust_tier": "未评级",
-  "priority": "低"
+  "priority": "低",
+  "link_original": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7527218",
+  "link_archive": "",
+  "link_local": ""
  },
  {
   "factor_id": "HM:长期动量 MOM_24_1",
@@ -779,7 +878,10 @@
   "cycle_bucket": "未标注",
   "frequency_raw": "",
   "trust_tier": "未评级",
-  "priority": "高"
+  "priority": "高",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:总量净股票发行 NSI",
@@ -802,7 +904,10 @@
   "cycle_bucket": "未标注",
   "frequency_raw": "",
   "trust_tier": "未评级",
-  "priority": "低"
+  "priority": "低",
+  "link_original": "https://doi.org/10.1111/fire.70094",
+  "link_archive": "",
+  "link_local": ""
  },
  {
   "factor_id": "HM:BP",
@@ -825,7 +930,10 @@
   "cycle_bucket": "慢变（季频）",
   "frequency_raw": "季报更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:EP_TTM",
@@ -848,7 +956,10 @@
   "cycle_bucket": "慢变（季频）",
   "frequency_raw": "季报更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:SP_TTM",
@@ -871,7 +982,10 @@
   "cycle_bucket": "慢变（季频）",
   "frequency_raw": "季报更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:CFP_TTM",
@@ -894,7 +1008,10 @@
   "cycle_bucket": "慢变（季频）",
   "frequency_raw": "季报更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:DIVYIELD",
@@ -917,7 +1034,10 @@
   "cycle_bucket": "事件驱动",
   "frequency_raw": "事件更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:ROE_TTM",
@@ -940,7 +1060,10 @@
   "cycle_bucket": "慢变（季频）",
   "frequency_raw": "季报更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:ROA_TTM",
@@ -963,7 +1086,10 @@
   "cycle_bucket": "慢变（季频）",
   "frequency_raw": "季报更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:GPOA",
@@ -986,7 +1112,10 @@
   "cycle_bucket": "慢变（季频）",
   "frequency_raw": "季报更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:CFO_NI",
@@ -1009,7 +1138,10 @@
   "cycle_bucket": "慢变（季频）",
   "frequency_raw": "季报更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:ACCRUALS",
@@ -1032,7 +1164,10 @@
   "cycle_bucket": "慢变（季频）",
   "frequency_raw": "季报更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "B"
+  "priority": "B",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:LEV",
@@ -1055,7 +1190,10 @@
   "cycle_bucket": "慢变（季频）",
   "frequency_raw": "季报更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:REV_YOY",
@@ -1078,7 +1216,10 @@
   "cycle_bucket": "慢变（季频）",
   "frequency_raw": "季报更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:NP_YOY",
@@ -1101,7 +1242,10 @@
   "cycle_bucket": "慢变（季频）",
   "frequency_raw": "季报更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:ROE_DELTA_YOY",
@@ -1124,7 +1268,10 @@
   "cycle_bucket": "慢变（季频）",
   "frequency_raw": "季报更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "A"
+  "priority": "A",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:GROSSPROFIT_YOY",
@@ -1147,7 +1294,10 @@
   "cycle_bucket": "慢变（季频）",
   "frequency_raw": "季报更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "B"
+  "priority": "B",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:NP_ACCEL",
@@ -1170,7 +1320,10 @@
   "cycle_bucket": "慢变（季频）",
   "frequency_raw": "季报更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "B"
+  "priority": "B",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:SUE",
@@ -1193,7 +1346,10 @@
   "cycle_bucket": "事件驱动",
   "frequency_raw": "事件更新；周/月调仓",
   "trust_tier": "未评级",
-  "priority": "B"
+  "priority": "B",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:EPS_REV_3M",
@@ -1216,7 +1372,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日/周更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "B"
+  "priority": "B",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:ANALYST_UPDOWN_3M",
@@ -1239,7 +1398,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日/周更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "B"
+  "priority": "B",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:EST_DISPERSION",
@@ -1262,7 +1424,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日/周更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "C"
+  "priority": "C",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:TARGET_RETURN",
@@ -1285,7 +1450,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日/周更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "C"
+  "priority": "C",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:INDUSTRY_MOM_12_1",
@@ -1308,7 +1476,10 @@
   "cycle_bucket": "中变（月频）",
   "frequency_raw": "月计算；月调仓",
   "trust_tier": "未评级",
-  "priority": "B"
+  "priority": "B",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:IVOL_60",
@@ -1331,7 +1502,10 @@
   "cycle_bucket": "快变（日频）",
   "frequency_raw": "日/月更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "B"
+  "priority": "B",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:DIV_STABILITY",
@@ -1354,7 +1528,10 @@
   "cycle_bucket": "慢变（年度）",
   "frequency_raw": "年度/事件更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "B"
+  "priority": "B",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:FUND_HOLD_DELTA",
@@ -1377,7 +1554,10 @@
   "cycle_bucket": "慢变（季频）",
   "frequency_raw": "季/半年更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "B"
+  "priority": "B",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:PLEDGE_RATIO",
@@ -1400,7 +1580,10 @@
   "cycle_bucket": "事件驱动",
   "frequency_raw": "事件更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "C"
+  "priority": "C",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:PEAD_21",
@@ -1423,7 +1606,10 @@
   "cycle_bucket": "事件驱动",
   "frequency_raw": "事件驱动；周/月汇总",
   "trust_tier": "未评级",
-  "priority": "B"
+  "priority": "B",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  },
  {
   "factor_id": "HM:SHARECOUNT_CHANGE",
@@ -1446,6 +1632,9 @@
   "cycle_bucket": "慢变（季频）",
   "frequency_raw": "季报更新；月调仓",
   "trust_tier": "未评级",
-  "priority": "C"
+  "priority": "C",
+  "link_original": "",
+  "link_archive": "",
+  "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
  }
 ]

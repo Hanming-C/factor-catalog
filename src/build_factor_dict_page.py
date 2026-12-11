@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""生成「A股因子库目录 · 因子字典」单页 —— 版式照老师那一版做。
+"""生成「因子字典」单页（自有 A股中低频因子库目录）—— 深色数据平台版式。
 
-设计要点（对齐老师 Factor DB 的观感）：
+设计要点：
 - 顶栏：logo + 标题/副题 + 右侧一行统计（不再用一排 KPI 芯片）；
 - 左侧栏：搜索 + **分组筛选芯片**（因子变化周期 / 大类 / 来源，各带计数）+ 计数行 + **卡片式列表**（名称 / 因子ID / 小芯片）；
 - 右侧详情：标题行 + 属性卡网格（4 列）+ 「信任分级」徽标行 + 极简分区（小竖条 + 标题，无重卡片）
   + 公式框（数学公式 / 实现表达式 / 计算表达式 三行带左侧标签）+ 因子分布（平滑面积图 + 一行统计）；
 - 底部状态条：左边生成信息，右边数据字典下载 + 相关站点。
 
-规范不变：多多益善收录、不走验证器（**无红/黄/绿**）、分类按因子变化周期、字段口径照老师。
+规范：多多益善收录、不走验证器（**无红/黄/绿**）、分类按因子变化周期、每个因子给出可点来源链接。
 输入 site/factor-db/data/{factors.json,distributions.json}；输出 site/factor-db/index.html
 """
 from __future__ import annotations
@@ -54,7 +54,7 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A股因子库目录 · 因子字典</title>
+<title>因子字典 · 自有 A股中低频因子库</title>
 <style>
 :root{--bg:#0a1220;--panel:#0c1728;--card:#101b2f;--card2:#132036;--line:#1e2b47;--line2:#26365a;
  --fg:#e7edf9;--mut:#8b9cb8;--acc:#3b82f6;--acc2:#22d3ee;--chip:#16233d;--hover:#152741;
@@ -161,6 +161,14 @@ pre.code{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-s
 .tag{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:7px;
  padding:2px 8px;font-size:11.8px;color:var(--mut);margin:0 4px 4px 0}
 .empty{color:var(--mut);font-size:13px;padding:4px 0}
+.linklist{display:flex;flex-direction:column;gap:8px}
+.linklist a{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;
+ padding:9px 12px;background:var(--card);color:var(--fg);transition:.15s}
+.linklist a:hover{border-color:var(--acc);background:var(--hover)}
+.linklist a b{font-size:11.5px;color:var(--acc);border:1px solid var(--line);border-radius:6px;padding:1px 7px;
+ background:var(--card2);flex:0 0 auto;font-weight:600}
+.linklist a span{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.linklist a i{font-style:normal;color:var(--mut);font-size:11.5px;margin-left:auto;flex:0 0 auto}
 /* ---------- 底栏 ---------- */
 footer{margin:0 20px;border-top:1px solid var(--line);padding:12px 0 40px;color:var(--mut);font-size:12px;max-width:1320px}
 .fbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
@@ -183,8 +191,8 @@ footer{margin:0 20px;border-top:1px solid var(--line);padding:12px 0 40px;color:
 <header>
   <div class="logo">Σ</div>
   <div>
-    <div class="htitle">A股因子库目录</div>
-    <div class="hsub">因子字典 · 自有因子 · 多多益善收录（不走验证器）· 分类按因子变化周期</div>
+    <div class="htitle">因子字典</div>
+    <div class="hsub">自有 A股中低频因子 · 多多益善收录（有定义 + IC/IR 即收录）· 按因子变化周期分类</div>
   </div>
   <div class="hstats" id="hstats"></div>
   <div class="hbtns">
@@ -220,6 +228,7 @@ const fmt = v => { if(v==null||v===''||isNaN(v)) return '—'; const a=Math.abs(
   if(a===0) return '0'; if(a>=1e5||a<1e-3) return Number(v).toExponential(3);
   return a>=100 ? Number(v).toFixed(2) : Number(v).toFixed(4); };
 const fidOf = f => f.factor_id.split(':')[1];
+const host = u => { try { return new URL(u).host.replace(/^www\./,''); } catch(e) { return ''; } };
 const CYCLE_ORDER = D.cycle_order || [];
 const state = {cycle:'', cat:'', src:''};
 
@@ -249,8 +258,9 @@ function initHeader(){
     blk('核心文档', docs.core) + blk('每日扫描日报', docs.digests);
   document.getElementById('foot').innerHTML =
     `<b>收录口径</b>　本字典<b>多多益善</b>：文献/研报只要给出<b>因子定义 + IC / IR 值</b>即可直接收录，<b>不走验证器</b>，故页面上不出现红/黄/绿三色。` +
-    `<br><b>分类</b>　按<b>因子变化周期</b>分组（源自主表更新频率，不推断；原文未写的标"未标注"），同时保留老师式「大类 / 子类」。` +
-    `<br><b>字段</b>　对齐老师因子库目录：因子 ID（<span class="mono">HM:</span> 命名空间）· 名称 · 大类/子类 · 数据来源 · 频率/覆盖 · 样本起始 · 定义 · 公式 · 逻辑说明 · 应用 · 注意 · 来源证据。`;
+    `<br><b>分类</b>　按<b>因子变化周期</b>分组（源自主表更新频率，不推断；原文未写的标"未标注"），同时保留「大类 / 子类」维度。` +
+    `<br><b>字段</b>　因子 ID（<span class="mono">HM:</span> 命名空间）· 名称 · 大类/子类 · 数据来源 · 频率/覆盖 · 样本起始 · 定义 · 公式 · 逻辑说明 · 应用 · 注意 · 来源与原文链接。` +
+    `<br><b>来源</b>　每个因子的「来源与原文」区给出可点链接：原文外链（arXiv / SSRN / 研报页）· 文献库存档 PDF · 本库主表出处。`;
 }
 
 const LIMIT = 8;          // 每个筛选组默认先展示这么多，其余折叠
@@ -290,7 +300,8 @@ function matches(f){
   if(state.cat && f.category!==state.cat) return false;
   if(state.src && f.src_type!==state.src) return false;
   if(!q) return true;
-  return [f.factor_id,f.name_cn,f.definition,f.formula_expr,f.calc_expr,f.category,f.subcategory,f.application,f.data_source]
+  return [f.factor_id,f.name_cn,f.definition,f.formula_expr,f.calc_expr,f.category,f.subcategory,
+          f.application,f.data_source,(f.source_refs||[]).join(' '),(f.source_links||[]).map(l=>l.url+' '+l.label).join(' ')]
     .some(x=>(x||'').toLowerCase().includes(q));
 }
 
@@ -327,7 +338,7 @@ function render(){
 function densitySvg(d){
   const W=720,H=210,PL=16,PR=16,PT=18,PB=30;
   const bins=d.hist, edges=d.edges, iw=W-PL-PR, ih=H-PT-PB, bw=iw/bins.length;
-  // 三点滑动平均 → 平滑密度曲线（观感接近老师那版）
+  // 三点滑动平均 → 平滑密度曲线
   const sm = bins.map((c,i)=>{ const a=bins[i-1]??c, b=bins[i+1]??c; return (a+2*c+b)/4; });
   const smax = Math.max(...sm, 1);
   const pts = sm.map((c,i)=>[PL+i*bw+bw/2, PT+ih-ih*(c/smax)]);
@@ -364,6 +375,7 @@ function show(id){
   ];
   const d = DIST[fidOf(f)];
   const evTags = (f.source_refs||[]);
+  const srclinks = (f.source_links||[]);
   document.getElementById('detail').innerHTML = `
   <div class="dhead">
     <div>
@@ -371,8 +383,9 @@ function show(id){
       <div class="dsub">${esc(f.factor_id)}</div>
     </div>
     <div class="dbtns">
+      ${srclinks.filter(l=>l.kind==='原文').map(l=>`<a class="btn primary" href="${esc(l.url)}" target="_blank" rel="noopener">查看原文 ↗</a>`).join('')}
       <button class="btn" id="dlMeta">导出元数据 CSV</button>
-      ${f.calc_expr?`<button class="btn primary" id="copyExpr">复制计算表达式</button>`:''}
+      ${f.calc_expr?`<button class="btn" id="copyExpr">复制计算表达式</button>`:''}
     </div>
   </div>
   <div class="props">${props.map(([k,v])=>`<div class="prop"><div class="k">${esc(k)}</div><div class="v">${esc(v)||'—'}</div></div>`).join('')}</div>
@@ -416,8 +429,10 @@ function show(id){
 
   ${f.application?`<div class="sec"><h3>应用场景</h3><div class="txt">${esc(f.application)}</div></div>`:''}
   ${f.cautions?`<div class="sec"><h3>A股实施注意事项</h3><div class="txt">${esc(f.cautions)}</div></div>`:''}
-  ${(evTags.length||Object.keys(m).length)?`<div class="sec"><h3>来源证据<span class="hint">原文披露 / 本库实测</span></h3>
-    <div class="txt">${(m.icir||m.ic)?`ICIR ${esc(m.icir||'—')}　IC ${esc(m.ic||'—')}${m.icir_basis?`　（ICIR 口径：${esc(m.icir_basis)}）`:''}<br>`:''}${m.evidence?esc(m.evidence):''}</div>
+  ${(evTags.length||Object.keys(m).length||srclinks.length)?`<div class="sec"><h3>来源与原文<span class="hint">点击直达</span></h3>
+    ${srclinks.length?`<div class="linklist">${srclinks.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener"><b>${esc(l.kind)}</b><span>${esc(l.label)}</span><i>${esc(host(l.url))} ↗</i></a>`).join('')}</div>`
+      :`<div class="empty">该因子暂无外链（来源：${esc(evTags.join(' · ')||'—')}）</div>`}
+    <div class="txt" style="margin-top:10px">${(m.icir||m.ic)?`ICIR ${esc(m.icir||'—')}　IC ${esc(m.ic||'—')}${m.icir_basis?`　（ICIR 口径：${esc(m.icir_basis)}）`:''}<br>`:''}${m.evidence?esc(m.evidence):''}</div>
     ${evTags.length?`<div style="margin-top:8px">${evTags.map(r=>`<span class="tag">${esc(r)}</span>`).join('')}</div>`:''}
   </div>`:''}
   ${f.next_step?`<div class="sec"><h3>下一步</h3><div class="txt">${esc(f.next_step)}</div></div>`:''}`;
