@@ -1,10 +1,9 @@
 {
- "generated_at": "2026-12-11T16:07:21+08:00",
+ "generated_at": "2026-12-11T16:21:10+08:00",
  "mode": "static-snapshot",
- "note": "按老师因子库（factor-db-dashboard）字段口径生成的自有因子快照；分级严格照其 S/A/B/C/D 定义，S/A 为 0 是如实反映（未做官方真值比对与九道验真）。我们未向老师库提交任何数据。",
+ "note": "自有因子字典快照：收录口径为「多多益善」，只要文献/研报给出因子定义与 IC / IR 值即可入库，不走验证器，因此不输出三色/门禁/分级字段；字段与分类口径对齐老师的 A股因子库目录，分类按因子变化周期。我们未向老师库提交任何数据。",
  "stats": {
   "total_factors": 63,
-  "with_live_data": 0,
   "by_source": {
    "自有复现（真实A股）": 20,
    "券商研报": 8,
@@ -36,66 +35,6 @@
    "股东行为": 1
   }
  },
- "trust": {
-  "tier_definitions": {
-   "S": {
-    "label": "真值对照通过",
-    "color": "#8b5cf6",
-    "desc": "官方真值 CSV 逐因子比对通过（max_abs_diff≈0）。我们目前没有官方真值表，故为 0。"
-   },
-   "A": {
-    "label": "九道验真通过",
-    "color": "#10b981",
-    "desc": "G2 闸门4—12 全过（数据质量 / 可执行性 / IC 稳定性 bootstrap / 多重检验校正 DSR·FDR / OOS 留存≥70% / 成本韧性 / 风格中性 / 市场分段 / 冗余去重）。我们的验证器只有 8 门，未做多重检验校正与冗余去重，故暂不给 A。"
-   },
-   "B": {
-    "label": "真实数据已接入",
-    "color": "#3b82f6",
-    "desc": "因子值已在真实 A 股数据（沪深300 池 2020–2026）上产出并经 8 门验证器检验；尚未完成九道验真，可作研究输入、不构成投产依据。"
-   },
-   "C": {
-    "label": "未在真实数据上产出",
-    "color": "#f59e0b",
-    "desc": "仅有概念定义、缺数据源或未实现；老师此档原义为 mock 数据验证，我们无 mock 数据，故此档据实表示「未验证」。"
-   },
-   "D": {
-    "label": "验证未通过 / 淘汰",
-    "color": "#ef4444",
-    "desc": "已在真实数据上复现但未通过验证（IC 不显著 / 成本后为负 / 风格暴露过高等），保留记录用于反馈。"
-   }
-  },
-  "tier_order": [
-   "S",
-   "A",
-   "B",
-   "C",
-   "D"
-  ],
-  "tier_counts": {
-   "S": 0,
-   "A": 0,
-   "B": 0,
-   "C": 0,
-   "D": 0
-  },
-  "by_source": {},
-  "note": "口径与老师 factor_db/trust.py 对齐；我们的验证器为 8 门，与九道闸门（G2 闸门4—12）的缺口见 gate_map/missing_gates。"
- },
- "gate_map": {
-  "coverage": "数据质量",
-  "rank_ic": "IC 稳定性（我们未用 bootstrap）",
-  "oos_seal": "OOS 留存≥70%",
-  "style_r2": "风格中性",
-  "residual_ic": "冗余去重（近似）",
-  "cost_adjusted_return": "成本韧性",
-  "dd_vol_ratio": "风险调整（老师口径无直接对应）",
-  "parameter_perturbation": "可执行性/稳健性（近似）"
- },
- "missing_gates": [
-  "多重检验校正（DSR / FDR）",
-  "市场分段（牛熊/分段检验）",
-  "可执行性（涨跌停/停牌/ST/流动性逐项）"
- ],
  "calc_legend": {
   "变量": "close/open/high/low（复权价）· volume（成交量）· amount（成交额）· vwap · returns（日收益）· turn（换手率，小数）· cap（总市值）· float_cap（流通市值）· float_shares（流通股数）· index（基准指数）· adv{d}（d 日均成交额）· equity（归母净资产）· ta（总资产）· total_liab（总负债）· np_ttm/rev_ttm/cogs_ttm/cfo_ttm/rd_ttm/dividend（滚动 12 个月口径）· np_q/rev_q/gp_q/roe_q（单季）· eps_fy1（一致预期 EPS）· holders（股东户数）",
   "函数": "rank(x) 截面排名(0–1) · ts_rank(x,d) 时序分位 · delta(x,d)=x-delay(x,d) · delay(x,d) d 日前值 · ts_mean/ts_std/ts_max/ts_min/ts_sum/ts_median(x,d) 时序统计 · product(x,d) d 日连乘 · correlation(x,y,d) 滚动相关 · stddev(x,d) 滚动标准差 · covariance(x,y,d) · ols_slope(y,x,d)/ols_resid(y,x,d,d) 滚动 OLS · adv{d} · max/min/abs/log/sign/sqrt · zscore(x) · industry_mean(x,ind)/industry_median(x,peers) 行业口径 · neutralize(x,ind) 行业中性化 · avg(x,2) 期初期末均值",
@@ -129,7 +68,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "A",
    "next_step": "降换手/换 universe 复测：style_r2,residual_ic",
    "metrics": {
@@ -141,7 +79,7 @@
     "rank_ic_10d": "0.07052",
     "t_stat": "8.42",
     "dd_vol_ratio": "1.66",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[Detzel 2026-11-30 SSRN 7731819；库内 IVOL_60 补全]",
@@ -176,7 +114,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "B",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return",
    "metrics": {
@@ -188,7 +125,7 @@
     "rank_ic_10d": "0.07393",
     "t_stat": "7.99",
     "dd_vol_ratio": "1.91",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[方正证券 2026-11-29 综合量价；东吴 2026-12-03 影线讨论]",
@@ -223,7 +160,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "B",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return",
    "metrics": {
@@ -235,7 +171,7 @@
     "rank_ic_10d": "-0.05668",
     "t_stat": "-7.34",
     "dd_vol_ratio": "1.86",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[8]",
@@ -270,7 +206,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "B",
    "next_step": "降换手/换 universe 复测：residual_ic",
    "metrics": {
@@ -282,7 +217,7 @@
     "rank_ic_10d": "0.03412",
     "t_stat": "7.01",
     "dd_vol_ratio": "1.82",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[8][9]",
@@ -317,7 +252,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "A",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return",
    "metrics": {
@@ -329,7 +263,7 @@
     "rank_ic_10d": "-0.06238",
     "t_stat": "-6.80",
     "dd_vol_ratio": "1.81",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[5][8][9][10]",
@@ -364,7 +298,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "A",
    "next_step": "降换手/换 universe 复测：style_r2,cost_adjusted_return",
    "metrics": {
@@ -376,7 +309,7 @@
     "rank_ic_10d": "0.06815",
     "t_stat": "6.76",
     "dd_vol_ratio": "1.81",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[5][8][9][10]",
@@ -411,7 +344,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "A",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return",
    "metrics": {
@@ -423,7 +355,7 @@
     "rank_ic_10d": "0.04932",
     "t_stat": "5.31",
     "dd_vol_ratio": "2.16",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[5][8][10]",
@@ -458,7 +390,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "C",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return",
    "metrics": {
@@ -470,7 +401,7 @@
     "rank_ic_10d": "0.02063",
     "t_stat": "3.91",
     "dd_vol_ratio": "1.74",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[8]",
@@ -505,7 +436,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "A",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return",
    "metrics": {
@@ -517,7 +447,7 @@
     "rank_ic_10d": "0.04133",
     "t_stat": "3.71",
     "dd_vol_ratio": "2.03",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[8][10]",
@@ -552,7 +482,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "A",
    "next_step": "降换手/换 universe 复测：style_r2,residual_ic,cost_adjusted_return,parameter_perturbation",
    "metrics": {
@@ -564,7 +493,7 @@
     "rank_ic_10d": "-0.02273",
     "t_stat": "-3.63",
     "dd_vol_ratio": "1.70",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[5][8][10]",
@@ -599,7 +528,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "A",
    "next_step": "进入组合/跟踪监控",
    "metrics": {
@@ -611,7 +539,7 @@
     "rank_ic_10d": "0.02901",
     "t_stat": "3.40",
     "dd_vol_ratio": "1.47",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[5][7][8]",
@@ -646,7 +574,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "B",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return",
    "metrics": {
@@ -658,7 +585,7 @@
     "rank_ic_10d": "0.02365",
     "t_stat": "2.95",
     "dd_vol_ratio": "1.87",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[8][9]",
@@ -693,7 +620,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "A",
    "next_step": "降换手/换 universe 复测：cost_adjusted_return",
    "metrics": {
@@ -705,7 +631,7 @@
     "rank_ic_10d": "-0.01225",
     "t_stat": "-2.57",
     "dd_vol_ratio": "2.35",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[5][8][10]",
@@ -740,7 +666,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "A",
    "next_step": "降换手/换 universe 复测：cost_adjusted_return",
    "metrics": {
@@ -752,7 +677,7 @@
     "rank_ic_10d": "0.01701",
     "t_stat": "2.50",
     "dd_vol_ratio": "2.09",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[天风证券 2026-12-08 《因子选股双周报》]",
@@ -787,7 +712,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "A",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return,dd_vol_ratio",
    "metrics": {
@@ -799,7 +723,7 @@
     "rank_ic_10d": "-0.01100",
     "t_stat": "-2.43",
     "dd_vol_ratio": "3.42",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[东吴证券 2026-12-03 《PLUS的新K线》]",
@@ -834,7 +758,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "A",
    "next_step": "降换手/换 universe 复测：cost_adjusted_return",
    "metrics": {
@@ -846,7 +769,7 @@
     "rank_ic_10d": "0.01391",
     "t_stat": "1.92",
     "dd_vol_ratio": "1.79",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[8][9]",
@@ -881,7 +804,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "B",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return",
    "metrics": {
@@ -893,7 +815,7 @@
     "rank_ic_10d": "0.01295",
     "t_stat": "1.91",
     "dd_vol_ratio": "1.54",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[东吴证券 2026-12-03 《PLUS的新K线》]",
@@ -928,7 +850,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "A",
    "next_step": "降换手/换 universe 复测：rank_ic,cost_adjusted_return,parameter_perturbation",
    "metrics": {
@@ -940,7 +861,7 @@
     "rank_ic_10d": "-0.00370",
     "t_stat": "-0.63",
     "dd_vol_ratio": "2.75",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[东吴证券 2026-12-03 《技术分析拥抱选股因子(十七)：PLUS的新K线》]",
@@ -975,7 +896,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "A",
    "next_step": "降换手/换 universe 复测：rank_ic,cost_adjusted_return",
    "metrics": {
@@ -987,7 +907,7 @@
     "rank_ic_10d": "-0.00184",
     "t_stat": "-0.23",
     "dd_vol_ratio": "1.60",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[5][8][9]",
@@ -1022,7 +942,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "A",
    "priority": "B",
    "next_step": "降换手/换 universe 复测：rank_ic,residual_ic,cost_adjusted_return,parameter_perturbation",
    "metrics": {
@@ -1034,7 +953,7 @@
     "rank_ic_10d": "0.00123",
     "t_stat": "0.18",
     "dd_vol_ratio": "1.55",
-    "evidence": "实测（8门验证器）"
+    "evidence": "本库实测（真实A股面板 2020–2026）"
    },
    "source_refs": [
     "[东吴证券 2026-12-03 《PLUS的新K线》]",
@@ -1069,7 +988,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "B",
    "priority": "中",
    "next_step": "十分组多空42.34%、多头超额9.12%",
    "metrics": {
@@ -1111,7 +1029,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "B",
    "priority": "中",
    "next_step": "复现原文口径后按同一8门验证",
    "metrics": {
@@ -1153,7 +1070,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "B",
    "priority": "中",
    "next_step": "复现原文口径后按同一8门验证",
    "metrics": {
@@ -1195,7 +1111,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "高",
    "next_step": "回测年化超额28.05%，今年实盘12.51%，存在衰减",
    "metrics": {
@@ -1236,7 +1151,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "中",
    "next_step": "先按原文口径构造，再做IC分解与成本测试",
    "metrics": {
@@ -1277,7 +1191,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "中",
    "next_step": "先按原文口径构造，再做IC分解与成本测试",
    "metrics": {
@@ -1318,7 +1231,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "低",
    "next_step": "反弹周样本仅2个，证据弱",
    "metrics": {
@@ -1358,7 +1270,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "中",
    "next_step": "先按原文口径构造，再做IC分解与成本测试",
    "metrics": {
@@ -1399,7 +1310,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "中",
    "next_step": "先按原文口径构造，再做IC分解与成本测试",
    "metrics": {
@@ -1440,7 +1350,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "低",
    "next_step": "先按原文口径构造，再做IC分解与成本测试",
    "metrics": {
@@ -1481,7 +1390,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "高",
    "next_step": "单季度版 PR-CP-Q Sharpe 1.16；效果集中在低13F持仓大盘股",
    "metrics": {
@@ -1522,7 +1430,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "中",
    "next_step": "先按原文口径构造，再做IC分解与成本测试",
    "metrics": {
@@ -1563,7 +1470,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "低",
    "next_step": "先按原文口径构造，再做IC分解与成本测试",
    "metrics": {
@@ -1604,7 +1510,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "高",
    "next_step": "可直接下一轮实现验证；注意 train 段前两年样本不足（该期链接未取得，勿填错链）",
    "metrics": {
@@ -1644,7 +1549,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "低",
    "next_step": "先按原文口径构造，再做IC分解与成本测试",
    "metrics": {
@@ -1685,7 +1589,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "A",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -1725,7 +1628,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "A",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -1765,7 +1667,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "A",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -1805,7 +1706,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "A",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -1845,7 +1745,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "A",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -1885,7 +1784,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "A",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -1925,7 +1823,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "A",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -1965,7 +1862,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "A",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2005,7 +1901,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "A",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2045,7 +1940,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "B",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2085,7 +1979,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "A",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2125,7 +2018,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "A",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2165,7 +2057,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "A",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2205,7 +2096,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "A",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2245,7 +2135,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "B",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2285,7 +2174,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "B",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2325,7 +2213,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "B",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2365,7 +2252,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "B",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2405,7 +2291,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "B",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2445,7 +2330,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "C",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2485,7 +2369,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "C",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2525,7 +2408,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "B",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2565,7 +2447,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "B",
    "next_step": "接入三因子模型残差口径后复测；市场模型口径见 IVOL_60_MKT",
    "metrics": {
@@ -2605,7 +2486,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "B",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2645,7 +2525,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "B",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2685,7 +2564,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "C",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2725,7 +2603,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "B",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2765,7 +2642,6 @@
    "trust_evidence": [
     "多多益善收录（未走验证器）"
    ],
-   "icir_tier": "C",
    "priority": "C",
    "next_step": "接入财报/分析师/持仓数据源后计算",
    "metrics": {
@@ -2801,7 +2677,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日计算；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "A"
   },
   {
@@ -2825,7 +2700,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日计算；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "B"
   },
   {
@@ -2849,7 +2723,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日更新；周/月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "B"
   },
   {
@@ -2873,7 +2746,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日更新；周/月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "B"
   },
   {
@@ -2897,7 +2769,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日更新；周/月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "A"
   },
   {
@@ -2921,7 +2792,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日更新；周/月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "A"
   },
   {
@@ -2945,7 +2815,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日更新；周/月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "A"
   },
   {
@@ -2969,7 +2838,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日更新；周/月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "C"
   },
   {
@@ -2993,7 +2861,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "A"
   },
   {
@@ -3017,7 +2884,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日计算；月/周调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "A"
   },
   {
@@ -3041,7 +2907,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日计算；周/月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "A"
   },
   {
@@ -3065,7 +2930,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日计算；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "B"
   },
   {
@@ -3089,7 +2953,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日更新；周/月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "A"
   },
   {
@@ -3113,7 +2976,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日计算；周/月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "A"
   },
   {
@@ -3137,7 +2999,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日计算；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "A"
   },
   {
@@ -3161,7 +3022,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日计算；周/月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "A"
   },
   {
@@ -3185,7 +3045,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日计算；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "B"
   },
   {
@@ -3209,7 +3068,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日计算；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "A"
   },
   {
@@ -3233,7 +3091,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日计算；周/月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "A"
   },
   {
@@ -3257,7 +3114,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日计算；周/月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "A",
    "priority": "B"
   },
   {
@@ -3281,7 +3137,6 @@
    "cycle_bucket": "未标注",
    "frequency_raw": "",
    "trust_tier": "未评级",
-   "icir_tier": "B",
    "priority": "中"
   },
   {
@@ -3305,7 +3160,6 @@
    "cycle_bucket": "未标注",
    "frequency_raw": "",
    "trust_tier": "未评级",
-   "icir_tier": "B",
    "priority": "中"
   },
   {
@@ -3329,7 +3183,6 @@
    "cycle_bucket": "未标注",
    "frequency_raw": "",
    "trust_tier": "未评级",
-   "icir_tier": "B",
    "priority": "中"
   },
   {
@@ -3353,7 +3206,6 @@
    "cycle_bucket": "未标注",
    "frequency_raw": "",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "高"
   },
   {
@@ -3377,7 +3229,6 @@
    "cycle_bucket": "未标注",
    "frequency_raw": "",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "中"
   },
   {
@@ -3401,7 +3252,6 @@
    "cycle_bucket": "未标注",
    "frequency_raw": "",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "中"
   },
   {
@@ -3425,7 +3275,6 @@
    "cycle_bucket": "未标注",
    "frequency_raw": "",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "低"
   },
   {
@@ -3449,7 +3298,6 @@
    "cycle_bucket": "未标注",
    "frequency_raw": "",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "中"
   },
   {
@@ -3473,7 +3321,6 @@
    "cycle_bucket": "未标注",
    "frequency_raw": "",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "中"
   },
   {
@@ -3497,7 +3344,6 @@
    "cycle_bucket": "未标注",
    "frequency_raw": "",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "低"
   },
   {
@@ -3521,7 +3367,6 @@
    "cycle_bucket": "未标注",
    "frequency_raw": "",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "高"
   },
   {
@@ -3545,7 +3390,6 @@
    "cycle_bucket": "未标注",
    "frequency_raw": "",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "中"
   },
   {
@@ -3569,7 +3413,6 @@
    "cycle_bucket": "未标注",
    "frequency_raw": "",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "低"
   },
   {
@@ -3593,7 +3436,6 @@
    "cycle_bucket": "未标注",
    "frequency_raw": "",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "高"
   },
   {
@@ -3617,7 +3459,6 @@
    "cycle_bucket": "未标注",
    "frequency_raw": "",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "低"
   },
   {
@@ -3641,7 +3482,6 @@
    "cycle_bucket": "慢变（季频）",
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "A"
   },
   {
@@ -3665,7 +3505,6 @@
    "cycle_bucket": "慢变（季频）",
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "A"
   },
   {
@@ -3689,7 +3528,6 @@
    "cycle_bucket": "慢变（季频）",
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "A"
   },
   {
@@ -3713,7 +3551,6 @@
    "cycle_bucket": "慢变（季频）",
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "A"
   },
   {
@@ -3737,7 +3574,6 @@
    "cycle_bucket": "事件驱动",
    "frequency_raw": "事件更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "A"
   },
   {
@@ -3761,7 +3597,6 @@
    "cycle_bucket": "慢变（季频）",
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "A"
   },
   {
@@ -3785,7 +3620,6 @@
    "cycle_bucket": "慢变（季频）",
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "A"
   },
   {
@@ -3809,7 +3643,6 @@
    "cycle_bucket": "慢变（季频）",
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "A"
   },
   {
@@ -3833,7 +3666,6 @@
    "cycle_bucket": "慢变（季频）",
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "A"
   },
   {
@@ -3857,7 +3689,6 @@
    "cycle_bucket": "慢变（季频）",
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "B"
   },
   {
@@ -3881,7 +3712,6 @@
    "cycle_bucket": "慢变（季频）",
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "A"
   },
   {
@@ -3905,7 +3735,6 @@
    "cycle_bucket": "慢变（季频）",
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "A"
   },
   {
@@ -3929,7 +3758,6 @@
    "cycle_bucket": "慢变（季频）",
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "A"
   },
   {
@@ -3953,7 +3781,6 @@
    "cycle_bucket": "慢变（季频）",
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "A"
   },
   {
@@ -3977,7 +3804,6 @@
    "cycle_bucket": "慢变（季频）",
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "B"
   },
   {
@@ -4001,7 +3827,6 @@
    "cycle_bucket": "慢变（季频）",
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "B"
   },
   {
@@ -4025,7 +3850,6 @@
    "cycle_bucket": "事件驱动",
    "frequency_raw": "事件更新；周/月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "B"
   },
   {
@@ -4049,7 +3873,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日/周更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "B"
   },
   {
@@ -4073,7 +3896,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日/周更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "B"
   },
   {
@@ -4097,7 +3919,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日/周更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "C"
   },
   {
@@ -4121,7 +3942,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日/周更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "C"
   },
   {
@@ -4145,7 +3965,6 @@
    "cycle_bucket": "中变（月频）",
    "frequency_raw": "月计算；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "B"
   },
   {
@@ -4169,7 +3988,6 @@
    "cycle_bucket": "快变（日频）",
    "frequency_raw": "日/月更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "B"
   },
   {
@@ -4193,7 +4011,6 @@
    "cycle_bucket": "慢变（年度）",
    "frequency_raw": "年度/事件更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "B"
   },
   {
@@ -4217,7 +4034,6 @@
    "cycle_bucket": "慢变（季频）",
    "frequency_raw": "季/半年更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "B"
   },
   {
@@ -4241,7 +4057,6 @@
    "cycle_bucket": "事件驱动",
    "frequency_raw": "事件更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "C"
   },
   {
@@ -4265,7 +4080,6 @@
    "cycle_bucket": "事件驱动",
    "frequency_raw": "事件驱动；周/月汇总",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "B"
   },
   {
@@ -4289,7 +4103,6 @@
    "cycle_bucket": "慢变（季频）",
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
-   "icir_tier": "C",
    "priority": "C"
   }
  ]

@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""生成「A股因子库目录 · 因子字典」单页（替代原「因子目录站」+「因子库目录页」两页）。
+"""生成「A股因子库目录 · 因子字典」单页 —— 版式照老师那一版做。
 
-规范（2026-12-11 与老师沟通后定）：
-- **多多益善**收录：不走验证器，因此**不出现红/黄/绿三色**，也不出现门禁/失败门字段；
-- **格式照老师的 A股因子库目录**（字段口径 + 左侧列表 + 右侧详情 + 数据字典下载）；
-- **分类按「因子变化周期」**（源自主表更新频率，不推断），同时保留老师式「大类 / 子类」；
-- 每个因子四块口径：定义（文字）· 公式（LaTeX 渲染）· 实现表达式 · 计算表达式（函数式）。
+设计要点（对齐老师 Factor DB 的观感）：
+- 顶栏：logo + 标题/副题 + 右侧一行统计（不再用一排 KPI 芯片）；
+- 左侧栏：搜索 + **分组筛选芯片**（因子变化周期 / 大类 / 来源，各带计数）+ 计数行 + **卡片式列表**（名称 / 因子ID / 小芯片）；
+- 右侧详情：标题行 + 属性卡网格（4 列）+ 「信任分级」徽标行 + 极简分区（小竖条 + 标题，无重卡片）
+  + 公式框（数学公式 / 实现表达式 / 计算表达式 三行带左侧标签）+ 因子分布（平滑面积图 + 一行统计）；
+- 底部状态条：左边生成信息，右边数据字典下载 + 相关站点。
 
-输入：site/factor-db/data/{factors.json,distributions.json} + tools/mathjax/tex2svg.cjs
-输出：site/factor-db/index.html（由 prepare_pages_bundle.py 发布为仓库根 index.html）
+规范不变：多多益善收录、不走验证器（**无红/黄/绿**）、分类按因子变化周期、字段口径照老师。
+输入 site/factor-db/data/{factors.json,distributions.json}；输出 site/factor-db/index.html
 """
 from __future__ import annotations
 
@@ -29,7 +30,6 @@ TEX2SVG = AMR / "tools" / "mathjax" / "tex2svg.cjs"
 
 
 def render_math_batch(pairs: dict[str, str]) -> tuple[dict[str, str], list[dict]]:
-    """MathJax（node）批量渲 LaTeX → SVG：显示样式、路径内联、自带 currentColor。"""
     if not pairs:
         return {}, []
     tmp = Path(tempfile.mkdtemp(prefix="mj-"))
@@ -45,8 +45,7 @@ def render_math_batch(pairs: dict[str, str]) -> tuple[dict[str, str], list[dict]
         if not isinstance(svg, str) or not svg.startswith("<svg"):
             bad.append({"factor": fid, "error": str(svg)[:200]})
             continue
-        svg = re.sub(r'\sstyle="vertical-align:[^"]*"', "", svg, count=1)
-        math[fid] = svg.replace("<svg ", '<svg class="math" ', 1)
+        math[fid] = re.sub(r'\sstyle="vertical-align:[^"]*"', "", svg, count=1).replace("<svg ", '<svg class="math" ', 1)
     return math, bad
 
 
@@ -57,131 +56,152 @@ HTML = r"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A股因子库目录 · 因子字典</title>
 <style>
-:root{--bg:#0a1020;--bg-soft:#0d1526;--card:#111c31;--card-soft:#16223a;--line:#233252;
- --fg:#e9eefb;--mut:#93a4c3;--acc:#4f8cff;--acc2:#22d3ee;--math:#0b1628;--hover:#16233d;
- --shadow:0 10px 30px rgba(0,0,0,.38);--ring:rgba(79,140,255,.35)}
-html[data-theme="light"]{--bg:#f5f7fb;--bg-soft:#eef2f9;--card:#fff;--card-soft:#f8fafc;--line:#e3e9f3;
- --fg:#0f172a;--mut:#64748b;--acc:#2563eb;--acc2:#0891b2;--math:#f8fafc;--hover:#f1f5fd;
- --shadow:0 8px 24px rgba(15,23,42,.07);--ring:rgba(37,99,235,.3)}
+:root{--bg:#0a1220;--panel:#0c1728;--card:#101b2f;--card2:#132036;--line:#1e2b47;--line2:#26365a;
+ --fg:#e7edf9;--mut:#8b9cb8;--acc:#3b82f6;--acc2:#22d3ee;--chip:#16233d;--hover:#152741;
+ --ring:rgba(59,130,246,.28);--shadow:0 8px 26px rgba(0,0,0,.35)}
+html[data-theme="light"]{--bg:#f4f7fc;--panel:#fff;--card:#fff;--card2:#f8fafc;--line:#e2e8f2;--line2:#d7e0ee;
+ --fg:#0f172a;--mut:#64748b;--acc:#2563eb;--acc2:#0891b2;--chip:#f1f5fd;--hover:#eef4ff;
+ --ring:rgba(37,99,235,.22);--shadow:0 6px 20px rgba(15,23,42,.06)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);
- font:14.5px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
- -webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+ font:13.5px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ -webkit-font-smoothing:antialiased}
 a{color:var(--acc);text-decoration:none}
-header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,var(--bg) 0%,var(--bg-soft) 100%);
- border-bottom:1px solid var(--line);padding:14px 22px 12px}
-.htop{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
-.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;
- background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 4px 14px var(--ring)}
-h1{font-size:17.5px;margin:0;letter-spacing:.2px}
-.sub{color:var(--mut);font-size:12.5px;margin-top:1px}
-.actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:9px;padding:7px 12px;
- font:inherit;font-size:13px;cursor:pointer;transition:.16s;white-space:nowrap}
-.btn:hover{background:var(--hover);border-color:var(--acc);transform:translateY(-1px)}
-.btn.ghost{background:transparent}
-.counts{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px;align-items:center}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 11px;font-size:12.5px;color:var(--mut)}
-.kpi b{color:var(--fg);font-size:13.5px;margin-right:3px}
-main{display:grid;grid-template-columns:344px 1fr;gap:18px;padding:18px 22px 40px;align-items:start;max-width:1560px}
-aside{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
- position:sticky;top:126px;max-height:calc(100vh - 150px);display:flex;flex-direction:column;box-shadow:var(--shadow)}
-.filters{padding:12px;border-bottom:1px solid var(--line);display:grid;gap:9px;background:var(--card-soft)}
-.searchwrap{position:relative}
-.searchwrap>svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.5}
-input,select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13.5px;
- background:var(--card);color:var(--fg);transition:.16s}
-.searchwrap input{padding-left:34px}
-input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--ring)}
-#list{overflow:auto;scrollbar-width:thin}
-#list::-webkit-scrollbar{width:9px}
-#list::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
-.grp{padding:6px 13px;background:var(--card-soft);border-bottom:1px solid var(--line);font-size:11.5px;
- color:var(--mut);letter-spacing:.3px;position:sticky;top:0}
-.item{padding:10px 13px;border-bottom:1px solid var(--line);cursor:pointer;transition:.14s;position:relative}
-.item:hover{background:var(--hover)}
-.item.active{background:var(--hover)}
-.item.active::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--acc),var(--acc2))}
-.nm{font-weight:650;font-size:13.5px}
-.meta{color:var(--mut);font-size:11.5px;margin-top:1px}
-section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--shadow)}
-h2{font-size:14.5px;margin:0 0 13px;display:flex;align-items:center;gap:9px}
-h2::before{content:"";width:3px;height:15px;border-radius:2px;background:linear-gradient(var(--acc),var(--acc2))}
-h2 span{font-weight:400;color:var(--mut);font-size:12px}
-.hero h1{font-size:19px;margin:0 0 3px}
-.kv{display:grid;grid-template-columns:112px 1fr;gap:8px 14px;font-size:13.5px}
-.kv dt{color:var(--mut)}
-.kv dd{margin:0;word-break:break-word}
-.mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
-.mono{background:var(--card-soft);border:1px solid var(--line);padding:2px 7px;border-radius:6px;display:inline-block}
-.formula{display:flex;justify-content:center;align-items:center;padding:12px 4px 14px;overflow-x:auto}
-.formula svg.math{font-size:20px;max-width:100%;height:auto;flex:0 0 auto}
-.impl{margin-top:2px;font-size:12.5px;color:var(--mut);line-height:1.75}
-.impl b{color:var(--fg);font-weight:600;margin-right:7px}
-.impl .mono{background:none;border:none;padding:0;color:var(--mut)}
-.nomath{color:var(--mut);font-size:13px;padding:2px 0}
-.calcexpr{margin-top:13px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card-soft)}
-.ce-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;
- border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut)}
-.copybtn{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:7px;
- padding:3px 10px;font:inherit;font-size:12px;cursor:pointer;transition:.16s}
+/* ---------- 顶栏 ---------- */
+header{display:flex;align-items:center;gap:13px;padding:13px 20px;border-bottom:1px solid var(--line);
+ background:var(--panel);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;
+ background:linear-gradient(140deg,var(--acc),#7c3aed)}
+.htitle{font-size:19px;font-weight:700;letter-spacing:.2px;line-height:1.25}
+.hsub{color:var(--mut);font-size:12px;margin-top:1px}
+.hstats{margin-left:auto;color:var(--mut);font-size:12.2px;text-align:right;line-height:1.7}
+.hstats b{color:var(--fg);font-weight:600}
+.hbtns{display:flex;gap:8px;align-items:center;margin-left:14px}
+/* ---------- 布局 ---------- */
+main{display:grid;grid-template-columns:330px 1fr;gap:18px;padding:16px 20px 30px;align-items:start;max-width:1640px}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+ position:sticky;top:74px;max-height:calc(100vh - 96px);display:flex;flex-direction:column}
+.filters{padding:12px 12px 10px;border-bottom:1px solid var(--line);max-height:44vh;overflow:auto}
+.filters::-webkit-scrollbar{width:8px}.filters::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px}
+.searchwrap{position:relative;margin-bottom:12px}
+.searchwrap>svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.45}
+input.search{width:100%;padding:9px 11px 9px 33px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:13px;
+ background:var(--card);color:var(--fg)}
+input.search:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--ring)}
+.grp{margin-bottom:10px}
+.glabel{font-size:11.5px;color:var(--mut);margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:999px;padding:3px 9px;
+ font-size:11.8px;cursor:pointer;transition:.14s;white-space:nowrap}
+.chip:hover{border-color:var(--acc)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip i{font-style:normal;opacity:.75;margin-left:4px}
+.countline{padding:7px 13px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+ font-size:12px;color:var(--mut);background:var(--card2)}
+#list{overflow:auto;padding:4px 0 8px}
+#list::-webkit-scrollbar{width:9px}#list::-webkit-scrollbar-thumb{background:var(--line2);border-radius:9px}
+.grphead{padding:8px 13px 4px;font-size:11.5px;color:var(--mut);letter-spacing:.3px}
+.item{border:1px solid var(--line);border-radius:11px;margin:7px 10px;padding:9px 11px;background:var(--card);
+ cursor:pointer;transition:.15s}
+.item:hover{border-color:var(--line2);background:var(--hover)}
+.item.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--ring)}
+.item .nm{font-size:13.5px;font-weight:650}
+.item .fid{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.3px;color:var(--mut);margin-top:2px}
+.item .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.mini{border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:11px;color:var(--mut);background:var(--card2)}
+/* ---------- 详情 ---------- */
+.dhead{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.dhead h1{font-size:22px;margin:0;letter-spacing:.2px}
+.dsub{color:var(--mut);font-size:12.5px;margin-top:3px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.dbtns{margin-left:auto;display:flex;gap:8px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:9px;padding:6px 12px;
+ font:inherit;font-size:12.5px;cursor:pointer;transition:.15s;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--acc)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.props{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 4px}
+.prop{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 12px}
+.prop .k{font-size:11.5px;color:var(--mut);margin-bottom:4px}
+.prop .v{font-size:13.3px;font-weight:600;word-break:break-word}
+.sec{margin-top:24px}
+.sec>h3{font-size:14px;margin:0 0 9px;display:flex;align-items:center;gap:8px;font-weight:650;letter-spacing:.2px}
+.sec>h3::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--acc)}
+.sec>h3 .hint{font-weight:400;color:var(--mut);font-size:11.8px}
+.txt{font-size:13.5px;color:var(--fg);line-height:1.75}
+.tierline{display:flex;gap:12px;align-items:flex-start}
+.tierbadge{min-width:38px;height:38px;border-radius:10px;border:1px solid var(--acc);background:rgba(59,130,246,.12);
+ color:var(--acc);display:grid;place-items:center;font-weight:800;font-size:14px;padding:0 8px}
+.tierhead{font-weight:650;font-size:13.5px}
+.tiersub{color:var(--mut);font-size:12.5px;margin-top:4px}
+.fbox{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.frow{display:grid;grid-template-columns:168px 1fr;gap:14px;padding:12px 16px;align-items:center;border-bottom:1px solid var(--line)}
+.frow:last-child{border-bottom:0}
+.frow .k{font-size:12px;color:var(--mut)}
+.frow .v{min-width:0}
+.formula{display:flex;justify-content:center;align-items:center;padding:4px 0;overflow-x:auto}
+.formula svg.math{font-size:20px;max-width:100%;height:auto}
+.mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.mono{font-size:12.3px;background:var(--card2);border:1px solid var(--line);padding:2px 7px;border-radius:6px;display:inline-block}
+pre.code{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.4px;line-height:1.7;
+ white-space:pre-wrap;word-break:break-word;color:var(--fg)}
+.copybtn{border:1px solid var(--line);background:var(--card2);color:var(--mut);border-radius:7px;padding:2px 9px;
+ font:inherit;font-size:11.5px;cursor:pointer}
 .copybtn:hover{border-color:var(--acc);color:var(--fg)}
-pre.code{margin:0;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;
- line-height:1.7;white-space:pre-wrap;word-break:break-word;color:var(--fg)}
-.legend{margin-top:13px;font-size:12px;color:var(--mut)}
-.legend summary{cursor:pointer;color:var(--acc);font-size:12.5px}
-.legend .row{margin-top:7px;line-height:1.75}
+.legend{margin-top:10px;font-size:12px;color:var(--mut)}
+.legend summary{cursor:pointer;color:var(--acc)}
+.legend .row{margin-top:6px;line-height:1.7}
 .legend b{color:var(--fg);font-weight:600;margin-right:6px}
-.metrics,.dist{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:9px}
-.metric{background:var(--card-soft);border:1px solid var(--line);border-radius:11px;padding:9px 11px;transition:.16s}
-.metric:hover{border-color:var(--acc);transform:translateY(-1px)}
-.metric b{display:block;font-size:15.5px;font-variant-numeric:tabular-nums}
-.metric span{color:var(--mut);font-size:11.5px}
-.chart{margin-top:12px;background:var(--math);border:1px solid var(--line);border-radius:13px;padding:10px 12px 6px}
-.ev{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.tag{display:inline-block;background:var(--card-soft);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:12px;color:var(--mut)}
-.empty{color:var(--mut);padding:6px 0;font-size:13px}
-.docs{columns:2;column-gap:26px;font-size:12.5px}
-.docs a{display:block;padding:2px 0;break-inside:avoid}
-footer{padding:0 22px 46px;color:var(--mut);font-size:12px;max-width:1180px;line-height:1.75}
-footer b{color:var(--fg)}
-@media(max-width:960px){main{grid-template-columns:1fr}aside{position:static;max-height:60vh}.docs{columns:1}}
+.chartbox{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px 8px}
+.stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+ font-size:12.3px;color:var(--mut)}
+.stats b{color:var(--fg);font-weight:650;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:7px;
+ padding:2px 8px;font-size:11.8px;color:var(--mut);margin:0 4px 4px 0}
+.empty{color:var(--mut);font-size:13px;padding:4px 0}
+/* ---------- 底栏 ---------- */
+footer{margin:0 20px;border-top:1px solid var(--line);padding:12px 0 40px;color:var(--mut);font-size:12px;max-width:1320px}
+.fbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.fbar .right{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}
+.docs{margin-top:12px;columns:3;column-gap:26px;font-size:12.2px}
+.docs a{display:block;padding:2px 0;break-inside:avoid;color:var(--mut)}
+.docs a:hover{color:var(--acc)}
+.docs b{display:block;color:var(--fg);font-size:12.5px;margin:8px 0 3px}
+.notes{margin-top:14px;line-height:1.8}
+.notes b{color:var(--fg)}
+@media(max-width:1080px){.props{grid-template-columns:repeat(2,minmax(0,1fr))}.docs{columns:1}}
+@media(max-width:900px){main{grid-template-columns:1fr}aside{position:static;max-height:62vh}
+ .frow{grid-template-columns:1fr;gap:6px}.hstats{text-align:left;margin-left:0}}
 </style>
 </head>
 <body>
 <header>
-  <div class="htop">
-    <div class="logo">Σ</div>
-    <div>
-      <h1>A股因子库目录 · 因子字典</h1>
-      <div class="sub">格式与字段口径照老师因子库目录 · <b>多多益善收录（不走验证器）</b> · 分类按因子变化周期</div>
-    </div>
-    <div class="actions">
-      <button class="btn" id="themeBtn">☀ 浅色</button>
-      <a class="btn ghost" href="factor-db/data/dictionary.csv" download>数据字典 CSV</a>
-      <a class="btn ghost" href="factor-db/data/dictionary.json" download>数据字典 JSON</a>
-    </div>
+  <div class="logo">Σ</div>
+  <div>
+    <div class="htitle">A股因子库目录</div>
+    <div class="hsub">因子字典 · 自有因子 · 多多益善收录（不走验证器）· 分类按因子变化周期</div>
   </div>
-  <div class="counts" id="counts"></div>
+  <div class="hstats" id="hstats"></div>
+  <div class="hbtns">
+    <button class="btn" id="themeBtn">☀ 浅色</button>
+  </div>
 </header>
 <main>
   <aside>
     <div class="filters">
       <div class="searchwrap">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" placeholder="搜索：名称 / 因子ID / 定义 / 公式…">
+        <input class="search" id="q" placeholder="搜索因子：名称 / 定义 / 公式 / 计算表达式…">
       </div>
-      <select id="fCycle"></select>
-      <select id="fCat"></select>
-      <select id="fSrc"></select>
+      <div id="filters"></div>
     </div>
+    <div class="countline" id="countline"></div>
     <div id="list"></div>
   </aside>
-  <div id="detail"><section class="card"><div class="empty">从左侧选择一个因子，查看定义、公式、计算表达式、因子分布与来源证据。</div></section></div>
+  <div id="detail"></div>
 </main>
 <footer>
-  <div id="docsCenter"></div>
-  <div id="foot"></div>
+  <div class="fbar" id="fbar"></div>
+  <div class="docs" id="docsCenter"></div>
+  <div class="notes" id="foot"></div>
 </footer>
 <script id="data" type="application/json">__DATA__</script>
 <script>
@@ -194,6 +214,7 @@ const fmt = v => { if(v==null||v===''||isNaN(v)) return '—'; const a=Math.abs(
   return a>=100 ? Number(v).toFixed(2) : Number(v).toFixed(4); };
 const fidOf = f => f.factor_id.split(':')[1];
 const CYCLE_ORDER = D.cycle_order || [];
+const state = {cycle:'', cat:'', src:''};
 
 function setTheme(mode){
   document.documentElement.setAttribute('data-theme', mode);
@@ -201,50 +222,58 @@ function setTheme(mode){
   try{ localStorage.setItem('factordict-theme', mode); }catch(e){}
 }
 
-function initCounts(){
-  const st = D.stats;
-  document.getElementById('counts').innerHTML =
-    `<span class="kpi"><b>${st.total_factors}</b>个因子</span>` +
-    `<span class="kpi"><b>${Object.keys(st.by_category).length}</b>个大类</span>` +
-    (D.cycle_counts ? Object.entries(D.cycle_counts).map(([k,v])=>`<span class="kpi">${esc(k)} <b>${v}</b></span>`).join('') : '') +
-    `<span class="kpi">显示 <b id="cnt">0</b> 个</span>`;
+function initHeader(){
+  const st = D.stats, c = D.cycle_counts || {};
+  const SHORT = {'快变（日频）':'日频','中变（月频）':'月频','慢变（季频）':'季频','慢变（年度）':'年度','事件驱动':'事件','未标注':'未标注'};
+  document.getElementById('hstats').innerHTML =
+    `共 <b>${st.total_factors}</b> 个因子　·　${Object.keys(st.by_category).length} 个大类　·　变化周期：` +
+    Object.entries(c).map(([k,v])=>`${esc(SHORT[k]||k)} <b>${v}</b>`).join(' · ');
   const pool = D.dist_pool || {};
-  document.getElementById('foot').innerHTML =
-    `<br><b>收录口径</b>　本字典<b>多多益善</b>：只要文献/研报能给出<b>因子定义 + IC / IR 值</b>（同华泰多因子11 那种测试表），即可直接收录；<b>不走验证器</b>，因此页面上<b>不出现红/黄/绿三色</b>，也不用作入库门槛。` +
-    `<br><b>分类</b>　列表按<b>因子变化周期</b>分组（源自主表的更新频率，未推断；源文未写更新周期的标"未标注"），同时保留老师式的「大类 / 子类」筛选。` +
-    `<br><b>字段</b>　与老师因子库目录对齐：因子 ID（命名空间 <span class="mono">HM:</span>）· 名称 · 大类 / 子类 · 数据来源 · 频率 / 覆盖 · 样本起始 · 定义 · 公式 · 逻辑说明 · 应用 · 注意 · 来源证据。` +
-    `<br><b>因子分布</b>　来自本地真实验证面板 ${esc(pool.source||'')}（${pool.stocks||0} 只 · ${esc(pool.date_start||'')} 至 ${esc(pool.date_end||'')}）；横轴裁到 P1–P99 便于显示，统计量为全量非空样本。` +
-    `<br>生成时间 ${esc(D.generated_at)}。`;
+  document.getElementById('fbar').innerHTML =
+    `<span>静态快照 · 生成于 ${esc(D.generated_at)} · 因子分布来自本地真实面板（${pool.stocks||0} 只 · ${esc(pool.date_start||'')} 至 ${esc(pool.date_end||'')}）</span>` +
+    `<span class="right">
+       <a href="factor-db/data/dictionary.csv" download>下载数据字典 (CSV)</a>
+       <a href="factor-db/data/dictionary.json" download>下载数据字典 (JSON)</a>
+       <a href="factor-db/data/factors.json" download>全字段快照 (JSON)</a></span>`;
   const docs = D.docs_center || {};
-  const block = (title, arr) => arr && arr.length
-    ? `<div style="margin-bottom:12px"><b style="font-size:13px">${esc(title)}</b><div class="docs">` +
-      arr.map(([n,p])=>`<a href="${esc(p)}">${esc(n)}</a>`).join('') + `</div></div>` : '';
-  const links = D.ext_links && D.ext_links.length
-    ? `<div style="margin-bottom:12px"><b style="font-size:13px">相关站点</b><div class="docs">` +
-      D.ext_links.map(([n,p])=>`<a href="${esc(p)}">${esc(n)}</a>`).join('') + `</div></div>` : '';
+  const blk = (t, arr) => arr && arr.length ? `<b>${esc(t)}</b>` + arr.map(([n,p])=>`<a href="${esc(p)}">${esc(n)}</a>`).join('') : '';
   document.getElementById('docsCenter').innerHTML =
-    links + block('核心文档', docs.core) + block('每日扫描日报', docs.digests);
+    (D.ext_links && D.ext_links.length ? `<b>相关站点</b>` + D.ext_links.map(([n,p])=>`<a href="${esc(p)}">${esc(n)}</a>`).join('') : '') +
+    blk('核心文档', docs.core) + blk('每日扫描日报', docs.digests);
+  document.getElementById('foot').innerHTML =
+    `<b>收录口径</b>　本字典<b>多多益善</b>：文献/研报只要给出<b>因子定义 + IC / IR 值</b>即可直接收录，<b>不走验证器</b>，故页面上不出现红/黄/绿三色。` +
+    `<br><b>分类</b>　按<b>因子变化周期</b>分组（源自主表更新频率，不推断；原文未写的标"未标注"），同时保留老师式「大类 / 子类」。` +
+    `<br><b>字段</b>　对齐老师因子库目录：因子 ID（<span class="mono">HM:</span> 命名空间）· 名称 · 大类/子类 · 数据来源 · 频率/覆盖 · 样本起始 · 定义 · 公式 · 逻辑说明 · 应用 · 注意 · 来源证据。`;
 }
 
 function initFilters(){
-  const fill=(el,label,vals)=>{el.innerHTML=`<option value="">${label}（全部）</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join('')};
-  document.getElementById('fCycle').innerHTML = `<option value="">因子变化周期（全部）</option>` +
-    CYCLE_ORDER.filter(c=>FACTORS.some(f=>f.cycle_bucket===c))
-      .map(c=>`<option value="${esc(c)}">${esc(c)}（${FACTORS.filter(f=>f.cycle_bucket===c).length}）</option>`).join('');
-  fill(document.getElementById('fCat'),'大类', uniq(FACTORS.map(f=>f.category)).sort());
-  fill(document.getElementById('fSrc'),'来源', uniq(FACTORS.map(f=>f.src_type)).sort());
-  ['q','fCycle','fCat','fSrc'].forEach(id=>{
-    const el=document.getElementById(id);
-    el.addEventListener(id==='q'?'input':'change', render);
+  const cnt = fn => FACTORS.filter(fn).length;
+  const groups = [
+    ['因子变化周期', 'cycle', CYCLE_ORDER.filter(c=>FACTORS.some(f=>f.cycle_bucket===c))],
+    ['大类', 'cat', uniq(FACTORS.map(f=>f.category)).sort()],
+    ['来源', 'src', uniq(FACTORS.map(f=>f.src_type)).sort()],
+  ];
+  const valOf = {cycle:f=>f.cycle_bucket, cat:f=>f.category, src:f=>f.src_type};
+  let html = '';
+  groups.forEach(([label, key, vals])=>{
+    html += `<div class="grp"><div class="glabel">${esc(label)}</div><div class="chips">` +
+      `<span class="chip${state[key]===''?' on':''}" data-k="${key}|">全部<i>${FACTORS.length}</i></span>` +
+      vals.map(v=>`<span class="chip${state[key]===v?' on':''}" data-k="${key}|${esc(v)}">${esc(v)}<i>${cnt(f=>valOf[key](f)===v)}</i></span>`).join('') +
+      `</div></div>`;
+  });
+  document.getElementById('filters').innerHTML = html;
+  document.querySelectorAll('#filters .chip').forEach(el=>el.onclick=()=>{
+    const [k,v] = el.dataset.k.split('|');
+    state[k] = (state[k]===v) ? '' : v;
+    initFilters(); render();
   });
 }
 
 function matches(f){
-  const q=document.getElementById('q').value.trim().toLowerCase();
-  const cyc=document.getElementById('fCycle').value, cat=document.getElementById('fCat').value, src=document.getElementById('fSrc').value;
-  if(cyc&&f.cycle_bucket!==cyc) return false;
-  if(cat&&f.category!==cat) return false;
-  if(src&&f.src_type!==src) return false;
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  if(state.cycle && f.cycle_bucket!==state.cycle) return false;
+  if(state.cat && f.category!==state.cat) return false;
+  if(state.src && f.src_type!==state.src) return false;
   if(!q) return true;
   return [f.factor_id,f.name_cn,f.definition,f.formula_expr,f.calc_expr,f.category,f.subcategory,f.application,f.data_source]
     .some(x=>(x||'').toLowerCase().includes(q));
@@ -253,116 +282,155 @@ function matches(f){
 let selected=null;
 function render(){
   const rows = FACTORS.filter(matches);
-  const list=document.getElementById('list');
-  if(!rows.length){list.innerHTML='<div class="empty" style="padding:16px">没有匹配的因子</div>';}
-  else{
-    const order = CYCLE_ORDER.concat(uniq(rows.map(f=>f.cycle_bucket)).filter(c=>!CYCLE_ORDER.includes(c)));
-    const grouped = new Map();
-    rows.forEach(f=>{ const k=f.cycle_bucket||'未标注'; if(!grouped.has(k)) grouped.set(k,[]); grouped.get(k).push(f); });
-    let html='';
-    order.filter(k=>grouped.has(k)).forEach(k=>{
-      html += `<div class="grp">${esc(k)} · ${grouped.get(k).length} 个</div>`;
-      grouped.get(k).sort((a,b)=>(a.category||'').localeCompare(b.category||'')||(a.factor_id).localeCompare(b.factor_id))
-        .forEach(f=>{ html += `<div class="item${selected===f.factor_id?' active':''}" data-id="${esc(f.factor_id)}">
-          <div class="nm">${esc(f.name_cn||f.factor_id)}</div>
-          <div class="meta">${esc(f.factor_id)} · ${esc(f.category||'未分类')}${f.subcategory?' / '+esc(f.subcategory):''} · ${esc(f.src_type||'')}</div></div>`; });
+  const list = document.getElementById('list');
+  const grouped = new Map();
+  rows.forEach(f=>{ const k=f.cycle_bucket||'未标注'; if(!grouped.has(k)) grouped.set(k,[]); grouped.get(k).push(f); });
+  let html='';
+  CYCLE_ORDER.concat(uniq(rows.map(f=>f.cycle_bucket)).filter(c=>!CYCLE_ORDER.includes(c)))
+    .filter(k=>grouped.has(k)).forEach(k=>{
+      html += `<div class="grphead">${esc(k)} · ${grouped.get(k).length}</div>`;
+      grouped.get(k).sort((a,b)=>(a.category||'').localeCompare(b.category||'')||a.factor_id.localeCompare(b.factor_id))
+        .forEach(f=>{
+          html += `<div class="item${selected===f.factor_id?' on':''}" data-id="${esc(f.factor_id)}">
+            <div class="nm">${esc(f.name_cn||f.factor_id)}</div>
+            <div class="fid">${esc(f.factor_id)}</div>
+            <div class="tags">
+              ${f.category?`<span class="mini">${esc(f.category)}</span>`:''}
+              ${f.subcategory?`<span class="mini">${esc(f.subcategory)}</span>`:''}
+              <span class="mini">${esc(f.cycle||'未标注')}</span>
+              ${f.src_type?`<span class="mini">${esc(f.src_type)}</span>`:''}
+            </div></div>`;
+        });
     });
-    list.innerHTML = html;
-    list.querySelectorAll('.item').forEach(el=>el.onclick=()=>{selected=el.dataset.id; render(); show(selected);});
-    if(!selected || !rows.some(f=>f.factor_id===selected)){
-      selected=rows[0].factor_id; show(selected);
-      list.querySelector('.item')?.classList.add('active');
-    }
+  list.innerHTML = html || '<div class="empty" style="padding:14px">没有匹配的因子</div>';
+  list.querySelectorAll('.item').forEach(el=>el.onclick=()=>{selected=el.dataset.id; render(); show(selected);});
+  document.getElementById('countline').innerHTML = `显示 <b style="color:var(--fg)">${rows.length}</b> / ${FACTORS.length} 个因子`;
+  if(!rows.length){ document.getElementById('detail').innerHTML='<div class="empty">没有匹配的因子</div>'; return; }
+  if(!selected || !rows.some(f=>f.factor_id===selected)){
+    selected = rows[0].factor_id; show(selected);
+    list.querySelector('.item')?.classList.add('on');
   }
-  document.getElementById('cnt').textContent = rows.length;
 }
 
-function histSvg(d){
-  const W=680,H=196,PL=14,PR=14,PT=20,PB=28;
-  const bins=d.hist, edges=d.edges, max=Math.max(...bins), iw=W-PL-PR, ih=H-PT-PB, bw=iw/bins.length;
-  const bars=bins.map((c,i)=>{const h=ih*(c/max), x=PL+i*bw;
-    return `<rect x="${x.toFixed(1)}" y="${(PT+ih-h).toFixed(1)}" width="${(bw-0.8).toFixed(1)}" height="${Math.max(h,0.6).toFixed(1)}" fill="url(#hg)" rx="1"/>`;}).join('');
+function densitySvg(d){
+  const W=720,H=210,PL=16,PR=16,PT=18,PB=30;
+  const bins=d.hist, edges=d.edges, iw=W-PL-PR, ih=H-PT-PB, bw=iw/bins.length;
+  // 三点滑动平均 → 平滑密度曲线（观感接近老师那版）
+  const sm = bins.map((c,i)=>{ const a=bins[i-1]??c, b=bins[i+1]??c; return (a+2*c+b)/4; });
+  const smax = Math.max(...sm, 1);
+  const pts = sm.map((c,i)=>[PL+i*bw+bw/2, PT+ih-ih*(c/smax)]);
+  const line = pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const area = `M${PL} ${PT+ih} ` + pts.map(p=>`L${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ') + ` L${W-PR} ${PT+ih} Z`;
   const grid=[0.25,0.5,0.75,1].map(g=>{const y=PT+ih-ih*g;
-    return `<line x1="${PL}" y1="${y.toFixed(1)}" x2="${W-PR}" y2="${y.toFixed(1)}" stroke="currentColor" opacity="0.10"/>`
-      + `<text x="${W-PR}" y="${(y-3).toFixed(1)}" font-size="9.5" fill="currentColor" opacity="0.45" text-anchor="end">${Math.round(max*g).toLocaleString()}</text>`;}).join('');
+    return `<line x1="${PL}" y1="${y.toFixed(1)}" x2="${W-PR}" y2="${y.toFixed(1)}" stroke="currentColor" opacity="0.08"/>`;}).join('');
   const lo=edges[0], hi=edges[edges.length-1];
-  const ticks=[0,0.5,1].map(t=>{const x=PL+t*iw, v=lo+(hi-lo)*t;
-    return `<text x="${x.toFixed(1)}" y="${H-9}" font-size="10" fill="currentColor" opacity="0.6" text-anchor="${t===0?'start':t===1?'end':'middle'}">${fmt(v)}</text>`;}).join('');
+  const ticks=[0,0.25,0.5,0.75,1].map(t=>{const x=PL+t*iw, v=lo+(hi-lo)*t;
+    return `<text x="${x.toFixed(1)}" y="${H-10}" font-size="10" fill="currentColor" opacity="0.55"
+      text-anchor="${t===0?'start':t===1?'end':'middle'}">${fmt(v)}</text>`;}).join('');
   let med='';
-  if(d.median>=lo && d.median<=hi){const mx=PL+iw*(d.median-lo)/(hi-lo);
-    med=`<line x1="${mx.toFixed(1)}" y1="${PT}" x2="${mx.toFixed(1)}" y2="${PT+ih}" stroke="currentColor" opacity="0.55" stroke-dasharray="4 3"/>`
-      + `<text x="${(mx+5).toFixed(1)}" y="${(PT+11).toFixed(1)}" font-size="10" fill="currentColor" opacity="0.7">中位数</text>`;}
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="因子分布直方图">
-    <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#4f8cff" stop-opacity="0.95"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0.35"/>
-    </linearGradient></defs>${grid}${bars}
-    <line x1="${PL}" y1="${PT+ih}" x2="${W-PR}" y2="${PT+ih}" stroke="currentColor" opacity="0.3"/>${ticks}${med}</svg>`;
-}
-
-function distSection(f){
-  const d = DIST[fidOf(f)];
-  if(!d) return `<section class="card"><h2>因子分布<span>横截面因子值分布</span></h2>
-    <div class="empty" style="padding:6px 0">未产出：该因子没有落地真实因子值，故无分布可画（不影响入字典）。</div></section>`;
-  const cells=[['样本数',Number(d.n).toLocaleString()],['均值',fmt(d.mean)],['标准差',fmt(d.std)],['最小',fmt(d.min)],
-    ['P25',fmt(d.p25)],['中位数',fmt(d.median)],['P75',fmt(d.p75)],['最大',fmt(d.max)]];
-  return `<section class="card"><h2>因子分布<span>真实面板 · ${esc(d.date_start)} 至 ${esc(d.date_end)}</span></h2>
-    <div class="dist">${cells.map(([k,v])=>`<div class="metric"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>
-    <div class="chart">${histSvg(d)}</div>
-    <div class="sub" style="margin-top:8px;color:var(--mut);font-size:12px">横轴已裁到 P1–P99 便于显示；统计量为全量非空样本。</div></section>`;
+  if(d.median>=lo && d.median<=hi){ const mx=PL+iw*(d.median-lo)/(hi-lo);
+    med = `<line x1="${mx.toFixed(1)}" y1="${PT}" x2="${mx.toFixed(1)}" y2="${PT+ih}" stroke="currentColor"
+      opacity="0.45" stroke-dasharray="4 3"/>`; }
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="因子分布">
+    <defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.55"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0.06"/>
+    </linearGradient></defs>${grid}
+    <path d="${area}" fill="url(#dg)"/>
+    <path d="${line}" fill="none" stroke="#60a5fa" stroke-width="1.6"/>
+    <line x1="${PL}" y1="${PT+ih}" x2="${W-PR}" y2="${PT+ih}" stroke="currentColor" opacity="0.25"/>${ticks}${med}</svg>`;
 }
 
 function show(id){
   const f = FACTORS.find(x=>x.factor_id===id); if(!f) return;
   const m = f.metrics||{};
-  const kv = [['因子 ID',`<span class="mono">${esc(f.factor_id)}</span>`],['名称',esc(f.name_cn)],
-    ['大类 / 子类',esc(f.category)+' / '+esc(f.subcategory)],
-    ['因子变化周期',`<span class="tag">${esc(f.cycle_bucket||'未标注')}</span> <span class="tag">${esc(f.cycle||'')}</span>`],
-    ['更新/调仓频率',esc(f.frequency_raw)||esc(f.frequency)||'—'],
-    ['数据来源',esc(f.data_source)],['覆盖 / 样本起始',esc(f.coverage)+' · '+(esc(f.history_start)||'—')],
-    ['优先级',esc(f.priority||'—')],['来源类型',esc(f.src_type||'—')]];
-  const ev = [['IC',m.ic],['ICIR',m.icir],['t 值',m.t],['年化净收益',m.net_annualized],
-    ['rank_ic_10d',m.rank_ic_10d],['t_stat',m.t_stat],['dd/vol',m.dd_vol_ratio]].filter(([,v])=>v!=null&&v!=='');
   const math = MATH[fidOf(f)];
-  const fsec = `<section class="card"><h2>公式<span>LaTeX · MathJax 显示样式</span></h2>
-    ${math ? `<div class="formula">${math}</div>` : `<div class="nomath">无闭式公式：${esc(f.formula_note||'模型/流程型因子，方法见定义与计算逻辑。')}</div>`}
-    ${f.formula_impl?`<div class="impl"><b>实现表达式</b><span class="mono">${esc(f.formula_impl)}</span></div>`:''}
-    ${f.calc_expr?`<div class="calcexpr">
-      <div class="ce-head"><span>计算表达式 · 函数式口径（可直接交给 agent 重算）</span>
-        <button class="copybtn" data-copy="${encodeURIComponent(fidOf(f)+' = '+f.calc_expr)}">复制</button></div>
-      <pre class="code">${esc(fidOf(f)+' = '+f.calc_expr)}</pre></div>`:''}
-    ${Object.keys(LEGEND).length?`<details class="legend"><summary>记号说明（变量 / 函数 / 说明）</summary>
-      ${Object.entries(LEGEND).map(([k,v])=>`<div class="row"><b>${esc(k)}</b>${esc(v)}</div>`).join('')}</details>`:''}</section>`;
+  const props = [
+    ['大类', f.category], ['子类', f.subcategory],
+    ['数据来源', f.data_source], ['数据频率（变化周期）', `${f.cycle||'未标注'}${f.frequency_raw?`　·　${f.frequency_raw}`:''}`],
+    ['覆盖范围', f.coverage], ['历史起始', f.history_start||'—'],
+    ['优先级', f.priority||'—'], ['来源类型', f.src_type||'—'],
+  ];
+  const d = DIST[fidOf(f)];
+  const evTags = (f.source_refs||[]);
   document.getElementById('detail').innerHTML = `
-  <section class="card hero">
-    <h1>${esc(f.name_cn||f.factor_id)}</h1>
-    <div class="sub">${esc(f.factor_id)} · ${esc(f.category||'未分类')}${f.subcategory?' / '+esc(f.subcategory):''} · 变化周期 <b>${esc(f.cycle_bucket||'未标注')}</b></div>
-    <div class="ev">${(f.trust_evidence||[]).map(e=>`<span class="tag">${esc(e)}</span>`).join('')}
-      ${(f.source_refs||[]).slice(0,4).map(r=>`<span class="tag">${esc(r)}</span>`).join('')}</div>
-  </section>
-  ${f.definition?`<section class="card"><h2>定义</h2><div>${esc(f.definition)}</div></section>`:''}
-  ${fsec}
-  ${distSection(f)}
-  ${f.logic_notes?`<section class="card"><h2>逻辑与口径说明<span>点时可用性 / ICIR 口径</span></h2><div>${esc(f.logic_notes)}</div></section>`:''}
-  <section class="card"><h2>字段信息<span>对齐老师因子库目录</span></h2><dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></section>
-  ${ev.length||m.evidence?`<section class="card"><h2>来源证据<span>原文披露 / 本库实测</span></h2>
-    ${ev.length?`<div class="metrics">${ev.map(([k,v])=>`<div class="metric"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>`:''}
-    ${m.icir_basis?`<div class="sub" style="margin-top:8px;color:var(--mut)">ICIR 口径：${esc(m.icir_basis)}</div>`:''}
-    ${m.evidence?`<div class="sub" style="margin-top:6px;color:var(--mut)">${esc(m.evidence)}</div>`:''}</section>`:''}
-  ${f.application?`<section class="card"><h2>应用场景</h2><div>${esc(f.application)}</div></section>`:''}
-  ${f.cautions?`<section class="card"><h2>注意事项<span>A 股实施</span></h2><div>${esc(f.cautions)}</div></section>`:''}
-  ${(f.source_refs||[]).length?`<section class="card"><h2>来源</h2><div class="ev">${f.source_refs.map(r=>`<span class="tag">${esc(r)}</span>`).join('')}</div></section>`:''}
-  ${f.next_step?`<section class="card"><h2>下一步</h2><div>${esc(f.next_step)}</div></section>`:''}`;
-  document.getElementById('detail').querySelectorAll('.copybtn').forEach(b=>b.onclick=()=>{
-    const t=decodeURIComponent(b.dataset.copy||'');
+  <div class="dhead">
+    <div>
+      <h1>${esc(f.name_cn||f.factor_id)}</h1>
+      <div class="dsub">${esc(f.factor_id)}</div>
+    </div>
+    <div class="dbtns">
+      <button class="btn" id="dlMeta">导出元数据 CSV</button>
+      ${f.calc_expr?`<button class="btn primary" id="copyExpr">复制计算表达式</button>`:''}
+    </div>
+  </div>
+  <div class="props">${props.map(([k,v])=>`<div class="prop"><div class="k">${esc(k)}</div><div class="v">${esc(v)||'—'}</div></div>`).join('')}</div>
+
+  <div class="sec"><h3>信任分级<span class="hint">凭什么可信</span></h3>
+    <div class="tierline">
+      <div class="tierbadge">未评级</div>
+      <div>
+        <div class="tierhead">${esc(f.trust_tier||'未评级')}　·　多多益善收录（未走验证器）</div>
+        <div class="tiersub">本字典按"多多益善"收录：文献/研报给出因子定义与 IC / IR 值即可入库，<b>不以验证器结果作为入库门槛</b>；可信度评级留给下游按需进行。</div>
+        <div class="tiersub">来源：${f.src_type?esc(f.src_type):'—'}${evTags.length?'　·　'+evTags.slice(0,3).map(esc).join('　·　'):''}</div>
+      </div>
+    </div>
+  </div>
+
+  ${f.definition?`<div class="sec"><h3>因子定义</h3><div class="txt">${esc(f.definition)}</div></div>`:''}
+  ${f.logic_notes?`<div class="sec"><h3>计算逻辑<span class="hint">点时可用性 / 口径</span></h3><div class="txt">${esc(f.logic_notes)}</div></div>`:''}
+
+  <div class="sec"><h3>因子公式<span class="hint">数学式 · 实现表达式 · 计算表达式</span></h3>
+    <div class="fbox">
+      <div class="frow"><div class="k">数学公式（LaTeX）</div>
+        <div class="v">${math ? `<div class="formula">${math}</div>` : `<span class="empty">无闭式公式：${esc(f.formula_note||'模型/流程型因子，方法见计算逻辑')}</span>`}</div></div>
+      ${f.formula_impl?`<div class="frow"><div class="k">实现表达式</div><div class="v"><span class="mono">${esc(f.formula_impl)}</span></div></div>`:''}
+      ${f.calc_expr?`<div class="frow"><div class="k">计算表达式（函数式）</div>
+        <div class="v"><pre class="code">${esc(fidOf(f)+' = '+f.calc_expr)}</pre></div></div>`:''}
+      ${f.formula_note&&math?`<div class="frow"><div class="k">说明</div><div class="v">${esc(f.formula_note)}</div></div>`:''}
+    </div>
+    ${Object.keys(LEGEND).length?`<details class="legend"><summary>记号说明（变量 / 函数 / 说明）</summary>
+      ${Object.entries(LEGEND).map(([k,v])=>`<div class="row"><b>${esc(k)}</b>${esc(v)}</div>`).join('')}</details>`:''}
+  </div>
+
+  <div class="sec"><h3>因子分布<span class="hint">${d?`真实面板 · ${esc(d.date_start)} 至 ${esc(d.date_end)}`:'未产出'}</span></h3>
+    ${d ? `<div class="chartbox">${densitySvg(d)}
+      <div class="stats">
+        <span>共 <b>${Number(d.n).toLocaleString()}</b> 样本</span>
+        <span>均值 <b>${fmt(d.mean)}</b></span><span>标准差 <b>${fmt(d.std)}</b></span>
+        <span>最小 <b>${fmt(d.min)}</b></span><span>P25 <b>${fmt(d.p25)}</b></span>
+        <span>中位数 <b>${fmt(d.median)}</b></span><span>P75 <b>${fmt(d.p75)}</b></span><span>最大 <b>${fmt(d.max)}</b></span>
+      </div></div>` : `<div class="empty">该因子尚未落地真实因子值，暂无分布（不影响入字典）。</div>`}
+  </div>
+
+  ${f.application?`<div class="sec"><h3>应用场景</h3><div class="txt">${esc(f.application)}</div></div>`:''}
+  ${f.cautions?`<div class="sec"><h3>A股实施注意事项</h3><div class="txt">${esc(f.cautions)}</div></div>`:''}
+  ${(evTags.length||Object.keys(m).length)?`<div class="sec"><h3>来源证据<span class="hint">原文披露 / 本库实测</span></h3>
+    <div class="txt">${(m.icir||m.ic)?`ICIR ${esc(m.icir||'—')}　IC ${esc(m.ic||'—')}${m.icir_basis?`　（ICIR 口径：${esc(m.icir_basis)}）`:''}<br>`:''}${m.evidence?esc(m.evidence):''}</div>
+    ${evTags.length?`<div style="margin-top:8px">${evTags.map(r=>`<span class="tag">${esc(r)}</span>`).join('')}</div>`:''}
+  </div>`:''}
+  ${f.next_step?`<div class="sec"><h3>下一步</h3><div class="txt">${esc(f.next_step)}</div></div>`:''}`;
+
+  document.getElementById('copyExpr').onclick = () => {
+    const t = `${fidOf(f)} = ${f.calc_expr}`;
     if(navigator.clipboard) navigator.clipboard.writeText(t);
-    b.textContent='已复制'; setTimeout(()=>{b.textContent='复制';},1200);
-  });
+    const b=document.getElementById('copyExpr'); b.textContent='已复制'; setTimeout(()=>{b.textContent='复制计算表达式';},1200);
+  };
+  document.getElementById('dlMeta').onclick = () => {
+    const d2 = (D.dictionary||[]).find(x=>x.factor_id===f.factor_id) || {};
+    const NL=String.fromCharCode(10), Q=String.fromCharCode(34);
+    const cols=Object.keys(d2);
+    const cell=v=>{const s=(v==null?'':String(v)); return (s.indexOf(NL)>=0||s.indexOf(',')>=0||s.indexOf(Q)>=0) ? Q+s.split(Q).join(Q+Q)+Q : s;};
+    const csv = cols.join(',')+NL+cols.map(c=>cell(d2[c])).join(',')+NL;
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    a.download = `${fidOf(f)}_metadata.csv`; a.click();
+  };
 }
 
 document.getElementById('themeBtn').onclick=()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+document.getElementById('q').addEventListener('input', render);
 let saved=null; try{ saved=localStorage.getItem('factordict-theme'); }catch(e){}
 if(saved) setTheme(saved);
-initCounts(); initFilters(); render();
+initHeader(); initFilters(); render();
 </script>
 </body>
 </html>
@@ -372,27 +440,21 @@ initCounts(); initFilters(); render();
 def main() -> None:
     snap = json.loads(DATA.read_text(encoding="utf-8"))
     dist = json.loads(DIST.read_text(encoding="utf-8")) if DIST.exists() else {"pool": {}, "factors": {}}
-
     pairs = {f["factor_id"].split(":", 1)[1]: (f.get("formula_latex") or "").strip()
              for f in snap["factors"] if (f.get("formula_latex") or "").strip()}
     math, bad = render_math_batch(pairs)
-
     snap["math"] = math
     snap["dist"] = dist.get("factors", {})
     snap["dist_pool"] = dist.get("pool", {})
     snap["cycle_order"] = ["快变（日频）", "中变（月频）", "慢变（季频）", "慢变（年度）", "事件驱动", "未标注"]
     snap["cycle_counts"] = {c: sum(1 for f in snap["factors"] if f.get("cycle_bucket") == c)
                             for c in snap["cycle_order"] if any(f.get("cycle_bucket") == c for f in snap["factors"])}
-    # 文档中心由 prepare_pages_bundle.py 注入
     snap.setdefault("docs_center", {"core": [], "digests": []})
     snap.setdefault("ext_links", [])
     html = HTML.replace("__DATA__", json.dumps(snap, ensure_ascii=False))
     (SITE / "index.html").write_text(html, encoding="utf-8")
-    print(json.dumps({
-        "page": str(SITE / "index.html"), "kb": round((SITE / "index.html").stat().st_size / 1024),
-        "factors": len(snap["factors"]), "公式 SVG": len(math), "渲染失败": bad,
-        "周期分布": snap["cycle_counts"],
-    }, ensure_ascii=False, indent=1))
+    print(json.dumps({"page": str(SITE / "index.html"), "kb": round((SITE / "index.html").stat().st_size / 1024),
+                      "factors": len(snap["factors"]), "公式 SVG": len(math), "渲染失败": bad}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
