@@ -1,19 +1,45 @@
 #!/usr/bin/env python3
 """生成"因子库目录"页面（对齐老师 factor-db-dashboard 的产品形态）：
-左侧因子列表 + 筛选（大类/来源/信任分级）+ 右侧详情（定义/公式/应用/注意/指标/证据）
-+ 信任分级图例 + 数据字典下载（CSV/JSON）。单文件自包含 HTML，数据内嵌。
+左侧因子列表 + 筛选（大类/来源/信任分级）+ 右侧详情（定义/**真公式**/口径/应用/注意/**因子分布**/指标/证据）
++ 信任分级图例 + 数据字典下载（CSV/JSON）。单文件自包含 HTML，数据内嵌、公式离线渲成 SVG（不依赖 CDN）。
 
-输入：~/Desktop/quant_research/site/factor-db/data/factors.json
+输入：~/Desktop/quant_research/site/factor-db/data/{factors.json,distributions.json}
 输出：~/Desktop/quant_research/site/factor-db/index.html
 """
 from __future__ import annotations
 
+import io
 import json
 import os
+import re
 from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+from matplotlib.figure import Figure  # noqa: E402
 
 SITE = Path(os.path.expanduser("~/Desktop/quant_research/site/factor-db"))
 DATA = SITE / "data" / "factors.json"
+DIST = SITE / "data" / "distributions.json"
+MATH_FONTSIZE = 12
+
+
+def render_math(latex: str, idx: int) -> str:
+    """把 LaTeX 渲成内联 SVG（matplotlib mathtext，离线）；id 加前缀避免多张 SVG 互相串字形。"""
+    fig = Figure(figsize=(9, 0.9))
+    fig.text(0.005, 0.35, f"${latex}$", fontsize=MATH_FONTSIZE, color="#0f172a")
+    buf = io.BytesIO()
+    fig.savefig(buf, format="svg", bbox_inches="tight", transparent=True)
+    svg = buf.getvalue().decode("utf-8")
+    svg = svg[svg.index("<svg"):]
+    prefix = f"f{idx}"
+    for ident in re.findall(r'id="([^"]+)"', svg):
+        svg = (svg.replace(f'id="{ident}"', f'id="{prefix}-{ident}"')
+                  .replace(f"url(#{ident})", f"url(#{prefix}-{ident})")
+                  .replace(f'href="#{ident}"', f'href="#{prefix}-{ident}"'))
+    return svg.replace("<svg ", '<svg style="max-width:100%;height:auto" ', 1)
+
 
 HTML = """<!DOCTYPE html>
 <html lang="zh-CN">
@@ -54,9 +80,12 @@ h2 span{font-weight:400;color:var(--mut);font-size:12px;margin-left:6px}
 .kv dt{color:var(--mut)}
 .kv dd{margin:0}
 code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#f3f4f6;padding:2px 6px;border-radius:5px;display:inline-block}
-pre{background:#0f172a;color:#e5e7eb;padding:10px 12px;border-radius:8px;overflow:auto;font-size:12.5px;margin:6px 0}
+.mathbox{overflow-x:auto;padding:8px 2px;border-bottom:1px dashed var(--line)}
+.impl{color:var(--mut);font-size:12.5px;margin-top:8px}
+.impl b{color:#374151;font-weight:600}
 ul{margin:6px 0;padding-left:18px}
 .metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.dist{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px;margin-bottom:10px}
 .metric{background:#f9fafb;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .metric b{display:block;font-size:15px}
 .metric span{color:var(--mut);font-size:11.5px}
@@ -80,7 +109,7 @@ footer{padding:10px 20px 30px;color:var(--mut);font-size:12px;max-width:1100px}
     <div style="margin-left:auto;display:flex;gap:8px">
       <button class="btn" id="dlCsv">下载数据字典 (CSV)</button>
       <button class="btn" id="dlJson">下载数据字典 (JSON)</button>
-      <a class="btn" id="portal" href="../index.html">← 因子目录（IC/ICIR 排名）</a>
+      <a class="btn" href="../index.html">← 因子目录（IC/ICIR 排名）</a>
     </div>
   </div>
   <div class="counts" id="counts"></div>
@@ -95,22 +124,28 @@ footer{padding:10px 20px 30px;color:var(--mut);font-size:12px;max-width:1100px}
     </div>
     <div id="list"></div>
   </aside>
-  <div id="detail"><section class="card"><div class="empty">从左侧选择一个因子，查看定义、公式、应用场景与验证证据。</div></section></div>
+  <div id="detail"><section class="card"><div class="empty">从左侧选择一个因子，查看定义、真公式、应用场景、因子分布与验证证据。</div></section></div>
 </main>
 <footer id="foot"></footer>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 const D = JSON.parse(document.getElementById('data').textContent);
 const TIERS = D.trust.tier_order, TD = D.trust.tier_definitions, TC = D.trust.tier_counts;
-const FACTORS = D.factors;
+const FACTORS = D.factors, MATH = D.math || {}, DIST = D.dist || {};
 const esc = s => (s==null?'':String(s)).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const badge = t => `<span class="badge" style="background:${(TD[t]||{}).color||'#9ca3af'}">${t}</span>`;
 const uniq = a => [...new Set(a.filter(Boolean))];
+const fmt = v => { if(v==null||v===''||isNaN(v)) return '—'; const a=Math.abs(v);
+  if(a===0) return '0'; if(a>=1e5||a<1e-3) return Number(v).toExponential(3);
+  return a>=100 ? Number(v).toFixed(2) : Number(v).toFixed(4); };
+const fidOf = f => f.factor_id.split(':')[1];
 
 function initCounts(){
   const st = D.stats, src = Object.entries(st.by_source).map(([k,v])=>`${esc(k)} ${v}`).join(' · ');
+  const nDist = Object.keys(DIST).length;
   document.getElementById('counts').innerHTML =
     `<span>共 <b>${st.total_factors}</b> 个因子</span><span>${Object.keys(st.by_category).length} 个大类</span>` +
+    `<span>真公式 <b>${Object.keys(MATH).length}</b> 条</span><span>因子分布 <b>${nDist}</b> 条</span>` +
     `<span>来源：${src}</span>` +
     TIERS.map(t=>`<span class="tierchip" data-tier="${t}" aria-pressed="false"><i class="dot" style="background:${TD[t].color}"></i>${t} ${TD[t].label} <b>${TC[t]}</b></span>`).join('') +
     `<span style="color:#9ca3af">点击分级可过滤</span>`;
@@ -118,10 +153,13 @@ function initCounts(){
     const t = el.dataset.tier, cur = el.getAttribute('aria-pressed')==='true';
     document.getElementById('fTier').value = cur ? '' : t; render();
   });
+  const pool = D.dist_pool || {};
   document.getElementById('foot').innerHTML =
     `<b>口径说明</b>：信任分级照 AgentMatrixLab 因子库的 S/A/B/C/D 定义——S 真值对照通过、A 九道验真全过、B 真实数据已接入、C 未在真实数据上产出、D 验证未通过。` +
-    `我们<b>目前 S=0、A=0</b>：没有官方真值 CSV 可比对，且验证器是 8 门、未做多重检验校正（DSR/FDR）、市场分段与冗余去重。` +
-    `缺口：${esc((D.missing_gates||[]).join('、'))}。本页仅为自有因子快照，<b>未提交进老师库</b>。生成时间 ${esc(D.generated_at)}。`;
+    `我们<b>目前 S=0、A=0</b>：没有官方真值 CSV 可比对，且验证器是 8 门、未做多重检验校正（DSR/FDR）、市场分段与冗余去重。缺口：${esc((D.missing_gates||[]).join('、'))}。` +
+    `<br><b>公式</b>：真公式（LaTeX 离线渲染）；实现表达式另列，不当作公式；模型/流程型因子无闭式公式，据实标注。` +
+    `<br><b>因子分布</b>：来自本地真实验证面板 ${esc(pool.source||'')}（${pool.stocks||0} 只 · ${esc(pool.date_start||'')} 至 ${esc(pool.date_end||'')} · ${(pool.rows||0).toLocaleString()} 行）；横轴裁到 P1–P99 便于显示，统计量为全量非空样本。` +
+    `<br>本页仅为自有因子快照，<b>未提交进老师库</b>。生成时间 ${esc(D.generated_at)}。`;
 }
 
 function initFilters(){
@@ -168,6 +206,31 @@ function render(){
   document.getElementById('cnt').textContent = rows.length;
 }
 
+function histSvg(d){
+  const W=660,H=186,PL=12,PR=12,PT=18,PB=26;
+  const bins=d.hist, edges=d.edges, max=Math.max(...bins), iw=W-PL-PR, bw=iw/bins.length;
+  const bars=bins.map((c,i)=>{const h=(H-PT-PB)*(c/max), x=PL+i*bw;
+    return `<rect x="${x.toFixed(1)}" y="${(H-PB-h).toFixed(1)}" width="${(bw-0.7).toFixed(1)}" height="${Math.max(h,0.4).toFixed(1)}" fill="#93c5fd" stroke="#60a5fa" stroke-width="0.4"/>`;}).join('');
+  const lo=edges[0], hi=edges[edges.length-1];
+  const ticks=[0,0.5,1].map(t=>{const x=PL+t*iw, v=lo+(hi-lo)*t;
+    return `<text x="${x.toFixed(1)}" y="${H-8}" font-size="10" fill="#6b7280" text-anchor="${t===0?'start':t===1?'end':'middle'}">${fmt(v)}</text>`;}).join('');
+  const top=`<text x="${PL}" y="11" font-size="10" fill="#9ca3af">每格最大计数 ${max.toLocaleString()}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="因子分布直方图">${bars}
+    <line x1="${PL}" y1="${H-PB}" x2="${W-PR}" y2="${H-PB}" stroke="#cbd5e1"/>${ticks}${top}</svg>`;
+}
+
+function distSection(f){
+  const d = DIST[fidOf(f)];
+  if(!d) return `<section class="card"><h2>因子分布<span>横截面因子值分布</span></h2>
+    <div class="empty" style="padding:6px 0">未产出：该因子没有落地真实因子值（缺数据源 / 未实现），故无分布可画。</div></section>`;
+  const cells=[['样本数',Number(d.n).toLocaleString()],['均值',fmt(d.mean)],['标准差',fmt(d.std)],['最小',fmt(d.min)],
+    ['P25',fmt(d.p25)],['中位数',fmt(d.median)],['P75',fmt(d.p75)],['最大',fmt(d.max)]];
+  return `<section class="card"><h2>因子分布<span>真实面板 · ${esc(d.date_start)} 至 ${esc(d.date_end)}</span></h2>
+    <div class="dist">${cells.map(([k,v])=>`<div class="metric"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>
+    ${histSvg(d)}
+    <div class="sub" style="margin-top:6px">横轴已裁到 P1–P99 便于显示；统计量为全量非空样本。</div></section>`;
+}
+
 function show(id){
   const f = FACTORS.find(x=>x.factor_id===id); if(!f) return;
   const m = f.metrics||{};
@@ -178,6 +241,11 @@ function show(id){
     ['优先级 / 状态',esc(f.priority||'—')+' · '+esc(f.status_color||f.status||'—')]];
   const met = [['ICIR',m.icir],['IC',m.ic],['t 值',m.t],['年化净收益',m.net_annualized],
     ['rank_ic_10d',m.rank_ic_10d],['t_stat',m.t_stat],['dd/vol',m.dd_vol_ratio]].filter(([,v])=>v!=null&&v!=='');
+  const math = MATH[fidOf(f)];
+  const fsec = `<section class="card"><h2>公式<span>真公式（LaTeX 渲染）</span></h2>
+    ${math ? `<div class="mathbox">${math}</div>` : `<div class="empty" style="padding:4px 0">无闭式公式：${esc(f.formula_note||'模型/流程型因子，方法见定义与计算逻辑。')}</div>`}
+    ${f.formula_impl?`<div class="impl"><b>实现表达式：</b><span class="mono">${esc(f.formula_impl)}</span></div>`:''}
+    ${f.formula_note&&math?`<div class="impl"><b>说明：</b>${esc(f.formula_note)}</div>`:''}</section>`;
   document.getElementById('detail').innerHTML = `
   <section class="card" style="display:flex;gap:12px;align-items:flex-start">
     <div>${badge(f.trust_tier)}</div>
@@ -188,10 +256,11 @@ function show(id){
     </div>
   </section>
   ${f.definition?`<section class="card"><h2>定义</h2><div>${esc(f.definition)}</div></section>`:''}
-  ${f.formula_expr?`<section class="card"><h2>公式 / 计算式</h2><pre>${esc(f.formula_expr)}</pre>${f.formula_latex?`<div class="mono">${esc(f.formula_latex)}</div>`:''}</section>`:''}
+  ${fsec}
+  ${distSection(f)}
   ${f.logic_notes?`<section class="card"><h2>口径说明<span>点时可用性 / ICIR 口径</span></h2><div>${esc(f.logic_notes)}</div></section>`:''}
   <section class="card"><h2>字段信息</h2><dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></section>
-  ${met.length||m.failed_gates?.length?`<section class="card"><h2>验证指标<span>真实 A 股实测</span></h2>
+  ${met.length||(m.failed_gates||[]).length?`<section class="card"><h2>验证指标<span>真实 A 股实测</span></h2>
     <div class="metrics">${met.map(([k,v])=>`<div class="metric"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>
     ${(m.failed_gates||[]).length?`<div style="margin-top:8px"><b>未过的门：</b>${m.failed_gates.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}</div>`:''}
     ${m.note?`<div class="sub" style="margin-top:6px">${esc(m.note)}</div>`:''}</section>`:''}
@@ -208,8 +277,10 @@ function download(name, text, type){
 function toCsv(rows){
   if(!rows.length) return '';
   const cols=Object.keys(rows[0]);
-  const q=v=>{const s=(v==null?'':String(v)); return /["\\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
-  return cols.join(',')+'\\n'+rows.map(r=>cols.map(c=>q(r[c])).join(',')).join('\\n');
+  const NL=String.fromCharCode(10), Q=String.fromCharCode(34);
+  const primary=v=>{const s=(v==null?'':String(v)); return s.indexOf(NL)>=0||s.indexOf(',')>=0||s.indexOf(Q)>=0;};
+  const cell=v=>{const s=(v==null?'':String(v)); return primary(s)? Q+s.split(Q).join(Q+Q)+Q : s;};
+  return cols.join(',')+NL+rows.map(r=>cols.map(c=>cell(r[c])).join(',')).join(NL);
 }
 document.getElementById('dlCsv').onclick=()=>download('factor_db_dictionary.csv', toCsv(D.dictionary), 'text/csv;charset=utf-8');
 document.getElementById('dlJson').onclick=()=>download('factor_db_dictionary.json', JSON.stringify(D.dictionary,null,1), 'application/json');
@@ -224,13 +295,27 @@ render();
 
 def main() -> None:
     snap = json.loads(DATA.read_text(encoding="utf-8"))
+    dist = json.loads(DIST.read_text(encoding="utf-8")) if DIST.exists() else {"pool": {}, "factors": {}}
+
+    math, missing = {}, []
+    for i, f in enumerate(snap["factors"]):
+        latex = (f.get("formula_latex") or "").strip()
+        if not latex:
+            continue
+        try:
+            math[f["factor_id"].split(":", 1)[1]] = render_math(latex, i)
+        except Exception as e:                      # 渲染失败要报出来，不能静默留白
+            missing.append({"factor": f["factor_id"], "error": f"{type(e).__name__}: {e}"})
+
+    snap["math"] = math
+    snap["dist"] = dist.get("factors", {})
+    snap["dist_pool"] = dist.get("pool", {})
     html = HTML.replace("__DATA__", json.dumps(snap, ensure_ascii=False))
     (SITE / "index.html").write_text(html, encoding="utf-8")
     print(json.dumps({
-        "page": str(SITE / "index.html"),
-        "kb": round((SITE / "index.html").stat().st_size / 1024),
-        "factors": len(snap["factors"]),
-        "tiers": snap["trust"]["tier_counts"],
+        "page": str(SITE / "index.html"), "kb": round((SITE / "index.html").stat().st_size / 1024),
+        "factors": len(snap["factors"]), "真公式 SVG": len(math), "分布接入": len(snap["dist"]),
+        "渲染失败": missing, "tiers": snap["trust"]["tier_counts"],
     }, ensure_ascii=False, indent=1))
 
 

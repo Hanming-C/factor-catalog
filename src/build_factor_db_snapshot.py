@@ -32,6 +32,7 @@ from pathlib import Path
 QR = Path(os.path.expanduser("~/Desktop/quant_research"))
 LIB = QR / "factor-library"
 OUT = QR / "site" / "factor-db" / "data"
+FORMULAS = OUT / "formulas.json"          # 真公式（LaTeX）+ 实现表达式 + 无闭式说明
 NS = "HM"                      # 因子 ID 命名空间：HM:<因子ID>
 
 # 与老师 factor_db/trust.py 对齐的分级定义（照抄口径，颜色沿用）
@@ -86,6 +87,7 @@ def trust_of(status_color: str, repro: str) -> tuple[str, list[str]]:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    formulas = json.loads(FORMULAS.read_text(encoding="utf-8")) if FORMULAS.exists() else {}
     dic = load(LIB / "因子字典.csv")
     lib = {r["因子ID"]: r for r in load(LIB / "A股中低频因子库.csv")}
     val = {r["因子ID"]: r for r in load(LIB / "validation_summary.csv")}
@@ -126,7 +128,9 @@ def main() -> None:
             "definition": definition or (f"{d.get('zh_name','')}：见计算式与逻辑说明。" if formula else ""),
             "calc_logic": formula,
             "formula_expr": formula,
-            "formula_latex": "",
+            "formula_latex": (formulas.get(fid) or {}).get("latex", ""),
+            "formula_impl": (formulas.get(fid) or {}).get("impl", formula),
+            "formula_note": (formulas.get(fid) or {}).get("note", ""),
             "logic_notes": " · ".join(x for x in [pit, (f"ICIR 口径：{icir_basis}" if icir_basis else "")] if x),
             "application": application,
             "cautions": (m.get("A股实施注意事项") or "").strip(),
@@ -151,7 +155,7 @@ def main() -> None:
         factors.append(rec)
         dictionary.append({k: rec[k] for k in (
             "factor_id", "name_cn", "name_en", "category", "subcategory", "data_source", "frequency",
-            "coverage", "history_start", "definition", "formula_expr", "formula_latex",
+            "coverage", "history_start",            "definition", "formula_expr", "formula_latex", "formula_impl",
             "application", "cautions", "trust_tier", "icir_tier", "priority")})
 
     by_source: dict[str, int] = {}
