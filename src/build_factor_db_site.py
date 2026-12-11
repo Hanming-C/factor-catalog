@@ -12,46 +12,44 @@
 """
 from __future__ import annotations
 
-import io
 import json
 import os
 import re
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
-
-import matplotlib
-
-matplotlib.use("Agg")
-from matplotlib.figure import Figure  # noqa: E402
 
 SITE = Path(os.path.expanduser("~/Desktop/quant_research/site/factor-db"))
 DATA = SITE / "data" / "factors.json"
 DIST = SITE / "data" / "distributions.json"
-MATH_PT = 12.0          # 渲染字号（pt）；输出尺寸换算成 em = pt / MATH_PT
+# 构建期用 MathJax（node）渲公式：支持完整 LaTeX 子集与**显示样式**（∑ 上下限、分式、\uparrow 等），
+# 输出尺寸单位是 ex（随 CSS font-size 缩放），路径内联（无 <use>/id，不串字形）。
+NODE = shutil.which("node") or "/Users/hanmingcui/.hermes/tools/node-26.12.1-darwin-arm64/bin/node"
+MATHJAX_DIR = Path(__file__).resolve().parent.parent / "tools" / "mathjax"
+TEX2SVG = MATHJAX_DIR / "tex2svg.cjs"
 
 
-def render_math(latex: str, idx: int) -> str:
-    """LaTeX → 内联 SVG。尺寸换算为 em（字号由 CSS 统一控制）；颜色用 currentColor 跟随主题。"""
-    fig = Figure(figsize=(9, 0.9))
-    fig.text(0.005, 0.35, f"${latex}$", fontsize=MATH_PT, color="#000000")
-    buf = io.BytesIO()
-    fig.savefig(buf, format="svg", bbox_inches="tight", transparent=True)
-    svg = buf.getvalue().decode("utf-8")
-    svg = svg[svg.index("<svg"):]
-
-    m = re.search(r'width="([\d.]+)pt" height="([\d.]+)pt"', svg)
-    if m:
-        w_em, h_em = float(m.group(1)) / MATH_PT, float(m.group(2)) / MATH_PT
-        svg = svg.replace(m.group(0), f'width="{w_em:.3f}em" height="{h_em:.3f}em"')
-    for pat in ("fill: #000000", "fill: black", "stroke: #000000", "stroke: black"):
-        svg = svg.replace(pat, pat.replace("#000000", "currentColor").replace("black", "currentColor"))
-
-    prefix = f"f{idx}"
-    for ident in re.findall(r'id="([^"]+)"', svg):
-        svg = (svg.replace(f'id="{ident}"', f'id="{prefix}-{ident}"')
-                  .replace(f"url(#{ident})", f"url(#{prefix}-{ident})")
-                  .replace(f'href="#{ident}"', f'href="#{prefix}-{ident}"'))
-    # matplotlib 对纯黑会省略 fill（默认黑），这里显式声明 currentColor 让公式跟随主题
-    return svg.replace("<svg ", '<svg class="math" fill="currentColor" stroke="currentColor" ', 1)
+def render_math_batch(pairs: dict[str, str]) -> tuple[dict[str, str], list[dict]]:
+    """批量 LaTeX → SVG（一条 node 调用）。返回 ({因子ID: svg}, 失败清单)。"""
+    if not pairs:
+        return {}, []
+    tmp = Path(tempfile.mkdtemp(prefix="mj-"))
+    inp, outp = tmp / "in.json", tmp / "out.json"
+    inp.write_text(json.dumps(pairs, ensure_ascii=False), encoding="utf-8")
+    proc = subprocess.run([NODE, str(TEX2SVG), str(inp), str(outp)],
+                          cwd=str(MATHJAX_DIR), capture_output=True, text=True, timeout=600)
+    if proc.returncode != 0 or not outp.exists():
+        raise RuntimeError(f"MathJax 渲染失败: {proc.stderr[-400:] or proc.stdout[-400:]}")
+    raw = json.loads(outp.read_text(encoding="utf-8"))
+    math, bad = {}, []
+    for fid, svg in raw.items():
+        if not isinstance(svg, str) or not svg.startswith("<svg"):
+            bad.append({"factor": fid, "error": str(svg)[:200]})
+            continue
+        svg = re.sub(r'\sstyle="vertical-align:[^"]*"', "", svg, count=1)   # 块级展示不需要行内对齐
+        math[fid] = svg.replace("<svg ", '<svg class="math" ', 1)
+    return math, bad
 
 
 HTML = """<!DOCTYPE html>
@@ -136,12 +134,12 @@ h2 span{font-weight:400;color:var(--mut);font-size:12px}
 .kv dd{margin:0;word-break:break-word}
 .mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
 .mono{background:var(--card-soft);border:1px solid var(--line);padding:2px 7px;border-radius:6px;display:inline-block}
-.formula{background:var(--math);border:1px solid var(--line);border-radius:13px;padding:12px 18px;min-height:82px;
- display:flex;align-items:center;overflow-x:auto}
-.formula svg.math{font-size:17px;flex:0 0 auto}
-.impl{margin-top:11px;font-size:12.5px;color:var(--mut);display:flex;gap:9px;align-items:flex-start;flex-wrap:wrap}
-.impl b{color:var(--fg);font-weight:600;white-space:nowrap}
-.nomath{border-left:3px solid var(--c);background:var(--card-soft);border-radius:10px;padding:11px 14px;color:var(--mut);font-size:13px}
+.formula{display:flex;justify-content:center;align-items:center;padding:12px 4px 14px;overflow-x:auto}
+.formula svg.math{font-size:20px;max-width:100%;height:auto;flex:0 0 auto}
+.impl{margin-top:2px;font-size:12.5px;color:var(--mut);line-height:1.75}
+.impl b{color:var(--fg);font-weight:600;margin-right:7px}
+.impl .mono{background:none;border:none;padding:0;color:var(--mut)}
+.nomath{color:var(--mut);font-size:13px;padding:2px 0}
 .metrics,.dist{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:9px}
 .metric{background:var(--card-soft);border:1px solid var(--line);border-radius:11px;padding:9px 11px;transition:.16s}
 .metric:hover{border-color:var(--acc);transform:translateY(-1px)}
@@ -322,7 +320,7 @@ function show(id){
   const met = [['ICIR',m.icir],['IC',m.ic],['t 值',m.t],['年化净收益',m.net_annualized],
     ['rank_ic_10d',m.rank_ic_10d],['t_stat',m.t_stat],['dd/vol',m.dd_vol_ratio]].filter(([,v])=>v!=null&&v!=='');
   const math = MATH[fidOf(f)];
-  const fsec = `<section class="card"><h2>公式<span>真公式 · LaTeX 渲染，字号统一</span></h2>
+  const fsec = `<section class="card"><h2>公式<span>LaTeX · MathJax 显示样式排版</span></h2>
     ${math ? `<div class="formula">${math}</div>` : `<div class="nomath">无闭式公式：${esc(f.formula_note||'模型/流程型因子，方法见定义与计算逻辑。')}</div>`}
     ${f.formula_impl?`<div class="impl"><b>实现表达式</b><span class="mono">${esc(f.formula_impl)}</span></div>`:''}
     ${f.formula_note&&math?`<div class="impl"><b>说明</b><span>${esc(f.formula_note)}</span></div>`:''}</section>`;
@@ -378,15 +376,9 @@ def main() -> None:
     snap = json.loads(DATA.read_text(encoding="utf-8"))
     dist = json.loads(DIST.read_text(encoding="utf-8")) if DIST.exists() else {"pool": {}, "factors": {}}
 
-    math, missing = {}, []
-    for i, f in enumerate(snap["factors"]):
-        latex = (f.get("formula_latex") or "").strip()
-        if not latex:
-            continue
-        try:
-            math[f["factor_id"].split(":", 1)[1]] = render_math(latex, i)
-        except Exception as e:                      # 渲染失败要报出来，不能静默留白
-            missing.append({"factor": f["factor_id"], "error": f"{type(e).__name__}: {e}"})
+    pairs = {f["factor_id"].split(":", 1)[1]: (f.get("formula_latex") or "").strip()
+             for f in snap["factors"] if (f.get("formula_latex") or "").strip()}
+    math, missing = render_math_batch(pairs)
 
     snap["math"] = math
     snap["dist"] = dist.get("factors", {})

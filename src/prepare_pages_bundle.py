@@ -93,6 +93,13 @@ def main() -> None:
             if f.is_file():
                 copied.append(str(f.relative_to(PUB)))
 
+    # 构建期公式渲染器（node + mathjax-full，见 src/README.md 的依赖说明）
+    tex2svg = Path(__file__).resolve().parent.parent / "tools" / "mathjax" / "tex2svg.cjs"
+    if tex2svg.is_file():
+        (PUB / "src").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(tex2svg, PUB / "src" / "tex2svg.cjs")
+        copied.append("src/tex2svg.cjs")
+
     scripts_dir = Path(__file__).resolve().parent
     for name in SRC_SCRIPTS:
         s = scripts_dir / name
