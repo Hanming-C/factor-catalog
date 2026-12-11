@@ -82,18 +82,37 @@ def match_archive(src_text: str, entries: list[dict]):
     return best[1] if best else None
 
 
-def resolve_links(src_text: str, src_url: str, entries: list[dict]) -> list[dict]:
-    """每个因子的可点来源：原文外链 / 文献库存档 PDF / 本库出处。"""
+def num_pdf_map(entries: list[dict]) -> dict:
+    """文献库里带编号的原文 PDF：[n] → 文件名（用编号对上"原始文献编号"）。"""
+    out = {}
+    for e in entries:
+        f = os.path.basename(e.get("file_published") or "")
+        m = re.match(r"\[(\d+)\]", f)
+        if m:
+            out[m.group(1)] = f
+    return out
+
+
+def resolve_links(src_text: str, src_url: str, entries: list[dict], num_pdf: dict) -> list[dict]:
+    """每个因子的可点来源：原文外链 / 编号对应原文 PDF / 文献库存档 PDF。没有原文就返回空。"""
     out: list[dict] = []
     if src_url:
         out.append({"kind": "原文", "label": "原文链接", "url": src_url})
+    # 「库内既有」因子的原始文献编号 [n] → 直接对上文献库里的编号原文 PDF
+    nums = sorted({int(x) for x in re.findall(r"\[(\d+)\]", src_text or "")})
+    for n in nums:
+        f = num_pdf.get(str(n))
+        if f:
+            short = re.sub(r"^\[\d+\]", "", f[:-4])[:34]
+            out.append({"kind": "原文", "label": "原始文献 [" + str(n) + "] · " + short,
+                        "url": LIT_SITE + "/pdf/" + f})
+        else:
+            out.append({"kind": "缺", "label": "原始文献 [" + str(n) + "] 原文尚未入库", "url": ""})
     e = match_archive(src_text, entries) if entries else None
     if e and e.get("file_published"):
         label = e.get("series") or e.get("title") or e.get("id")
         out.append({"kind": "存档", "label": "文献库存档 PDF · " + str(label),
                     "url": LIT_SITE + "/" + str(e["file_published"])})
-    if not out or src_text.startswith("库内既有") or src_text.startswith("deterministic_validation"):
-        out.append({"kind": "本库", "label": "本库因子库 CSV（该因子所在主表）", "url": LIB_CSV_URL})
     return out
 
 # 因子变化周期：从主表「推荐更新/调仓频率」抽出"更新/计算频率"部分归类（不做推断，原文没写的记「未标注」）
@@ -124,6 +143,7 @@ def main() -> None:
     lib = {r["因子ID"]: r for r in load(LIB / "A股中低频因子库.csv")}
     val = {r["因子ID"]: r for r in load(LIB / "validation_summary.csv")}
     lit_entries = load_lit_entries()
+    num_pdf = num_pdf_map(lit_entries)
 
     factors, dictionary = [], []
     for d in dic:
@@ -143,7 +163,9 @@ def main() -> None:
                             (d.get("link") or "").strip()] if x]
         measured = bool(d.get("icir") or v.get("rank_ic_10d"))
         src_text = (d.get("source") or "").strip()
-        links = resolve_links(src_text, (d.get("link") or "").strip(), lit_entries)
+        links = resolve_links(src_text, (d.get("link") or "").strip(), lit_entries, num_pdf)
+        if not any(l["url"] for l in links) and (d.get("src_type") or "").strip() in ("券商研报", "高校论文"):
+            links.append({"kind": "缺", "label": "尚未取到该报告的原文链接", "url": ""})
 
         rec = {
             "factor_id": f"{NS}:{fid}",
@@ -191,10 +213,11 @@ def main() -> None:
             "coverage", "history_start",            "definition", "formula_expr", "formula_latex", "formula_impl", "calc_expr",
             "application", "cautions", "cycle", "cycle_bucket", "frequency_raw",
             "trust_tier", "priority")})
-        by_kind = {l["kind"]: l["url"] for l in links}
-        dictionary[-1].update({"link_original": by_kind.get("原文", ""),
-                               "link_archive": by_kind.get("存档", ""),
-                               "link_local": by_kind.get("本库", "")})
+        by_kind: dict[str, list[str]] = {}
+        for l in links:
+            by_kind.setdefault(l["kind"], []).append(l["url"])
+        dictionary[-1].update({"link_original": " ; ".join(by_kind.get("原文", [])),
+                               "link_archive": " ; ".join(by_kind.get("存档", []))})
 
     by_source: dict[str, int] = {}
     for r in factors:

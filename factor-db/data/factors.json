@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T17:04:16+08:00",
+ "generated_at": "2026-12-11T17:17:17+08:00",
  "mode": "static-snapshot",
  "note": "自有因子字典快照：收录口径为「多多益善」，只要文献/研报给出因子定义与 IC / IR 值即可入库，不走验证器，因此不输出三色/门禁/分级字段；字段为自有一套（因子 ID / 名称 / 大类·子类 / 数据来源 / 频率·覆盖 / 样本起始 / 定义 / 公式 / 逻辑 / 应用 / 注意 / 来源与原文链接），分类按因子变化周期。",
  "stats": {
@@ -85,13 +85,7 @@
     "[Detzel 2026-11-30 SSRN 7731819；库内 IVOL_60 补全]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -138,13 +132,7 @@
     "[方正证券 2026-11-29 综合量价；东吴 2026-12-03 影线讨论]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -191,13 +179,7 @@
     "[8]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -244,13 +226,7 @@
     "[8][9]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -297,13 +273,7 @@
     "[5][8][9][10]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -350,13 +320,7 @@
     "[5][8][9][10]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -403,13 +367,7 @@
     "[5][8][10]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -456,13 +414,7 @@
     "[8]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -509,13 +461,7 @@
     "[8][10]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -562,13 +508,7 @@
     "[5][8][10]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -615,13 +555,7 @@
     "[5][7][8]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -668,13 +602,7 @@
     "[8][9]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -721,13 +649,7 @@
     "[5][8][10]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -774,13 +696,7 @@
     "[天风证券 2026-12-08 《因子选股双周报》]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -827,13 +743,7 @@
     "[东吴证券 2026-12-03 《PLUS的新K线》]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -880,13 +790,7 @@
     "[8][9]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -933,13 +837,7 @@
     "[东吴证券 2026-12-03 《PLUS的新K线》]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -986,13 +884,7 @@
     "[东吴证券 2026-12-03 《技术分析拥抱选股因子(十七)：PLUS的新K线》]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -1039,13 +931,7 @@
     "[5][8][9]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -1092,13 +978,7 @@
     "[东吴证券 2026-12-03 《PLUS的新K线》]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [
-    {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
-    }
-   ],
+   "source_links": [],
    "src_type": "自有复现（真实A股）"
   },
   {
@@ -1778,9 +1658,9 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "缺",
+     "label": "尚未取到该报告的原文链接",
+     "url": ""
     }
    ],
    "src_type": "券商研报"
@@ -1871,9 +1751,19 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [5] · 申万宏源-中美股市风格共振",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [6] · FamaFrench2015-FiveFactor",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -1917,9 +1807,19 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [5] · 申万宏源-中美股市风格共振",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [6] · FamaFrench2015-FiveFactor",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -1963,9 +1863,14 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "缺",
+     "label": "原始文献 [10] 原文尚未入库",
+     "url": ""
     }
    ],
    "src_type": "库内既有"
@@ -2009,9 +1914,19 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [6] · FamaFrench2015-FiveFactor",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "缺",
+     "label": "原始文献 [10] 原文尚未入库",
+     "url": ""
     }
    ],
    "src_type": "库内既有"
@@ -2055,9 +1970,19 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [5] · 申万宏源-中美股市风格共振",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "缺",
+     "label": "原始文献 [10] 原文尚未入库",
+     "url": ""
     }
    ],
    "src_type": "库内既有"
@@ -2101,9 +2026,29 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [2] · 王熙-A股市场的时变多因子模型",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[2]王熙-A股市场的时变多因子模型.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [6] · FamaFrench2015-FiveFactor",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [7] · HouXueZhang-NBERw18435",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9] · 海通证券-选股因子系列98",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -2147,9 +2092,19 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [6] · FamaFrench2015-FiveFactor",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9] · 海通证券-选股因子系列98",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -2193,9 +2148,19 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [6] · FamaFrench2015-FiveFactor",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [7] · HouXueZhang-NBERw18435",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -2239,9 +2204,14 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "缺",
+     "label": "原始文献 [10] 原文尚未入库",
+     "url": ""
     }
    ],
    "src_type": "库内既有"
@@ -2285,9 +2255,14 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [7] · HouXueZhang-NBERw18435",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -2331,9 +2306,14 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "缺",
+     "label": "原始文献 [10] 原文尚未入库",
+     "url": ""
     }
    ],
    "src_type": "库内既有"
@@ -2377,9 +2357,19 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9] · 海通证券-选股因子系列98",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
+    },
+    {
+     "kind": "缺",
+     "label": "原始文献 [10] 原文尚未入库",
+     "url": ""
     }
    ],
    "src_type": "库内既有"
@@ -2423,9 +2413,19 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9] · 海通证券-选股因子系列98",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
+    },
+    {
+     "kind": "缺",
+     "label": "原始文献 [10] 原文尚未入库",
+     "url": ""
     }
    ],
    "src_type": "库内既有"
@@ -2469,9 +2469,14 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9] · 海通证券-选股因子系列98",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -2515,9 +2520,14 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9] · 海通证券-选股因子系列98",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -2561,9 +2571,14 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9] · 海通证券-选股因子系列98",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -2607,9 +2622,19 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [7] · HouXueZhang-NBERw18435",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9] · 海通证券-选股因子系列98",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -2653,9 +2678,14 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9] · 海通证券-选股因子系列98",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -2699,9 +2729,14 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9] · 海通证券-选股因子系列98",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -2745,9 +2780,9 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -2791,9 +2826,14 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9] · 海通证券-选股因子系列98",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -2837,9 +2877,14 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9] · 海通证券-选股因子系列98",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -2883,9 +2928,19 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9] · 海通证券-选股因子系列98",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
+    },
+    {
+     "kind": "缺",
+     "label": "原始文献 [10] 原文尚未入库",
+     "url": ""
     }
    ],
    "src_type": "库内既有"
@@ -2929,9 +2984,24 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [5] · 申万宏源-中美股市风格共振",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9] · 海通证券-选股因子系列98",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
+    },
+    {
+     "kind": "缺",
+     "label": "原始文献 [10] 原文尚未入库",
+     "url": ""
     }
    ],
    "src_type": "库内既有"
@@ -2975,9 +3045,9 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -3021,9 +3091,9 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -3067,9 +3137,14 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9] · 海通证券-选股因子系列98",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -3113,9 +3188,9 @@
    ],
    "source_links": [
     {
-     "kind": "本库",
-     "label": "本库因子库 CSV（该因子所在主表）",
-     "url": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+     "kind": "原文",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
    "src_type": "库内既有"
@@ -3145,8 +3220,7 @@
    "trust_tier": "未评级",
    "priority": "A",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:AMPLITUDE_20",
@@ -3171,8 +3245,7 @@
    "trust_tier": "未评级",
    "priority": "B",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:MAXRET_20",
@@ -3197,8 +3270,7 @@
    "trust_tier": "未评级",
    "priority": "B",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:TURNOVER_CHANGE",
@@ -3223,8 +3295,7 @@
    "trust_tier": "未评级",
    "priority": "B",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:VOL_20",
@@ -3249,8 +3320,7 @@
    "trust_tier": "未评级",
    "priority": "A",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:VOL_60",
@@ -3275,8 +3345,7 @@
    "trust_tier": "未评级",
    "priority": "A",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:TURNOVER_20",
@@ -3301,8 +3370,7 @@
    "trust_tier": "未评级",
    "priority": "A",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:TURNOVER_VOL_60",
@@ -3327,8 +3395,7 @@
    "trust_tier": "未评级",
    "priority": "C",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:BETA_252",
@@ -3353,8 +3420,7 @@
    "trust_tier": "未评级",
    "priority": "A",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:SIZE_FLOAT",
@@ -3379,8 +3445,7 @@
    "trust_tier": "未评级",
    "priority": "A",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:MOM_12_1",
@@ -3405,8 +3470,7 @@
    "trust_tier": "未评级",
    "priority": "A",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:REV_3M",
@@ -3431,8 +3495,7 @@
    "trust_tier": "未评级",
    "priority": "B",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:AMIHUD_20",
@@ -3457,8 +3520,7 @@
    "trust_tier": "未评级",
    "priority": "A",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:INTRADAY_REV_20",
@@ -3483,8 +3545,7 @@
    "trust_tier": "未评级",
    "priority": "A",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:NRET_20",
@@ -3509,8 +3570,7 @@
    "trust_tier": "未评级",
    "priority": "A",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:REV_1M",
@@ -3535,8 +3595,7 @@
    "trust_tier": "未评级",
    "priority": "A",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:SHADOW_RATIO_20",
@@ -3561,8 +3620,7 @@
    "trust_tier": "未评级",
    "priority": "B",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:KPLUS_20",
@@ -3587,8 +3645,7 @@
    "trust_tier": "未评级",
    "priority": "A",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:MOM_6_1",
@@ -3613,8 +3670,7 @@
    "trust_tier": "未评级",
    "priority": "A",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:PLUS_20",
@@ -3639,8 +3695,7 @@
    "trust_tier": "未评级",
    "priority": "B",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:综合量价因子（16个高频量价合成）",
@@ -3665,8 +3720,7 @@
    "trust_tier": "未评级",
    "priority": "中",
    "link_original": "https://finance.sina.com.cn/roll/2026-12-01/doc-inkarnqf2924307.shtml",
-   "link_archive": "",
-   "link_local": ""
+   "link_archive": ""
   },
   {
    "factor_id": "HM:产能周期文本因子",
@@ -3691,8 +3745,7 @@
    "trust_tier": "未评级",
    "priority": "中",
    "link_original": "https://finance.sina.com.cn/stock/stockzmt/2026-12-04/doc-inkaxhpq8738594.shtml",
-   "link_archive": "",
-   "link_local": ""
+   "link_archive": ""
   },
   {
    "factor_id": "HM:研报文本复合因子",
@@ -3717,8 +3770,7 @@
    "trust_tier": "未评级",
    "priority": "中",
    "link_original": "https://finance.sina.com.cn/stock/stockzmt/2026-12-04/doc-inkaxhpq8738594.shtml",
-   "link_archive": "",
-   "link_local": ""
+   "link_archive": ""
   },
   {
    "factor_id": "HM:深度学习全频段融合因子",
@@ -3743,8 +3795,7 @@
    "trust_tier": "未评级",
    "priority": "高",
    "link_original": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/849880898945/index.phtml",
-   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/券商研报_华泰证券_金工量化投资周报_AI因子超额收益维持稳定_20261206.pdf",
-   "link_local": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/券商研报_华泰证券_金工量化投资周报_AI因子超额收益维持稳定_20261206.pdf"
   },
   {
    "factor_id": "HM:Score_v5 深度学习因子",
@@ -3769,8 +3820,7 @@
    "trust_tier": "未评级",
    "priority": "中",
    "link_original": "https://www.nxny.com/stype_1009/",
-   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/券商研报_华源证券_深度学习因子周报_Score_v5_20261013.pdf",
-   "link_local": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/券商研报_华源证券_深度学习因子周报_Score_v5_20261013.pdf"
   },
   {
    "factor_id": "HM:GAN_GRU 因子",
@@ -3795,8 +3845,7 @@
    "trust_tier": "未评级",
    "priority": "中",
    "link_original": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/849455026967/index.phtml",
-   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/券商研报_西南证券_机器学习因子选股月报_2026年12月_20261201.pdf",
-   "link_local": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/券商研报_西南证券_机器学习因子选股月报_2026年12月_20261201.pdf"
   },
   {
    "factor_id": "HM:因子状态切换/因子轮动",
@@ -3821,8 +3870,7 @@
    "trust_tier": "未评级",
    "priority": "低",
    "link_original": "https://www.vzkoo.com/read/123621152059000178f77ad1d27c.html",
-   "link_archive": "",
-   "link_local": ""
+   "link_archive": ""
   },
   {
    "factor_id": "HM:结构化情绪因子（特征解释 vs 残差）",
@@ -3847,8 +3895,7 @@
    "trust_tier": "未评级",
    "priority": "中",
    "link_original": "https://arxiv.org/abs/2612.09376",
-   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/Structural_Attention_and_Sentiment.pdf",
-   "link_local": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/Structural_Attention_and_Sentiment.pdf"
   },
   {
    "factor_id": "HM:VolSDEFactor 符号波动率因子",
@@ -3873,8 +3920,7 @@
    "trust_tier": "未评级",
    "priority": "中",
    "link_original": "https://arxiv.org/abs/2612.03947",
-   "link_archive": "",
-   "link_local": ""
+   "link_archive": ""
   },
   {
    "factor_id": "HM:宏观新闻跳跃风险因子",
@@ -3899,8 +3945,7 @@
    "trust_tier": "未评级",
    "priority": "低",
    "link_original": "https://arxiv.org/abs/2604.13458",
-   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/Interpretable_Systematic_Risk_around_the_Clock_v2_.pdf",
-   "link_local": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/Interpretable_Systematic_Risk_around_the_Clock_v2_.pdf"
   },
   {
    "factor_id": "HM:同行相对现金盈利 PR-CP",
@@ -3925,8 +3970,7 @@
    "trust_tier": "未评级",
    "priority": "高",
    "link_original": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7734979",
-   "link_archive": "",
-   "link_local": ""
+   "link_archive": ""
   },
   {
    "factor_id": "HM:预期特质波动率 Expected IVOL",
@@ -3951,8 +3995,7 @@
    "trust_tier": "未评级",
    "priority": "中",
    "link_original": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7731819",
-   "link_archive": "",
-   "link_local": ""
+   "link_archive": ""
   },
   {
    "factor_id": "HM:债券信号股票因子",
@@ -3977,8 +4020,7 @@
    "trust_tier": "未评级",
    "priority": "低",
    "link_original": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7527218",
-   "link_archive": "",
-   "link_local": ""
+   "link_archive": ""
   },
   {
    "factor_id": "HM:长期动量 MOM_24_1",
@@ -4003,8 +4045,7 @@
    "trust_tier": "未评级",
    "priority": "高",
    "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_archive": ""
   },
   {
    "factor_id": "HM:总量净股票发行 NSI",
@@ -4029,8 +4070,7 @@
    "trust_tier": "未评级",
    "priority": "低",
    "link_original": "https://doi.org/10.1111/fire.70094",
-   "link_archive": "",
-   "link_local": ""
+   "link_archive": ""
   },
   {
    "factor_id": "HM:BP",
@@ -4054,9 +4094,8 @@
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
    "priority": "A",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:EP_TTM",
@@ -4080,9 +4119,8 @@
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
    "priority": "A",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:SP_TTM",
@@ -4106,9 +4144,8 @@
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
    "priority": "A",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:CFP_TTM",
@@ -4132,9 +4169,8 @@
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
    "priority": "A",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:DIVYIELD",
@@ -4158,9 +4194,8 @@
    "frequency_raw": "事件更新；月调仓",
    "trust_tier": "未评级",
    "priority": "A",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:ROE_TTM",
@@ -4184,9 +4219,8 @@
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
    "priority": "A",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[2]王熙-A股市场的时变多因子模型.pdf ; https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:ROA_TTM",
@@ -4210,9 +4244,8 @@
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
    "priority": "A",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:GPOA",
@@ -4236,9 +4269,8 @@
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
    "priority": "A",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:CFO_NI",
@@ -4262,9 +4294,8 @@
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
    "priority": "A",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:ACCRUALS",
@@ -4288,9 +4319,8 @@
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
    "priority": "B",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:LEV",
@@ -4314,9 +4344,8 @@
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
    "priority": "A",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:REV_YOY",
@@ -4340,9 +4369,8 @@
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
    "priority": "A",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:NP_YOY",
@@ -4366,9 +4394,8 @@
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
    "priority": "A",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:ROE_DELTA_YOY",
@@ -4392,9 +4419,8 @@
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
    "priority": "A",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:GROSSPROFIT_YOY",
@@ -4418,9 +4444,8 @@
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
    "priority": "B",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:NP_ACCEL",
@@ -4444,9 +4469,8 @@
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
    "priority": "B",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:SUE",
@@ -4470,9 +4494,8 @@
    "frequency_raw": "事件更新；周/月调仓",
    "trust_tier": "未评级",
    "priority": "B",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:EPS_REV_3M",
@@ -4496,9 +4519,8 @@
    "frequency_raw": "日/周更新；月调仓",
    "trust_tier": "未评级",
    "priority": "B",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:ANALYST_UPDOWN_3M",
@@ -4522,9 +4544,8 @@
    "frequency_raw": "日/周更新；月调仓",
    "trust_tier": "未评级",
    "priority": "B",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:EST_DISPERSION",
@@ -4548,9 +4569,8 @@
    "frequency_raw": "日/周更新；月调仓",
    "trust_tier": "未评级",
    "priority": "C",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:TARGET_RETURN",
@@ -4574,9 +4594,8 @@
    "frequency_raw": "日/周更新；月调仓",
    "trust_tier": "未评级",
    "priority": "C",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:INDUSTRY_MOM_12_1",
@@ -4600,9 +4619,8 @@
    "frequency_raw": "月计算；月调仓",
    "trust_tier": "未评级",
    "priority": "B",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:IVOL_60",
@@ -4626,9 +4644,8 @@
    "frequency_raw": "日/月更新；月调仓",
    "trust_tier": "未评级",
    "priority": "B",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:DIV_STABILITY",
@@ -4652,9 +4669,8 @@
    "frequency_raw": "年度/事件更新；月调仓",
    "trust_tier": "未评级",
    "priority": "B",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:FUND_HOLD_DELTA",
@@ -4678,9 +4694,8 @@
    "frequency_raw": "季/半年更新；月调仓",
    "trust_tier": "未评级",
    "priority": "B",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:PLEDGE_RATIO",
@@ -4704,9 +4719,8 @@
    "frequency_raw": "事件更新；月调仓",
    "trust_tier": "未评级",
    "priority": "C",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:PEAD_21",
@@ -4730,9 +4744,8 @@
    "frequency_raw": "事件驱动；周/月汇总",
    "trust_tier": "未评级",
    "priority": "B",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:SHARECOUNT_CHANGE",
@@ -4756,9 +4769,8 @@
    "frequency_raw": "季报更新；月调仓",
    "trust_tier": "未评级",
    "priority": "C",
-   "link_original": "",
-   "link_archive": "",
-   "link_local": "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+   "link_archive": ""
   }
  ]
 }

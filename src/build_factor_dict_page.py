@@ -169,6 +169,9 @@ pre.code{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-s
  background:var(--card2);flex:0 0 auto;font-weight:600}
 .linklist a span{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .linklist a i{font-style:normal;color:var(--mut);font-size:11.5px;margin-left:auto;flex:0 0 auto}
+.linklist .miss{display:flex;align-items:center;gap:10px;border:1px dashed var(--line);border-radius:10px;
+ padding:8px 12px;color:var(--mut);font-size:12.5px}
+.linklist .miss b{font-size:11.5px;border:1px dashed var(--line);border-radius:6px;padding:1px 7px;font-weight:600}
 /* ---------- 底栏 ---------- */
 footer{margin:0 20px;border-top:1px solid var(--line);padding:12px 0 40px;color:var(--mut);font-size:12px;max-width:1320px}
 .fbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
@@ -260,7 +263,7 @@ function initHeader(){
     `<b>收录口径</b>　本字典<b>多多益善</b>：文献/研报只要给出<b>因子定义 + IC / IR 值</b>即可直接收录，<b>不走验证器</b>，故页面上不出现红/黄/绿三色。` +
     `<br><b>分类</b>　按<b>因子变化周期</b>分组（源自主表更新频率，不推断；原文未写的标"未标注"），同时保留「大类 / 子类」维度。` +
     `<br><b>字段</b>　因子 ID（<span class="mono">HM:</span> 命名空间）· 名称 · 大类/子类 · 数据来源 · 频率/覆盖 · 样本起始 · 定义 · 公式 · 逻辑说明 · 应用 · 注意 · 来源与原文链接。` +
-    `<br><b>来源</b>　每个因子的「来源与原文」区给出可点链接：原文外链（arXiv / SSRN / 研报页）· 文献库存档 PDF · 本库主表出处。`;
+    `<br><b>来源</b>　每个因子的「来源与原文」区给出可点链接：原文外链（arXiv / SSRN / 研报页）· 原始文献编号对应的存档原文 PDF · 文献库存档 PDF；自有复现因子没有外部原文，会如实标注。`;
 }
 
 const LIMIT = 8;          // 每个筛选组默认先展示这么多，其余折叠
@@ -383,7 +386,7 @@ function show(id){
       <div class="dsub">${esc(f.factor_id)}</div>
     </div>
     <div class="dbtns">
-      ${srclinks.filter(l=>l.kind==='原文').map(l=>`<a class="btn primary" href="${esc(l.url)}" target="_blank" rel="noopener">查看原文 ↗</a>`).join('')}
+      ${srclinks.filter(l=>l.kind==='原文'&&l.url).slice(0,1).map(l=>`<a class="btn primary" href="${esc(l.url)}" target="_blank" rel="noopener">查看原文 ↗</a>`).join('')}
       <button class="btn" id="dlMeta">导出元数据 CSV</button>
       ${f.calc_expr?`<button class="btn" id="copyExpr">复制计算表达式</button>`:''}
     </div>
@@ -430,8 +433,13 @@ function show(id){
   ${f.application?`<div class="sec"><h3>应用场景</h3><div class="txt">${esc(f.application)}</div></div>`:''}
   ${f.cautions?`<div class="sec"><h3>A股实施注意事项</h3><div class="txt">${esc(f.cautions)}</div></div>`:''}
   ${(evTags.length||Object.keys(m).length||srclinks.length)?`<div class="sec"><h3>来源与原文<span class="hint">点击直达</span></h3>
-    ${srclinks.length?`<div class="linklist">${srclinks.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener"><b>${esc(l.kind)}</b><span>${esc(l.label)}</span><i>${esc(host(l.url))} ↗</i></a>`).join('')}</div>`
-      :`<div class="empty">该因子暂无外链（来源：${esc(evTags.join(' · ')||'—')}）</div>`}
+    ${srclinks.length?`<div class="linklist">${
+        srclinks.map(l=>l.url
+          ? `<a href="${esc(l.url)}" target="_blank" rel="noopener"><b>${esc(l.kind)}</b><span>${esc(l.label)}</span><i>${esc(host(l.url))} ↗</i></a>`
+          : `<div class="miss"><b>${esc(l.kind)}</b><span>${esc(l.label)}</span></div>`).join('')}</div>`
+      :(f.src_type==='自有复现（真实A股）'
+         ? `<div class="empty"><b>自有复现因子</b>——本库用真实 A 股面板（2020–2026）实测产出，<b>没有外部原文</b>；构造口径见上方「因子公式 / 计算逻辑」。</div>`
+         : `<div class="empty">暂无原文链接（来源：${esc(evTags.join(' · ')||'—')}）</div>`)}
     <div class="txt" style="margin-top:10px">${(m.icir||m.ic)?`ICIR ${esc(m.icir||'—')}　IC ${esc(m.ic||'—')}${m.icir_basis?`　（ICIR 口径：${esc(m.icir_basis)}）`:''}<br>`:''}${m.evidence?esc(m.evidence):''}</div>
     ${evTags.length?`<div style="margin-top:8px">${evTags.map(r=>`<span class="tag">${esc(r)}</span>`).join('')}</div>`:''}
   </div>`:''}
