@@ -27,37 +27,41 @@ header{display:flex;align-items:center;gap:13px;padding:13px 20px;border-bottom:
 .hstats b{color:var(--fg);font-weight:600}
 .hbtns{display:flex;gap:8px;align-items:center;margin-left:14px}
 /* ---------- 布局 ---------- */
-main{display:grid;grid-template-columns:330px 1fr;gap:18px;padding:16px 20px 30px;align-items:start;max-width:1640px}
+main{display:grid;grid-template-columns:348px 1fr;gap:18px;padding:16px 20px 30px;align-items:start;max-width:1640px}
 aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
  position:sticky;top:74px;max-height:calc(100vh - 96px);display:flex;flex-direction:column}
-.filters{padding:12px 12px 10px;border-bottom:1px solid var(--line);max-height:44vh;overflow:auto}
+.filters{padding:13px 13px 11px;border-bottom:1px solid var(--line);flex:0 0 auto;max-height:38vh;overflow:auto}
 .filters::-webkit-scrollbar{width:8px}.filters::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px}
 .searchwrap{position:relative;margin-bottom:12px}
 .searchwrap>svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.45}
 input.search{width:100%;padding:9px 11px 9px 33px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:13px;
  background:var(--card);color:var(--fg)}
 input.search:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--ring)}
-.grp{margin-bottom:10px}
-.glabel{font-size:11.5px;color:var(--mut);margin:0 0 6px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:999px;padding:3px 9px;
- font-size:11.8px;cursor:pointer;transition:.14s;white-space:nowrap}
+.grp{margin-bottom:12px}
+.glabel{font-size:12px;color:var(--mut);margin:0 0 7px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:999px;padding:4.5px 11px;
+ font-size:12.4px;cursor:pointer;transition:.14s;white-space:nowrap}
+.chip.more{color:var(--mut);border-style:dashed}
 .chip:hover{border-color:var(--acc)}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .chip i{font-style:normal;opacity:.75;margin-left:4px}
 .countline{padding:7px 13px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
- font-size:12px;color:var(--mut);background:var(--card2)}
-#list{overflow:auto;padding:4px 0 8px}
+ font-size:12px;color:var(--mut);background:var(--card2);flex:0 0 auto}
+#list{flex:1 1 auto;min-height:170px;overflow:auto;padding:4px 0 8px}
 #list::-webkit-scrollbar{width:9px}#list::-webkit-scrollbar-thumb{background:var(--line2);border-radius:9px}
 .grphead{padding:8px 13px 4px;font-size:11.5px;color:var(--mut);letter-spacing:.3px}
-.item{border:1px solid var(--line);border-radius:11px;margin:7px 10px;padding:9px 11px;background:var(--card);
- cursor:pointer;transition:.15s}
+.item{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;
+ margin:6px 9px;padding:8px 10px;background:var(--card);cursor:pointer;transition:.15s}
 .item:hover{border-color:var(--line2);background:var(--hover)}
 .item.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--ring)}
-.item .nm{font-size:13.5px;font-weight:650}
-.item .fid{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.3px;color:var(--mut);margin-top:2px}
-.item .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
-.mini{border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:11px;color:var(--mut);background:var(--card2)}
+.item .itxt{flex:1;min-width:0}
+.item .nm{font-size:13.2px;font-weight:650;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .meta2{color:var(--mut);font-size:11.2px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .meta2 .fid{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.item .meta2 .dot{opacity:.45;margin:0 5px}
+.mini{border:1px solid var(--line);border-radius:6px;padding:1.5px 7px;font-size:10.8px;color:var(--mut);
+ background:var(--card2);white-space:nowrap;flex:0 0 auto;margin-top:2px}
 /* ---------- 详情 ---------- */
 .dhead{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
 .dhead h1{font-size:22px;margin:0;letter-spacing:.2px}
@@ -117,7 +121,10 @@ footer{margin:0 20px;border-top:1px solid var(--line);padding:12px 0 40px;color:
 .notes{margin-top:14px;line-height:1.8}
 .notes b{color:var(--fg)}
 @media(max-width:1080px){.props{grid-template-columns:repeat(2,minmax(0,1fr))}.docs{columns:1}}
-@media(max-width:900px){main{grid-template-columns:1fr}aside{position:static;max-height:62vh}
+@media(max-width:900px){main{grid-template-columns:1fr}aside{position:static;max-height:64vh}
+ #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:0;padding:8px 8px 10px}
+ #list .item{margin:0}
+ #list .grphead{grid-column:1/-1;padding:8px 5px 4px}
  .frow{grid-template-columns:1fr;gap:6px}.hstats{text-align:left;margin-left:0}}
 </style>
 </head>
@@ -195,6 +202,8 @@ function initHeader(){
     `<br><b>字段</b>　对齐老师因子库目录：因子 ID（<span class="mono">HM:</span> 命名空间）· 名称 · 大类/子类 · 数据来源 · 频率/覆盖 · 样本起始 · 定义 · 公式 · 逻辑说明 · 应用 · 注意 · 来源证据。`;
 }
 
+const LIMIT = 8;          // 每个筛选组默认先展示这么多，其余折叠
+const expanded = {};      // 各组的展开状态
 function initFilters(){
   const cnt = fn => FACTORS.filter(fn).length;
   const groups = [
@@ -205,13 +214,19 @@ function initFilters(){
   const valOf = {cycle:f=>f.cycle_bucket, cat:f=>f.category, src:f=>f.src_type};
   let html = '';
   groups.forEach(([label, key, vals])=>{
+    const open = expanded[key] || vals.length <= LIMIT;
+    let shown = open ? vals : vals.slice(0, LIMIT);
+    if(!open && state[key] && vals.includes(state[key]) && !shown.includes(state[key])) shown = shown.concat([state[key]]);
     html += `<div class="grp"><div class="glabel">${esc(label)}</div><div class="chips">` +
       `<span class="chip${state[key]===''?' on':''}" data-k="${key}|">全部<i>${FACTORS.length}</i></span>` +
-      vals.map(v=>`<span class="chip${state[key]===v?' on':''}" data-k="${key}|${esc(v)}">${esc(v)}<i>${cnt(f=>valOf[key](f)===v)}</i></span>`).join('') +
+      shown.map(v=>`<span class="chip${state[key]===v?' on':''}" data-k="${key}|${esc(v)}">${esc(v)}<i>${cnt(f=>valOf[key](f)===v)}</i></span>`).join('') +
+      (vals.length > LIMIT ? (open ? `<span class="chip more" data-fold="${key}|0">收起 ▴</span>`
+                                   : `<span class="chip more" data-fold="${key}|1">更多 ${vals.length-LIMIT} ▾</span>`) : '') +
       `</div></div>`;
   });
   document.getElementById('filters').innerHTML = html;
   document.querySelectorAll('#filters .chip').forEach(el=>el.onclick=()=>{
+    if(el.dataset.fold){ const [k,v] = el.dataset.fold.split('|'); expanded[k] = (v==='1'); initFilters(); return; }
     const [k,v] = el.dataset.k.split('|');
     state[k] = (state[k]===v) ? '' : v;
     initFilters(); render();
@@ -241,14 +256,11 @@ function render(){
       grouped.get(k).sort((a,b)=>(a.category||'').localeCompare(b.category||'')||a.factor_id.localeCompare(b.factor_id))
         .forEach(f=>{
           html += `<div class="item${selected===f.factor_id?' on':''}" data-id="${esc(f.factor_id)}">
-            <div class="nm">${esc(f.name_cn||f.factor_id)}</div>
-            <div class="fid">${esc(f.factor_id)}</div>
-            <div class="tags">
-              ${f.category?`<span class="mini">${esc(f.category)}</span>`:''}
-              ${f.subcategory?`<span class="mini">${esc(f.subcategory)}</span>`:''}
-              <span class="mini">${esc(f.cycle||'未标注')}</span>
-              ${f.src_type?`<span class="mini">${esc(f.src_type)}</span>`:''}
-            </div></div>`;
+            <div class="itxt">
+              <div class="nm">${esc(f.name_cn||f.factor_id)}</div>
+              <div class="meta2"><span class="fid">${esc(f.factor_id)}</span><span class="dot">·</span>${esc([f.category,f.subcategory].filter(Boolean).join(' / ')||'未分类')}${f.src_type?`<span class="dot">·</span>${esc(f.src_type)}`:''}</div>
+            </div>
+            <span class="mini">${esc(f.cycle||'未标注')}</span></div>`;
         });
     });
   list.innerHTML = html || '<div class="empty" style="padding:14px">没有匹配的因子</div>';
