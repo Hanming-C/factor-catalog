@@ -31,7 +31,10 @@ for (const it of items) {
     let html = adaptor.outerHTML(node);
     const i = html.indexOf('<svg');
     if (i < 0) throw new Error('未产出 svg');
-    out[it.id] = html.slice(i, html.indexOf('</svg>') + 6);
+    // 注意：MathJax 把上划线/横线画成**嵌套 <svg>**，所以必须取最外层 </svg>（最后一个），
+    // 否则带 \overline 的公式会被从嵌套 svg 处截断——分数线整个丢掉。
+    const j = html.lastIndexOf('</svg>');
+    out[it.id] = html.slice(i, j + 6);
   } catch (e) {
     out[it.id] = {error: String(e.message || e)};
   }
