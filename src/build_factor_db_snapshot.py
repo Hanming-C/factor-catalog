@@ -34,12 +34,26 @@ DEFINITIONS = OUT / "definitions.json"    # 简短文字定义（定义栏只显
 CALC = OUT / "calc_exprs.json"            # 计算表达式（函数式，供 AI agent 直接照着重算）+ 记号说明
 NS = "HM"                      # 因子 ID 命名空间：HM:<因子ID>
 LIT = Path(os.path.expanduser("~/Desktop/factor-lit/literature.json"))   # 文献库（取已存档原文 PDF）
+CAND = LIB / "因子字典_候选.csv"          # 入库候选表（带 added_at 入库日期 → 页面打「新增」标）
 LIT_SITE = "https://hanming-c.github.io/factor-lit"
 LIB_CSV_URL = "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
 
 
 def _norm(s: str) -> str:
     return re.sub(r"[\s\-—·:：,，。()（）《》【】]", "", (s or "").lower())
+
+
+def load_added_at() -> dict:
+    """候选表里每条的入库日期（按因子名归一化对齐）。"""
+    if not CAND.exists():
+        return {}
+    out = {}
+    with CAND.open(encoding="utf-8-sig") as fh:
+        for r in csv.DictReader(fh):
+            n, d = (r.get("name") or "").strip(), (r.get("added_at") or "").strip()
+            if n:
+                out[_norm(n)] = d
+    return out
 
 
 def load_lit_entries() -> list[dict]:
@@ -143,6 +157,8 @@ def main() -> None:
     lib = {r["因子ID"]: r for r in load(LIB / "A股中低频因子库.csv")}
     val = {r["因子ID"]: r for r in load(LIB / "validation_summary.csv")}
     lit_entries = load_lit_entries()
+    added_map = load_added_at()
+    today = datetime.now(timezone(timedelta(hours=8))).date()
     num_pdf = num_pdf_map(lit_entries)
 
     factors, dictionary = [], []
@@ -205,6 +221,7 @@ def main() -> None:
             }.items() if v2 not in (None, "", [])},
             "source_refs": sorted(set(refs)),
             "source_links": links,
+            "added_at": added_map.get(_norm((m.get("中文名称") or d.get("zh_name") or fid)), ""),
             "src_type": (d.get("src_type") or "").strip(),
         }
         factors.append(rec)
@@ -225,6 +242,14 @@ def main() -> None:
     cat = {}
     for r in factors:
         cat[r["category"] or "未分类"] = cat.get(r["category"] or "未分类", 0) + 1
+
+    # 近 7 天入库的因子打「新增」标（构建期算好，页面直接显示）
+    for r in factors:
+        ad = (r.get("added_at") or "").strip()
+        try:
+            r["is_new"] = bool(ad) and (today - datetime.strptime(ad, "%Y-%m-%d").date()).days <= 7
+        except ValueError:
+            r["is_new"] = False
 
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%dT%H:%M:%S+08:00")
     snap = {

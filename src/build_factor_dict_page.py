@@ -113,6 +113,7 @@ input.search:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var
 .item .meta2 .dot{opacity:.45;margin:0 5px}
 .mini{border:1px solid var(--line);border-radius:6px;padding:1.5px 7px;font-size:10.8px;color:var(--mut);
  background:var(--card2);white-space:nowrap;flex:0 0 auto;margin-top:2px}
+.mini.new{color:var(--acc);border-color:var(--acc);background:rgba(59,130,246,.14);font-weight:650}
 /* ---------- 详情 ---------- */
 .dhead{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
 .dhead h1{font-size:22px;margin:0;letter-spacing:.2px}
@@ -233,7 +234,7 @@ const fmt = v => { if(v==null||v===''||isNaN(v)) return '—'; const a=Math.abs(
 const fidOf = f => f.factor_id.split(':')[1];
 const host = u => { try { return new URL(u).host.replace(/^www\./,''); } catch(e) { return ''; } };
 const CYCLE_ORDER = D.cycle_order || [];
-const state = {cycle:'', cat:'', src:''};
+const state = {cycle:'', cat:'', src:'', new:''};
 
 function setTheme(mode){
   document.documentElement.setAttribute('data-theme', mode);
@@ -246,7 +247,8 @@ function initHeader(){
   const SHORT = {'快变（日频）':'日频','中变（月频）':'月频','慢变（季频）':'季频','慢变（年度）':'年度','事件驱动':'事件','未标注':'未标注'};
   document.getElementById('hstats').innerHTML =
     `共 <b>${st.total_factors}</b> 个因子　·　${Object.keys(st.by_category).length} 个大类　·　变化周期：` +
-    Object.entries(c).map(([k,v])=>`${esc(SHORT[k]||k)} <b>${v}</b>`).join(' · ');
+    Object.entries(c).map(([k,v])=>`${esc(SHORT[k]||k)} <b>${v}</b>`).join(' · ') +
+    (FACTORS.filter(f=>f.is_new).length ? `　·　<b style="color:var(--acc)">近 7 天新增 ${FACTORS.filter(f=>f.is_new).length}</b>` : '');
   const pool = D.dist_pool || {};
   document.getElementById('fbar').innerHTML =
     `<span>静态快照 · 生成于 ${esc(D.generated_at)} · 因子分布来自本地真实面板（${pool.stocks||0} 只 · ${esc(pool.date_start||'')} 至 ${esc(pool.date_end||'')}）</span>` +
@@ -270,12 +272,14 @@ const LIMIT = 8;          // 每个筛选组默认先展示这么多，其余折
 const expanded = {};      // 各组的展开状态
 function initFilters(){
   const cnt = fn => FACTORS.filter(fn).length;
+  const newN = FACTORS.filter(f=>f.is_new).length;
   const groups = [
     ['因子变化周期', 'cycle', CYCLE_ORDER.filter(c=>FACTORS.some(f=>f.cycle_bucket===c))],
     ['大类', 'cat', uniq(FACTORS.map(f=>f.category)).sort()],
     ['来源', 'src', uniq(FACTORS.map(f=>f.src_type)).sort()],
   ];
-  const valOf = {cycle:f=>f.cycle_bucket, cat:f=>f.category, src:f=>f.src_type};
+  if(newN) groups.unshift(['入库时间', 'new', ['近 7 天新增']]);
+  const valOf = {cycle:f=>f.cycle_bucket, cat:f=>f.category, src:f=>f.src_type, new:f=>f.is_new?'近 7 天新增':''};
   let html = '';
   groups.forEach(([label, key, vals])=>{
     const open = expanded[key] || vals.length <= LIMIT;
@@ -302,6 +306,7 @@ function matches(f){
   if(state.cycle && f.cycle_bucket!==state.cycle) return false;
   if(state.cat && f.category!==state.cat) return false;
   if(state.src && f.src_type!==state.src) return false;
+  if(state.new && !f.is_new) return false;
   if(!q) return true;
   return [f.factor_id,f.name_cn,f.definition,f.formula_expr,f.calc_expr,f.category,f.subcategory,
           f.application,f.data_source,(f.source_refs||[]).join(' '),(f.source_links||[]).map(l=>l.url+' '+l.label).join(' ')]
@@ -325,6 +330,7 @@ function render(){
               <div class="nm">${esc(f.name_cn||f.factor_id)}</div>
               <div class="meta2"><span class="fid">${esc(f.factor_id)}</span><span class="dot">·</span>${esc([f.category,f.subcategory].filter(Boolean).join(' / ')||'未分类')}${f.src_type?`<span class="dot">·</span>${esc(f.src_type)}`:''}</div>
             </div>
+            ${f.is_new?`<span class="mini new">新增</span>`:''}
             <span class="mini">${esc(f.cycle||'未标注')}</span></div>`;
         });
     });
@@ -383,7 +389,7 @@ function show(id){
   <div class="dhead">
     <div>
       <h1>${esc(f.name_cn||f.factor_id)}</h1>
-      <div class="dsub">${esc(f.factor_id)}</div>
+      <div class="dsub">${esc(f.factor_id)}${f.is_new?`　·　<span style="color:var(--acc);font-weight:600">近 7 天新增入库</span>`:''}${f.added_at?`　·　入库于 ${esc(f.added_at)}`:''}</div>
     </div>
     <div class="dbtns">
       ${srclinks.filter(l=>l.kind==='原文'&&l.url).slice(0,1).map(l=>`<a class="btn primary" href="${esc(l.url)}" target="_blank" rel="noopener">查看原文 ↗</a>`).join('')}

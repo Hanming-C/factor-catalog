@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T17:41:11+08:00",
+ "generated_at": "2026-12-11T17:50:23+08:00",
  "mode": "static-snapshot",
  "note": "自有因子字典快照：收录口径为「多多益善」，只要文献/研报给出因子定义与 IC / IR 值即可入库，不走验证器，因此不输出三色/门禁/分级字段；字段为自有一套（因子 ID / 名称 / 大类·子类 / 数据来源 / 频率·覆盖 / 样本起始 / 定义 / 公式 / 逻辑 / 应用 / 注意 / 来源与原文链接），分类按因子变化周期。",
  "stats": {
@@ -86,7 +86,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:AMPLITUDE_20",
@@ -133,7 +135,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:MAXRET_20",
@@ -180,7 +184,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:TURNOVER_CHANGE",
@@ -227,7 +233,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:VOL_20",
@@ -274,7 +282,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:VOL_60",
@@ -321,7 +331,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:TURNOVER_20",
@@ -368,7 +380,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:TURNOVER_VOL_60",
@@ -415,7 +429,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:BETA_252",
@@ -462,7 +478,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:SIZE_FLOAT",
@@ -509,7 +527,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:MOM_12_1",
@@ -556,7 +576,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:REV_3M",
@@ -603,7 +625,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:AMIHUD_20",
@@ -650,7 +674,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:INTRADAY_REV_20",
@@ -697,7 +723,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:NRET_20",
@@ -744,7 +772,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:REV_1M",
@@ -791,7 +821,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:SHADOW_RATIO_20",
@@ -838,7 +870,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:KPLUS_20",
@@ -885,7 +919,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:MOM_6_1",
@@ -932,7 +968,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:PLUS_20",
@@ -979,7 +1017,9 @@
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
    "source_links": [],
-   "src_type": "自有复现（真实A股）"
+   "added_at": "",
+   "src_type": "自有复现（真实A股）",
+   "is_new": false
   },
   {
    "factor_id": "HM:综合量价因子（16个高频量价合成）",
@@ -1027,7 +1067,9 @@
      "url": "https://finance.sina.com.cn/roll/2026-12-01/doc-inkarnqf2924307.shtml"
     }
    ],
-   "src_type": "券商研报"
+   "added_at": "2026-12-09",
+   "src_type": "券商研报",
+   "is_new": true
   },
   {
    "factor_id": "HM:产能周期文本因子",
@@ -1075,7 +1117,9 @@
      "url": "https://finance.sina.com.cn/stock/stockzmt/2026-12-04/doc-inkaxhpq8738594.shtml"
     }
    ],
-   "src_type": "券商研报"
+   "added_at": "2026-12-09",
+   "src_type": "券商研报",
+   "is_new": true
   },
   {
    "factor_id": "HM:研报文本复合因子",
@@ -1123,7 +1167,9 @@
      "url": "https://finance.sina.com.cn/stock/stockzmt/2026-12-04/doc-inkaxhpq8738594.shtml"
     }
    ],
-   "src_type": "券商研报"
+   "added_at": "2026-12-09",
+   "src_type": "券商研报",
+   "is_new": true
   },
   {
    "factor_id": "HM:深度学习全频段融合因子",
@@ -1175,7 +1221,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/券商研报_华泰证券_金工量化投资周报_AI因子超额收益维持稳定_20261206.pdf"
     }
    ],
-   "src_type": "券商研报"
+   "added_at": "2026-12-09",
+   "src_type": "券商研报",
+   "is_new": true
   },
   {
    "factor_id": "HM:Score_v5 深度学习因子",
@@ -1227,7 +1275,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/券商研报_华源证券_深度学习因子周报_Score_v5_20261013.pdf"
     }
    ],
-   "src_type": "券商研报"
+   "added_at": "2026-12-09",
+   "src_type": "券商研报",
+   "is_new": true
   },
   {
    "factor_id": "HM:GAN_GRU 因子",
@@ -1279,7 +1329,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/券商研报_西南证券_机器学习因子选股月报_2026年12月_20261201.pdf"
     }
    ],
-   "src_type": "券商研报"
+   "added_at": "2026-12-09",
+   "src_type": "券商研报",
+   "is_new": true
   },
   {
    "factor_id": "HM:因子状态切换/因子轮动",
@@ -1325,7 +1377,9 @@
      "url": "https://www.vzkoo.com/read/123621152059000178f77ad1d27c.html"
     }
    ],
-   "src_type": "券商研报"
+   "added_at": "2026-12-09",
+   "src_type": "券商研报",
+   "is_new": true
   },
   {
    "factor_id": "HM:结构化情绪因子（特征解释 vs 残差）",
@@ -1377,7 +1431,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/Structural_Attention_and_Sentiment.pdf"
     }
    ],
-   "src_type": "高校论文"
+   "added_at": "2026-12-09",
+   "src_type": "高校论文",
+   "is_new": true
   },
   {
    "factor_id": "HM:VolSDEFactor 符号波动率因子",
@@ -1424,7 +1480,9 @@
      "url": "https://arxiv.org/abs/2612.03947"
     }
    ],
-   "src_type": "高校论文"
+   "added_at": "2026-12-09",
+   "src_type": "高校论文",
+   "is_new": true
   },
   {
    "factor_id": "HM:宏观新闻跳跃风险因子",
@@ -1476,7 +1534,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/Interpretable_Systematic_Risk_around_the_Clock_v2_.pdf"
     }
    ],
-   "src_type": "高校论文"
+   "added_at": "2026-12-09",
+   "src_type": "高校论文",
+   "is_new": true
   },
   {
    "factor_id": "HM:同行相对现金盈利 PR-CP",
@@ -1523,7 +1583,9 @@
      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7734979"
     }
    ],
-   "src_type": "高校论文"
+   "added_at": "2026-12-09",
+   "src_type": "高校论文",
+   "is_new": true
   },
   {
    "factor_id": "HM:预期特质波动率 Expected IVOL",
@@ -1570,7 +1632,9 @@
      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7731819"
     }
    ],
-   "src_type": "高校论文"
+   "added_at": "2026-12-09",
+   "src_type": "高校论文",
+   "is_new": true
   },
   {
    "factor_id": "HM:债券信号股票因子",
@@ -1617,7 +1681,9 @@
      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7527218"
     }
    ],
-   "src_type": "高校论文"
+   "added_at": "2026-12-09",
+   "src_type": "高校论文",
+   "is_new": true
   },
   {
    "factor_id": "HM:长期动量 MOM_24_1",
@@ -1663,7 +1729,9 @@
      "url": ""
     }
    ],
-   "src_type": "券商研报"
+   "added_at": "2026-12-09",
+   "src_type": "券商研报",
+   "is_new": true
   },
   {
    "factor_id": "HM:总量净股票发行 NSI",
@@ -1710,7 +1778,9 @@
      "url": "https://doi.org/10.1111/fire.70094"
     }
    ],
-   "src_type": "高校论文"
+   "added_at": "2026-12-09",
+   "src_type": "高校论文",
+   "is_new": true
   },
   {
    "factor_id": "HM:BP",
@@ -1766,7 +1836,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:EP_TTM",
@@ -1822,7 +1894,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:SP_TTM",
@@ -1873,7 +1947,9 @@
      "url": ""
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:CFP_TTM",
@@ -1929,7 +2005,9 @@
      "url": ""
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:DIVYIELD",
@@ -1985,7 +2063,9 @@
      "url": ""
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:ROE_TTM",
@@ -2051,7 +2131,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:ROA_TTM",
@@ -2107,7 +2189,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:GPOA",
@@ -2163,7 +2247,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:CFO_NI",
@@ -2214,7 +2300,9 @@
      "url": ""
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:ACCRUALS",
@@ -2265,7 +2353,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:LEV",
@@ -2316,7 +2406,9 @@
      "url": ""
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:REV_YOY",
@@ -2372,7 +2464,9 @@
      "url": ""
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:NP_YOY",
@@ -2428,7 +2522,9 @@
      "url": ""
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:ROE_DELTA_YOY",
@@ -2479,7 +2575,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:GROSSPROFIT_YOY",
@@ -2530,7 +2628,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:NP_ACCEL",
@@ -2581,7 +2681,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:SUE",
@@ -2637,7 +2739,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:EPS_REV_3M",
@@ -2688,7 +2792,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:ANALYST_UPDOWN_3M",
@@ -2739,7 +2845,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:EST_DISPERSION",
@@ -2785,7 +2893,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:TARGET_RETURN",
@@ -2836,7 +2946,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:INDUSTRY_MOM_12_1",
@@ -2887,7 +2999,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:IVOL_60",
@@ -2943,7 +3057,9 @@
      "url": ""
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:DIV_STABILITY",
@@ -3004,7 +3120,9 @@
      "url": ""
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:FUND_HOLD_DELTA",
@@ -3050,7 +3168,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:PLEDGE_RATIO",
@@ -3096,7 +3216,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:PEAD_21",
@@ -3147,7 +3269,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   },
   {
    "factor_id": "HM:SHARECOUNT_CHANGE",
@@ -3193,7 +3317,9 @@
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
-   "src_type": "库内既有"
+   "added_at": "",
+   "src_type": "库内既有",
+   "is_new": false
   }
  ],
  "dictionary": [
