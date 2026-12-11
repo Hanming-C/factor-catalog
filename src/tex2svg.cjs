@@ -12,7 +12,12 @@ const {AllPackages} = require('mathjax-full/js/input/tex/AllPackages.js');
 
 const adaptor = liteAdaptor();
 RegisterHTMLHandler(adaptor);
-const tex = new TeX({packages: AllPackages});
+// 分数线规范：重新定义 \frac，让分数线**长于分子与分母**（两端各留 5/18 em 空隙）。
+// 保序保留当前样式，nested \frac 同样生效；公式源文件里照常写 \frac。
+const tex = new TeX({
+  packages: AllPackages,
+  macros: {frac: ['\\genfrac{}{}{}{}{\\;{#1}\\;}{\\;{#2}\\;}', 2]},
+});
 const svg = new SVG({fontCache: 'none'});           // 路径内联，不用 <use>，避免多张 SVG 的 id 冲突
 const doc = mathjax.document('', {InputJax: tex, OutputJax: svg});
 
