@@ -11,7 +11,7 @@
 | `factor-library/` | **因子库主表与验证产物**：`A股中低频因子库.csv`（唯一主文档）、`.xlsx` 彩色视图、`因子字典.{csv,md,pdf}`、`因子字典_打印版.md`、`validation_summary.{csv,md,json}`、`factor_library_classification.csv`、`MOM_12_1_公式与验证说明.{md,pdf}` |
 | `digests/` | 每日/每周扫描日报（券商研报、高校论文、因子库更新），按日期归档，md + 同名 pdf |
 | `skills/` | 三个 skill 的正文（`university-paper-discovery_SKILL.md`、`securities-factor-direction_SKILL.md`、`因子文献筛选与可信度加权_独立skill.md`）与两份使用说明 PDF |
-| `docs/` | 工作说明、规范与报告：`2026-12-10-工作说明_因子目录与文献库.{md,pdf}`、`因子文献筛选与可信度加权规范.md`、`Notion可直接复制_表格模板.md`、`因子库三色方案AB对照.pdf` |
+| `docs/` | 工作说明、规范与报告：`2026-12-11-工作说明_因子目录与文献库.{md,pdf}`、`因子文献筛选与可信度加权规范.md`、`Notion可直接复制_表格模板.md`、`因子库三色方案AB对照.pdf` |
 | `site/` | 站点构建：`因子目录.html`（模板源，含内嵌数据）、`pages_site/`（同名副本） |
 | `_archive/` | 历史版本与旧报告。**只读，不再更新。** |
 
