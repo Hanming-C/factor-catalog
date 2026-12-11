@@ -33,6 +33,7 @@ QR = Path(os.path.expanduser("~/Desktop/quant_research"))
 LIB = QR / "factor-library"
 OUT = QR / "site" / "factor-db" / "data"
 FORMULAS = OUT / "formulas.json"          # 真公式（LaTeX）+ 实现表达式 + 无闭式说明
+DEFINITIONS = OUT / "definitions.json"    # 简短文字定义（定义栏只显示这段，不含公式）
 NS = "HM"                      # 因子 ID 命名空间：HM:<因子ID>
 
 # 与老师 factor_db/trust.py 对齐的分级定义（照抄口径，颜色沿用）
@@ -88,6 +89,7 @@ def trust_of(status_color: str, repro: str) -> tuple[str, list[str]]:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     formulas = json.loads(FORMULAS.read_text(encoding="utf-8")) if FORMULAS.exists() else {}
+    defs = json.loads(DEFINITIONS.read_text(encoding="utf-8")) if DEFINITIONS.exists() else {}
     dic = load(LIB / "因子字典.csv")
     lib = {r["因子ID"]: r for r in load(LIB / "A股中低频因子库.csv")}
     val = {r["因子ID"]: r for r in load(LIB / "validation_summary.csv")}
@@ -125,7 +127,8 @@ def main() -> None:
             "frequency": (m.get("推荐更新/调仓频率") or "").strip(),
             "coverage": market + ("（本库实测池：沪深300 成分 300 只）" if measured else "（未实测）"),
             "history_start": "2020-01-02" if measured else "",
-            "definition": definition or (f"{d.get('zh_name','')}：见计算式与逻辑说明。" if formula else ""),
+            # 定义栏只放简短文字定义（公式一律留给 formula_* 字段）
+            "definition": (defs.get(fid) or "").strip(),
             "calc_logic": formula,
             "formula_expr": formula,
             "formula_latex": (formulas.get(fid) or {}).get("latex", ""),
