@@ -87,7 +87,7 @@ def main() -> None:
     for src_rel, dst_rel in SITE_DIRS.items():
         src_dir = QR / src_rel
         if not src_dir.is_dir():
-            print(f"  ! 缺少站点目录：{src_rel}（先跑 scripts/build_factor_db_snapshot.py && build_factor_db_site.py）")
+            print(f"  ! 缺少站点目录：{src_rel}（先跑 scripts/build_factor_db_snapshot.py && build_factor_dict_page.py）")
             continue
         dst_dir = PUB / dst_rel
         shutil.copytree(src_dir, dst_dir, dirs_exist_ok=True)
