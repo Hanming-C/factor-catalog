@@ -53,6 +53,20 @@ TIER_DEFS = {
 TIER_ORDER = ["S", "A", "B", "C", "D"]
 
 # 我们的验证器 8 门 ↔ 老师九道闸门（G2 闸门4—12）的对照，用于如实说明差距
+# 因子变化周期：从主表「推荐更新/调仓频率」抽出"更新/计算频率"部分归类（不做推断，原文没写的记「未标注」）
+CYCLE_MAP = {
+    "日计算；月/周调仓": "日频", "日/周更新；月调仓": "日频", "日计算；周/月调仓": "日频",
+    "日计算；月调仓": "日频", "日更新；周/月调仓": "日频", "日更新；月调仓": "日频",
+    "日/月更新；月调仓": "日频",
+    "月计算；月调仓": "月频",
+    "季报更新；月调仓": "季频", "季/半年更新；月调仓": "季频",
+    "年度/事件更新；月调仓": "年度",
+    "事件更新；月调仓": "事件驱动", "事件更新；周/月调仓": "事件驱动", "事件驱动；周/月汇总": "事件驱动",
+}
+CYCLE_BUCKET = {"日频": "快变（日频）", "月频": "中变（月频）", "季频": "慢变（季频）",
+                "年度": "慢变（年度）", "事件驱动": "事件驱动", "未标注": "未标注"}
+CYCLE_ORDER = ["快变（日频）", "中变（月频）", "慢变（季频）", "慢变（年度）", "事件驱动", "未标注"]
+
 GATE_MAP = {
     "coverage": "数据质量",
     "rank_ic": "IC 稳定性（我们未用 bootstrap）",
@@ -140,20 +154,21 @@ def main() -> None:
             "logic_notes": " · ".join(x for x in [pit, (f"ICIR 口径：{icir_basis}" if icir_basis else "")] if x),
             "application": application,
             "cautions": (m.get("A股实施注意事项") or "").strip(),
-            "trust_tier": tier,
-            "trust_evidence": evidence,
+            # 因子字典 = 多多益善收录，不走验证器：不再输出三色、门禁、复现状态
+            "cycle": CYCLE_MAP.get((m.get("推荐更新/调仓频率") or "").strip(), "未标注"),
+            "cycle_bucket": CYCLE_BUCKET.get(CYCLE_MAP.get((m.get("推荐更新/调仓频率") or "").strip(), "未标注"), "未标注"),
+            "frequency_raw": (m.get("推荐更新/调仓频率") or "").strip(),
+            "trust_tier": "未评级",
+            "trust_evidence": ["多多益善收录（未走验证器）"],
             "icir_tier": (d.get("tier") or "").strip(),
             "priority": (m.get("优先级") or d.get("priority") or "").strip(),
-            "status_color": status_color,
-            "status": repro,
             "next_step": (d.get("next_step") or "").strip(),
-            "blockers": ([f"gate: {g}" for g in failed] if failed else []),
             "metrics": {k: v2 for k, v2 in {
                 "icir": d.get("icir"), "icir_basis": icir_basis, "ic": d.get("ic"), "t": d.get("t"),
                 "net_annualized": d.get("net") or v.get("net_annualized"),
                 "rank_ic_10d": v.get("rank_ic_10d"), "t_stat": v.get("t_stat"),
-                "dd_vol_ratio": v.get("dd_vol_ratio"), "failed_gates": failed,
-                "evidence": d.get("evidence"), "note": v.get("说明"),
+                "dd_vol_ratio": v.get("dd_vol_ratio"),
+                "evidence": d.get("evidence"),
             }.items() if v2 not in (None, "", [])},
             "source_refs": sorted(set(refs)),
             "src_type": (d.get("src_type") or "").strip(),
@@ -162,7 +177,8 @@ def main() -> None:
         dictionary.append({k: rec[k] for k in (
             "factor_id", "name_cn", "name_en", "category", "subcategory", "data_source", "frequency",
             "coverage", "history_start",            "definition", "formula_expr", "formula_latex", "formula_impl", "calc_expr",
-            "application", "cautions", "trust_tier", "icir_tier", "priority")})
+            "application", "cautions", "cycle", "cycle_bucket", "frequency_raw",
+            "trust_tier", "icir_tier", "priority")})
 
     by_source: dict[str, int] = {}
     for r in factors:

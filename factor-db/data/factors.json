@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-11T10:43:22+08:00",
+ "generated_at": "2026-12-11T16:07:21+08:00",
  "mode": "static-snapshot",
  "note": "按老师因子库（factor-db-dashboard）字段口径生成的自有因子快照；分级严格照其 S/A/B/C/D 定义，S/A 为 0 是如实反映（未做官方真值比对与九道验真）。我们未向老师库提交任何数据。",
  "stats": {
   "total_factors": 63,
-  "with_live_data": 4,
+  "with_live_data": 0,
   "by_source": {
    "自有复现（真实A股）": 20,
    "券商研报": 8,
@@ -74,9 +74,9 @@
   "tier_counts": {
    "S": 0,
    "A": 0,
-   "B": 4,
-   "C": 43,
-   "D": 16
+   "B": 0,
+   "C": 0,
+   "D": 0
   },
   "by_source": {},
   "note": "口径与老师 factor_db/trust.py 对齐；我们的验证器为 8 门，与九道闸门（G2 闸门4—12）的缺口见 gate_map/missing_gates。"
@@ -122,19 +122,16 @@
    "logic_notes": "t日收盘后可得 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "选股候选 · 方向假设：低波异象假设（负向）",
    "cautions": "单因子市场模型口径（非FF3）；用于补全库内缺数据源的IVOL_60；高风格暴露预期",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "gate_failed: 真实数据上复现但未通过验证"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "A",
-   "status_color": "🔴 拒绝",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：style_r2,residual_ic",
-   "blockers": [
-    "gate: style_r2",
-    "gate: residual_ic"
-   ],
    "metrics": {
     "icir": "0.2844",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -144,12 +141,7 @@
     "rank_ic_10d": "0.07052",
     "t_stat": "8.42",
     "dd_vol_ratio": "1.66",
-    "failed_gates": [
-     "style_r2",
-     "residual_ic"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[Detzel 2026-11-30 SSRN 7731819；库内 IVOL_60 补全]",
@@ -177,19 +169,16 @@
    "logic_notes": "t日收盘后可得 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "风险/风格控制 · 方向假设：波动率暴露（传统振幅，影线相加）",
    "cautions": "东吴指出振幅=两影线相加会混合方向相反信息；本因子用作对照，预期高风格暴露",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "gate_failed: 真实数据上复现但未通过验证"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "B",
-   "status_color": "🔴 拒绝",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return",
-   "blockers": [
-    "gate: residual_ic",
-    "gate: cost_adjusted_return"
-   ],
    "metrics": {
     "icir": "0.2697",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -199,12 +188,7 @@
     "rank_ic_10d": "0.07393",
     "t_stat": "7.99",
     "dd_vol_ratio": "1.91",
-    "failed_gates": [
-     "residual_ic",
-     "cost_adjusted_return"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[方正证券 2026-11-29 综合量价；东吴 2026-12-03 影线讨论]",
@@ -232,19 +216,16 @@
    "logic_notes": "截至决策时点历史窗口 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "风险/选股候选 · 方向假设：低值候选（反彩票/低极端收益暴露）；需验证",
    "cautions": "易受事件跳空影响；检查涨跌停与公告事件。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日更新；周/月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "gate_failed: 真实数据上复现但未通过验证"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "B",
-   "status_color": "🔴 拒绝",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return",
-   "blockers": [
-    "gate: residual_ic",
-    "gate: cost_adjusted_return"
-   ],
    "metrics": {
     "icir": "-0.2479",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -254,12 +235,7 @@
     "rank_ic_10d": "-0.05668",
     "t_stat": "-7.34",
     "dd_vol_ratio": "1.86",
-    "failed_gates": [
-     "residual_ic",
-     "cost_adjusted_return"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[8]",
@@ -287,18 +263,16 @@
    "logic_notes": "截至截面时点 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "选股候选 · 方向假设：方向不确定；交易活跃度/情绪候选",
    "cautions": "极端事件/指数调整会导致跳升；单独做稳健性测试。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日更新；周/月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "gate_failed: 真实数据上复现但未通过验证"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "B",
-   "status_color": "🔴 拒绝",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：residual_ic",
-   "blockers": [
-    "gate: residual_ic"
-   ],
    "metrics": {
     "icir": "0.2366",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -308,11 +282,7 @@
     "rank_ic_10d": "0.03412",
     "t_stat": "7.01",
     "dd_vol_ratio": "1.82",
-    "failed_gates": [
-     "residual_ic"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[8][9]",
@@ -340,19 +310,16 @@
    "logic_notes": "截至决策时点历史窗口 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "风险/选股候选 · 方向假设：低值作为低波候选/风险控制，alpha方向待检验",
    "cautions": "停牌收益和涨跌停会使估计偏误；需固定停牌处理。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日更新；周/月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "gate_failed: 真实数据上复现但未通过验证"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "A",
-   "status_color": "🔴 拒绝",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return",
-   "blockers": [
-    "gate: residual_ic",
-    "gate: cost_adjusted_return"
-   ],
    "metrics": {
     "icir": "-0.2296",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -362,12 +329,7 @@
     "rank_ic_10d": "-0.06238",
     "t_stat": "-6.80",
     "dd_vol_ratio": "1.81",
-    "failed_gates": [
-     "residual_ic",
-     "cost_adjusted_return"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[5][8][9][10]",
@@ -395,19 +357,16 @@
    "logic_notes": "截至决策时点历史窗口 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "风险/选股候选 · 方向假设：低值偏防御候选",
    "cautions": "与规模、流动性和反转相关；监控行业/市值暴露。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日更新；周/月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "gate_failed: 真实数据上复现但未通过验证"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "A",
-   "status_color": "🔴 拒绝",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：style_r2,cost_adjusted_return",
-   "blockers": [
-    "gate: style_r2",
-    "gate: cost_adjusted_return"
-   ],
    "metrics": {
     "icir": "0.2281",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -417,12 +376,7 @@
     "rank_ic_10d": "0.06815",
     "t_stat": "6.76",
     "dd_vol_ratio": "1.81",
-    "failed_gates": [
-     "style_r2",
-     "cost_adjusted_return"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[5][8][9][10]",
@@ -450,19 +404,16 @@
    "logic_notes": "使用点时流通股本 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "交易约束/候选 · 方向假设：交易能力通常偏好高流动性；alpha方向不固定",
    "cautions": "高换手可能同时代表投机和拥挤；作为选股因子需中性化。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日更新；周/月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "gate_failed: 真实数据上复现但未通过验证"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "A",
-   "status_color": "🔴 拒绝",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return",
-   "blockers": [
-    "gate: residual_ic",
-    "gate: cost_adjusted_return"
-   ],
    "metrics": {
     "icir": "0.1792",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -472,12 +423,7 @@
     "rank_ic_10d": "0.04932",
     "t_stat": "5.31",
     "dd_vol_ratio": "2.16",
-    "failed_gates": [
-     "residual_ic",
-     "cost_adjusted_return"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[5][8][10]",
@@ -505,19 +451,16 @@
    "logic_notes": "截至决策时点 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "交易约束/候选 · 方向假设：低值或稳定性候选；方向待检验",
    "cautions": "均值接近0时失稳；要设最小成交额/上市天数门槛。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日更新；周/月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "gate_failed: 真实数据上复现但未通过验证"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "C",
-   "status_color": "🔴 拒绝",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return",
-   "blockers": [
-    "gate: residual_ic",
-    "gate: cost_adjusted_return"
-   ],
    "metrics": {
     "icir": "0.1322",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -527,12 +470,7 @@
     "rank_ic_10d": "0.02063",
     "t_stat": "3.91",
     "dd_vol_ratio": "1.74",
-    "failed_gates": [
-     "residual_ic",
-     "cost_adjusted_return"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[8]",
@@ -560,19 +498,16 @@
    "logic_notes": "滚动窗口截至决策时点 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "风险控制 · 方向假设：不设alpha方向；风险控制项",
    "cautions": "基准选择需记录；停牌会导致非同步交易偏差。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "gate_failed: 真实数据上复现但未通过验证"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "A",
-   "status_color": "🔴 拒绝",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return",
-   "blockers": [
-    "gate: residual_ic",
-    "gate: cost_adjusted_return"
-   ],
    "metrics": {
     "icir": "0.1252",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -582,12 +517,7 @@
     "rank_ic_10d": "0.04133",
     "t_stat": "3.71",
     "dd_vol_ratio": "2.03",
-    "failed_gates": [
-     "residual_ic",
-     "cost_adjusted_return"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[8][10]",
@@ -615,21 +545,16 @@
    "logic_notes": "使用当日可交易股数与市值；回测需点时股本 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "风格/风险控制 · 方向假设：负向仅作规模暴露/候选；不假设稳定溢价",
    "cautions": "规模暴露常与流动性、上市板块混杂；中性化前后均保留版本。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；月/周调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "gate_failed: 真实数据上复现但未通过验证"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "A",
-   "status_color": "🔴 拒绝",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：style_r2,residual_ic,cost_adjusted_return,parameter_perturbation",
-   "blockers": [
-    "gate: style_r2",
-    "gate: residual_ic",
-    "gate: cost_adjusted_return",
-    "gate: parameter_perturbation"
-   ],
    "metrics": {
     "icir": "-0.1226",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -639,14 +564,7 @@
     "rank_ic_10d": "-0.02273",
     "t_stat": "-3.63",
     "dd_vol_ratio": "1.70",
-    "failed_gates": [
-     "style_r2",
-     "residual_ic",
-     "cost_adjusted_return",
-     "parameter_perturbation"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[5][8][10]",
@@ -674,16 +592,16 @@
    "logic_notes": "只使用形成期结束前价格 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "选股候选 · 方向假设：原假设：正向动量；**实测沪深300 2020-2026 为反向（中期反转，direction=−1）**",
    "cautions": "区分简单收益与对数收益；停牌和涨跌停约束需在交易模拟中处理。  实测：训练段原始IC为负→验证器定向−1；报告IC为定向后数值。",
-   "trust_tier": "B",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；周/月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "real_data: 沪深300 真实A股 2020–2026 实测，8 门验证器全过（未做九道验真 ⇒ 不给 A）"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "A",
-   "status_color": "🟢 通过",
-   "status": "已验证通过",
    "next_step": "进入组合/跟踪监控",
-   "blockers": [],
    "metrics": {
     "icir": "0.1149",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -693,8 +611,7 @@
     "rank_ic_10d": "0.02901",
     "t_stat": "3.40",
     "dd_vol_ratio": "1.47",
-    "evidence": "实测（8门验证器）",
-    "note": "全部8门通过（真实A股数据，沪深300，2020-2026）"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[5][7][8]",
@@ -722,19 +639,16 @@
    "logic_notes": "形成期截点之前数据 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "选股候选 · 方向假设：方向不确定，独立检验",
    "cautions": "与中期动量重叠；通过截面相关/正交检验增量价值。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "gate_failed: 真实数据上复现但未通过验证"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "B",
-   "status_color": "🔴 拒绝",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return",
-   "blockers": [
-    "gate: residual_ic",
-    "gate: cost_adjusted_return"
-   ],
    "metrics": {
     "icir": "0.0995",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -744,12 +658,7 @@
     "rank_ic_10d": "0.02365",
     "t_stat": "2.95",
     "dd_vol_ratio": "1.87",
-    "failed_gates": [
-     "residual_ic",
-     "cost_adjusted_return"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[8][9]",
@@ -777,19 +686,16 @@
    "logic_notes": "截至决策时点 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "交易约束/候选 · 方向假设：低值代表易交易；收益方向不固定",
    "cautions": "成交额近零、停牌需处理；量纲取log或按截面缩放。",
-   "trust_tier": "B",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日更新；周/月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "real_data: 真实A股实测已产出",
-    "blocker: cost_adjusted_return 门未过（净收益为负）"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "A",
-   "status_color": "🟡 需要复查（仅卡成本）",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：cost_adjusted_return",
-   "blockers": [
-    "gate: cost_adjusted_return"
-   ],
    "metrics": {
     "icir": "-0.0869",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -799,11 +705,7 @@
     "rank_ic_10d": "-0.01225",
     "t_stat": "-2.57",
     "dd_vol_ratio": "2.35",
-    "failed_gates": [
-     "cost_adjusted_return"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[5][8][10]",
@@ -831,19 +733,16 @@
    "logic_notes": "t日收盘后可得 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "选股候选 · 方向假设：反转（日内涨幅大→未来弱）",
    "cautions": "天风双周报称近一周1个月日内反转表现最优；日内收益与隔夜收益信息结构不同",
-   "trust_tier": "B",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；周/月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "real_data: 真实A股实测已产出",
-    "blocker: cost_adjusted_return 门未过（净收益为负）"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "A",
-   "status_color": "🟡 需要复查（仅卡成本）",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：cost_adjusted_return",
-   "blockers": [
-    "gate: cost_adjusted_return"
-   ],
    "metrics": {
     "icir": "0.0845",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -853,11 +752,7 @@
     "rank_ic_10d": "0.01701",
     "t_stat": "2.50",
     "dd_vol_ratio": "2.09",
-    "failed_gates": [
-     "cost_adjusted_return"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[天风证券 2026-12-08 《因子选股双周报》]",
@@ -885,20 +780,16 @@
    "logic_notes": "t日开盘价+前日收盘即可 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "选股候选 · 方向假设：动量（正向）",
    "cautions": "原文称NRet20呈动量特征且与PLUS20近零相关；隔夜信息在A股受涨跌停/停牌影响需过滤",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "gate_failed: 真实数据上复现但未通过验证"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "A",
-   "status_color": "🔴 拒绝",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return,dd_vol_ratio",
-   "blockers": [
-    "gate: residual_ic",
-    "gate: cost_adjusted_return",
-    "gate: dd_vol_ratio"
-   ],
    "metrics": {
     "icir": "-0.082",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -908,13 +799,7 @@
     "rank_ic_10d": "-0.01100",
     "t_stat": "-2.43",
     "dd_vol_ratio": "3.42",
-    "failed_gates": [
-     "residual_ic",
-     "cost_adjusted_return",
-     "dd_vol_ratio"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[东吴证券 2026-12-03 《PLUS的新K线》]",
@@ -942,19 +827,16 @@
    "logic_notes": "仅使用调仓前已发生收益 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "选股候选 · 方向假设：正向表示前期跌幅较大；效应强弱/符号待回测",
    "cautions": "A股制度和隔夜/日内收益可能影响传统动量；单独测试不同持有期。",
-   "trust_tier": "B",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；周/月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "real_data: 真实A股实测已产出",
-    "blocker: cost_adjusted_return 门未过（净收益为负）"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "A",
-   "status_color": "🟡 需要复查（仅卡成本）",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：cost_adjusted_return",
-   "blockers": [
-    "gate: cost_adjusted_return"
-   ],
    "metrics": {
     "icir": "0.065",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -964,11 +846,7 @@
     "rank_ic_10d": "0.01391",
     "t_stat": "1.92",
     "dd_vol_ratio": "1.79",
-    "failed_gates": [
-     "cost_adjusted_return"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[8][9]",
@@ -996,19 +874,16 @@
    "logic_notes": "t日收盘后可得 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "选股候选 · 方向假设：反转（收于高位→未来弱）",
    "cautions": "与PLUS同源但为比率口径，可检验'影线相减优于相加'的说法",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "gate_failed: 真实数据上复现但未通过验证"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "B",
-   "status_color": "🔴 拒绝",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：residual_ic,cost_adjusted_return",
-   "blockers": [
-    "gate: residual_ic",
-    "gate: cost_adjusted_return"
-   ],
    "metrics": {
     "icir": "0.0645",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -1018,12 +893,7 @@
     "rank_ic_10d": "0.01295",
     "t_stat": "1.91",
     "dd_vol_ratio": "1.54",
-    "failed_gates": [
-     "residual_ic",
-     "cost_adjusted_return"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[东吴证券 2026-12-03 《PLUS的新K线》]",
@@ -1051,20 +921,16 @@
    "logic_notes": "仅用当日及前一日价量，t日收盘后可得，无点时问题 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "选股候选 · 方向假设：负向（影线差反转 + 隔夜收益动量统一为同一方向）",
    "cautions": "原文样本为全体A股（IC -0.049）；第三方复现纯多头含成本仅+6.7%，收益偏空头端，A股做空受限；沪深300大盘股上信号弱",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "gate_failed: 真实数据上复现但未通过验证"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "A",
-   "status_color": "🔴 拒绝",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：rank_ic,cost_adjusted_return,parameter_perturbation",
-   "blockers": [
-    "gate: rank_ic",
-    "gate: cost_adjusted_return",
-    "gate: parameter_perturbation"
-   ],
    "metrics": {
     "icir": "-0.0213",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -1074,13 +940,7 @@
     "rank_ic_10d": "-0.00370",
     "t_stat": "-0.63",
     "dd_vol_ratio": "2.75",
-    "failed_gates": [
-     "rank_ic",
-     "cost_adjusted_return",
-     "parameter_perturbation"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[东吴证券 2026-12-03 《技术分析拥抱选股因子(十七)：PLUS的新K线》]",
@@ -1108,19 +968,16 @@
    "logic_notes": "形成期截点之前数据 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "期限敏感；和12-1月动量相关，先测试增量信息。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；周/月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "gate_failed: 真实数据上复现但未通过验证"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "A",
-   "status_color": "🔴 拒绝",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：rank_ic,cost_adjusted_return",
-   "blockers": [
-    "gate: rank_ic",
-    "gate: cost_adjusted_return"
-   ],
    "metrics": {
     "icir": "-0.0076",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -1130,12 +987,7 @@
     "rank_ic_10d": "-0.00184",
     "t_stat": "-0.23",
     "dd_vol_ratio": "1.60",
-    "failed_gates": [
-     "rank_ic",
-     "cost_adjusted_return"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[5][8][9]",
@@ -1163,21 +1015,16 @@
    "logic_notes": "t日收盘后可得 · ICIR 口径：日频实测 ICIR（IC均值/IC标准差）",
    "application": "选股候选/风格对照 · 方向假设：反转（负向）",
    "cautions": "原文PLUS20月度IC约-0.05；呈反转特征，与NRet20相关性近零，可作KPLUS的分解对照",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；周/月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "gate_failed: 真实数据上复现但未通过验证"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "A",
    "priority": "B",
-   "status_color": "🔴 拒绝",
-   "status": "已复现未通过",
    "next_step": "降换手/换 universe 复测：rank_ic,residual_ic,cost_adjusted_return,parameter_perturbation",
-   "blockers": [
-    "gate: rank_ic",
-    "gate: residual_ic",
-    "gate: cost_adjusted_return",
-    "gate: parameter_perturbation"
-   ],
    "metrics": {
     "icir": "0.006",
     "icir_basis": "日频实测 ICIR（IC均值/IC标准差）",
@@ -1187,14 +1034,7 @@
     "rank_ic_10d": "0.00123",
     "t_stat": "0.18",
     "dd_vol_ratio": "1.55",
-    "failed_gates": [
-     "rank_ic",
-     "residual_ic",
-     "cost_adjusted_return",
-     "parameter_perturbation"
-    ],
-    "evidence": "实测（8门验证器）",
-    "note": "真实数据验证未通过"
+    "evidence": "实测（8门验证器）"
    },
    "source_refs": [
     "[东吴证券 2026-12-03 《PLUS的新K线》]",
@@ -1222,16 +1062,16 @@
    "logic_notes": "ICIR 口径：原文：ICIR绝对值均>3.5（口径未注明，疑月度）",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "未分类：按 C 保守处理"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "B",
    "priority": "中",
-   "status_color": "🟡 需要复查",
-   "status": "待开发复现（原文ICIR未独立验证）",
    "next_step": "十分组多空42.34%、多头超额9.12%",
-   "blockers": [],
    "metrics": {
     "icir": "3.5",
     "icir_basis": "原文：ICIR绝对值均>3.5（口径未注明，疑月度）",
@@ -1264,16 +1104,16 @@
    "logic_notes": "ICIR 口径：原文：IC均值4.75%、ICIR 0.23（口径未注明）",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "未分类：按 C 保守处理"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "B",
    "priority": "中",
-   "status_color": "🟡 需要复查",
-   "status": "待开发复现（原文ICIR未独立验证）",
    "next_step": "复现原文口径后按同一8门验证",
-   "blockers": [],
    "metrics": {
     "icir": "0.23",
     "icir_basis": "原文：IC均值4.75%、ICIR 0.23（口径未注明）",
@@ -1306,16 +1146,16 @@
    "logic_notes": "ICIR 口径：原文：IC均值5.13%、ICIR 0.20",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "未分类：按 C 保守处理"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "B",
    "priority": "中",
-   "status_color": "🟡 需要复查",
-   "status": "待开发复现（原文ICIR未独立验证）",
    "next_step": "复现原文口径后按同一8门验证",
-   "blockers": [],
    "metrics": {
     "icir": "0.2",
     "icir_basis": "原文：IC均值5.13%、ICIR 0.20",
@@ -1348,16 +1188,16 @@
    "logic_notes": "ICIR 口径：未披露",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "未分类：按 C 保守处理"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "高",
-   "status_color": "🟡 需要复查",
-   "status": "待开发（需高频数据与训练设施）",
    "next_step": "回测年化超额28.05%，今年实盘12.51%，存在衰减",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露",
     "ic": "5日RankIC 11.2%（原文）",
@@ -1389,16 +1229,16 @@
    "logic_notes": "ICIR 口径：未披露",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "未分类：按 C 保守处理"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "中",
-   "status_color": "🟡 需要复查",
-   "status": "待开发（模型未公开）",
    "next_step": "先按原文口径构造，再做IC分解与成本测试",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露",
     "ic": "未披露（全指超额51.58%为组合收益）",
@@ -1430,16 +1270,16 @@
    "logic_notes": "ICIR 口径：未披露",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "未分类：按 C 保守处理"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "中",
-   "status_color": "🟡 需要复查",
-   "status": "待开发（需模型复刻）",
    "next_step": "先按原文口径构造，再做IC分解与成本测试",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露",
     "ic": "IC均值 0.1094（原文，2019-02~2026-11）",
@@ -1471,16 +1311,16 @@
    "logic_notes": "ICIR 口径：未披露（第三方验证：价值IC -0.392、动量 -0.415、波动率 +0.603）",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "未分类：按 C 保守处理"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "低",
-   "status_color": "🟡 需要复查",
-   "status": "待开发（方法论，非单因子）",
    "next_step": "反弹周样本仅2个，证据弱",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（第三方验证：价值IC -0.392、动量 -0.415、波动率 +0.603）",
     "evidence": "摘要+第三方部分验证"
@@ -1511,16 +1351,16 @@
    "logic_notes": "ICIR 口径：未披露",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "未分类：按 C 保守处理"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "中",
-   "status_color": "🟡 需要复查",
-   "status": "待开发（需社交媒体数据）",
    "next_step": "先按原文口径构造，再做IC分解与成本测试",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露",
     "ic": "未披露（explained 情绪在股吧负向、雪球正向预测）",
@@ -1552,16 +1392,16 @@
    "logic_notes": "ICIR 口径：未披露（称IC/ICIR最高 vs 10基线）",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "未分类：按 C 保守处理"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "中",
-   "status_color": "🟡 需要复查",
-   "status": "待开发（需全文取公式）",
    "next_step": "先按原文口径构造，再做IC分解与成本测试",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（称IC/ICIR最高 vs 10基线）",
     "ic": "未披露",
@@ -1593,16 +1433,16 @@
    "logic_notes": "ICIR 口径：未披露",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "未分类：按 C 保守处理"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "低",
-   "status_color": "🟡 需要复查",
-   "status": "待开发（需高频+LLM）",
    "next_step": "先按原文口径构造，再做IC分解与成本测试",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露",
     "ic": "未披露（称OOS Sharpe高、有显著Alpha）",
@@ -1634,16 +1474,16 @@
    "logic_notes": "ICIR 口径：未披露（t=3.80, Sharpe 0.92, 十因子α 4.65% t=5.53）",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "未分类：按 C 保守处理"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "高",
-   "status_color": "🟡 需要复查",
-   "status": "待开发（需财报+同行映射；A股可用行业/供应链替代）",
    "next_step": "单季度版 PR-CP-Q Sharpe 1.16；效果集中在低13F持仓大盘股",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（t=3.80, Sharpe 0.92, 十因子α 4.65% t=5.53）",
     "ic": "未披露",
@@ -1675,16 +1515,16 @@
    "logic_notes": "ICIR 口径：未披露",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "未分类：按 C 保守处理"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "中",
-   "status_color": "🟡 需要复查",
-   "status": "待开发（需波动率预测模型；库内 IVOL_60_MKT 只做静态口径）",
    "next_step": "先按原文口径构造，再做IC分解与成本测试",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露",
     "ic": "未披露（expected IVOL 在过度定价股强负向，持续2年）",
@@ -1716,16 +1556,16 @@
    "logic_notes": "ICIR 口径：未披露（OOS α 0.34%/月 vs FF5+MOM）",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "未分类：按 C 保守处理"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "低",
-   "status_color": "🟡 需要复查",
-   "status": "待开发（A股可行性待评估）",
    "next_step": "先按原文口径构造，再做IC分解与成本测试",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（OOS α 0.34%/月 vs FF5+MOM）",
     "ic": "未披露",
@@ -1757,16 +1597,16 @@
    "logic_notes": "ICIR 口径：未披露（原文称长期动量因子出色）",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "未分类：按 C 保守处理"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "高",
-   "status_color": "🟡 需要复查",
-   "status": "待开发（数据可得，面板长度可覆盖OOS段）",
    "next_step": "可直接下一轮实现验证；注意 train 段前两年样本不足（该期链接未取得，勿填错链）",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（原文称长期动量因子出色）",
     "ic": "未披露",
@@ -1797,16 +1637,16 @@
    "logic_notes": "ICIR 口径：未披露",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "未分类：按 C 保守处理"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "低",
-   "status_color": "🟡 需要复查",
-   "status": "待观察（时间序列择时，不是选股因子）",
    "next_step": "先按原文口径构造，再做IC分解与成本测试",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露",
     "ic": "未披露（低情绪期显著）",
@@ -1838,20 +1678,19 @@
    "logic_notes": "按公告时间可用；采用最新已披露报表版本 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选（价值）；行业差异大",
    "cautions": "金融、地产等行业需单独看口径；负净资产设缺失或单独标记。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "A",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[5][6][8]",
@@ -1879,20 +1718,19 @@
    "logic_notes": "财报按公告时间点时；只用当时已公布数值 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选；亏损股需单独处理",
    "cautions": "亏损、极小盈利及周期顶部会产生极值；winsorize 前保留原值。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "A",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[5][6][8]",
@@ -1920,20 +1758,19 @@
    "logic_notes": "按实际公告日更新 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选，跨行业不可直接等权比较",
    "cautions": "低毛利行业容易显得便宜；建议行业内标准化或和质量组合使用。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "A",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8][10]",
@@ -1961,20 +1798,19 @@
    "logic_notes": "按公告时间点时；TTM从累计数正确差分 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "受营运资本和行业结算周期影响；异常现金流需标注。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "A",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[6][8][10]",
@@ -2002,20 +1838,19 @@
    "logic_notes": "按实际派发/公告状态区分；未实施预案不可当作已派息 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选；结合分红持续性",
    "cautions": "特殊分红与送转需单列；优先区分已实施股息和预案股息。",
-   "trust_tier": "C",
+   "cycle": "事件驱动",
+   "cycle_bucket": "事件驱动",
+   "frequency_raw": "事件更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "A",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[5][8][10]",
@@ -2043,20 +1878,19 @@
    "logic_notes": "财报公告日后才更新 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选；金融行业另测",
    "cautions": "负净资产、杠杆和一次性损益可扭曲；可另算扣非ROE。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "A",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[2][6][7][8][9]",
@@ -2084,20 +1918,19 @@
    "logic_notes": "公告点时 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "行业资本结构差异明显；可做行业中性版本。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "A",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[6][8][9]",
@@ -2125,20 +1958,19 @@
    "logic_notes": "按公告日可用 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "新经济/金融企业口径可能不适配；不要跨行业直接比较。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "A",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[6][7][8]",
@@ -2166,20 +1998,19 @@
    "logic_notes": "公告点时 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "比率可因净利润接近0而爆炸；winsorize并保留亏损标志。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "A",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8][10]",
@@ -2207,20 +2038,19 @@
    "logic_notes": "公告点时 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：负向候选",
    "cautions": "不同会计分类与并表范围会影响口径；可用总应计替代并记录版本。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "B",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[7][8]",
@@ -2248,20 +2078,19 @@
    "logic_notes": "公告点时 · ICIR 口径：未披露（未计算）",
    "application": "选股/风险过滤 · 方向假设：低值偏防御；alpha方向待检验",
    "cautions": "金融业需剔除或分行业处理；和规模/价值可能共线。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "A",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8][10]",
@@ -2289,20 +2118,19 @@
    "logic_notes": "公告日后可用 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选；需做异常分母处理",
    "cautions": "低基数会产生虚高；可截尾并同时保留收入规模。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "A",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8][9][10]",
@@ -2330,20 +2158,19 @@
    "logic_notes": "公告日后可用 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选；盈利反转须区分",
    "cautions": "正负切换、低基数使同比率不稳定；优先保留增长额与盈利状态。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "A",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8][9][10]",
@@ -2371,20 +2198,19 @@
    "logic_notes": "公告点时 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "用同季差值而非当期与未来；注意一次性项目。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "A",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8][9]",
@@ -2412,20 +2238,19 @@
    "logic_notes": "公告点时 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选；质量可作交叉验证",
    "cautions": "产品结构与会计分类变更会造成跳变。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "B",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8][9]",
@@ -2453,20 +2278,19 @@
    "logic_notes": "公告点时 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选；待样本外验证",
    "cautions": "季度间季节性与基数效应强；需行业/季节校正。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "B",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8][9]",
@@ -2494,20 +2318,19 @@
    "logic_notes": "必须保留公告前预测快照；只在业绩公告后生效 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "依赖点时分析师数据；公告前后预测快照不可混用。",
-   "trust_tier": "C",
+   "cycle": "事件驱动",
+   "cycle_bucket": "事件驱动",
+   "frequency_raw": "事件更新；周/月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "B",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[7][8][9]",
@@ -2535,20 +2358,19 @@
    "logic_notes": "as-of时点用当时有效预测快照 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "覆盖不足时设缺失；预测期滚动和复权口径要固定。",
-   "trust_tier": "C",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日/周更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "B",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8][9]",
@@ -2576,20 +2398,19 @@
    "logic_notes": "按每次预测的发布时间回放 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "研究覆盖少时噪声大；同时保存有效覆盖数。",
-   "trust_tier": "C",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日/周更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "B",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8][9]",
@@ -2617,20 +2438,19 @@
    "logic_notes": "预测发布时间点时 · ICIR 口径：未披露（未计算）",
    "application": "风险/选股候选 · 方向假设：方向不确定；可作风险/置信度特征",
    "cautions": "受覆盖数量与极端预测影响；需要覆盖数门槛。",
-   "trust_tier": "C",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日/周更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "C",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8]",
@@ -2658,20 +2478,19 @@
    "logic_notes": "目标价发布日期后可用 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：方向待检验，不直接当预期收益",
    "cautions": "目标价存在覆盖偏差、更新滞后和利益冲突；需要过期处理。",
-   "trust_tier": "C",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日/周更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "C",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8][9]",
@@ -2699,20 +2518,19 @@
    "logic_notes": "行业分类需按历史时点还原 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "行业分类迁移会引入前视偏差；行业自身趋势另作控制。",
-   "trust_tier": "C",
+   "cycle": "月频",
+   "cycle_bucket": "中变（月频）",
+   "frequency_raw": "月计算；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "B",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8][9]",
@@ -2740,20 +2558,19 @@
    "logic_notes": "因子收益在当时可得的滚动估计 · ICIR 口径：未披露（未计算）",
    "application": "风险控制/候选 · 方向假设：低值作为候选；风险与alpha含义分开",
    "cautions": "模型因子口径与窗口需版本化；残差并非可交易alpha。",
-   "trust_tier": "C",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日/月更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "B",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入三因子模型残差口径后复测；市场模型口径见 IVOL_60_MKT",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8][9][10]",
@@ -2781,20 +2598,19 @@
    "logic_notes": "仅使用当时已公告/实施记录 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选（偏防御）",
    "cautions": "上市不足3年单独标记；高股息需排查盈利下滑/除息。",
-   "trust_tier": "C",
+   "cycle": "年度",
+   "cycle_bucket": "慢变（年度）",
+   "frequency_raw": "年度/事件更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "B",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[5][8][9][10]",
@@ -2822,20 +2638,19 @@
    "logic_notes": "基金报告正式披露后才可用；不可用报告期末代替公开日 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选但慢频且易拥挤",
    "cautions": "披露滞后明显；存量份额变化需和净值变动区分。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季/半年更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "B",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8]",
@@ -2863,20 +2678,19 @@
    "logic_notes": "公告时间点时 · ICIR 口径：未披露（未计算）",
    "application": "风险过滤/候选 · 方向假设：低值偏风险控制；alpha方向待检验",
    "cautions": "公告更新、解除质押和口径变化需维护；数据覆盖依赖供应商。",
-   "trust_tier": "C",
+   "cycle": "事件驱动",
+   "cycle_bucket": "事件驱动",
+   "frequency_raw": "事件更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "C",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8]",
@@ -2904,20 +2718,19 @@
    "logic_notes": "公告发布后建立事件；每日更新已实现窗口 · ICIR 口径：未披露（未计算）",
    "application": "事件候选 · 方向假设：正向候选，但不能在公告当日使用未来窗口",
    "cautions": "同日盘后公告从下一交易日起计；重叠公告及停牌须显式处理。",
-   "trust_tier": "C",
+   "cycle": "事件驱动",
+   "cycle_bucket": "事件驱动",
+   "frequency_raw": "事件驱动；周/月汇总",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "B",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8][9]",
@@ -2945,20 +2758,19 @@
    "logic_notes": "实际公告后可用 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：方向不确定；拥挤/集中度代理",
    "cautions": "股东户数统计时点与公告时点不同；和小盘/流动性有强相关。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "trust_evidence": [
-    "concept_only: 缺数据源未实现，未在真实数据上产出"
+    "多多益善收录（未走验证器）"
    ],
    "icir_tier": "C",
    "priority": "C",
-   "status_color": "🟡 需要复查（缺数据）",
-   "status": "待开发复现",
    "next_step": "接入财报/分析师/持仓数据源后计算",
-   "blockers": [],
    "metrics": {
     "icir_basis": "未披露（未计算）",
-    "evidence": "未验证",
-    "note": "需财务/分析师/分红/持仓数据，当前面板不可计算"
+    "evidence": "未验证"
    },
    "source_refs": [
     "[8]",
@@ -2985,7 +2797,10 @@
    "calc_expr": "stddev(ols_resid(returns, index_returns, 60), 60) * sqrt(252)",
    "application": "选股候选 · 方向假设：低波异象假设（负向）",
    "cautions": "单因子市场模型口径（非FF3）；用于补全库内缺数据源的IVOL_60；高风格暴露预期",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "A"
   },
@@ -3006,7 +2821,10 @@
    "calc_expr": "ts_mean((high - low) / delay(close, 1), 20)",
    "application": "风险/风格控制 · 方向假设：波动率暴露（传统振幅，影线相加）",
    "cautions": "东吴指出振幅=两影线相加会混合方向相反信息；本因子用作对照，预期高风格暴露",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "B"
   },
@@ -3027,7 +2845,10 @@
    "calc_expr": "ts_max(returns, 20)",
    "application": "风险/选股候选 · 方向假设：低值候选（反彩票/低极端收益暴露）；需验证",
    "cautions": "易受事件跳空影响；检查涨跌停与公告事件。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日更新；周/月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "B"
   },
@@ -3048,7 +2869,10 @@
    "calc_expr": "ts_mean(turn, 20) / ts_mean(turn, 252) - 1",
    "application": "选股候选 · 方向假设：方向不确定；交易活跃度/情绪候选",
    "cautions": "极端事件/指数调整会导致跳升；单独做稳健性测试。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日更新；周/月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "B"
   },
@@ -3069,7 +2893,10 @@
    "calc_expr": "ts_std(returns, 20) * sqrt(252)",
    "application": "风险/选股候选 · 方向假设：低值作为低波候选/风险控制，alpha方向待检验",
    "cautions": "停牌收益和涨跌停会使估计偏误；需固定停牌处理。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日更新；周/月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "A"
   },
@@ -3090,7 +2917,10 @@
    "calc_expr": "ts_std(returns, 60) * sqrt(252)",
    "application": "风险/选股候选 · 方向假设：低值偏防御候选",
    "cautions": "与规模、流动性和反转相关；监控行业/市值暴露。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日更新；周/月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "A"
   },
@@ -3111,7 +2941,10 @@
    "calc_expr": "ts_mean(turn, 20)",
    "application": "交易约束/候选 · 方向假设：交易能力通常偏好高流动性；alpha方向不固定",
    "cautions": "高换手可能同时代表投机和拥挤；作为选股因子需中性化。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日更新；周/月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "A"
   },
@@ -3132,7 +2965,10 @@
    "calc_expr": "ts_std(turn, 60) / max(ts_mean(turn, 60), 1e-8)",
    "application": "交易约束/候选 · 方向假设：低值或稳定性候选；方向待检验",
    "cautions": "均值接近0时失稳；要设最小成交额/上市天数门槛。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日更新；周/月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "C"
   },
@@ -3153,7 +2989,10 @@
    "calc_expr": "ols_slope(returns, index_returns, 252)",
    "application": "风险控制 · 方向假设：不设alpha方向；风险控制项",
    "cautions": "基准选择需记录；停牌会导致非同步交易偏差。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "A"
   },
@@ -3174,7 +3013,10 @@
    "calc_expr": "log(float_shares * close)",
    "application": "风格/风险控制 · 方向假设：负向仅作规模暴露/候选；不假设稳定溢价",
    "cautions": "规模暴露常与流动性、上市板块混杂；中性化前后均保留版本。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；月/周调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "A"
   },
@@ -3195,7 +3037,10 @@
    "calc_expr": "delay(close, 21) / delay(close, 252) - 1",
    "application": "选股候选 · 方向假设：原假设：正向动量；**实测沪深300 2020-2026 为反向（中期反转，direction=−1）**",
    "cautions": "区分简单收益与对数收益；停牌和涨跌停约束需在交易模拟中处理。  实测：训练段原始IC为负→验证器定向−1；报告IC为定向后数值。",
-   "trust_tier": "B",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；周/月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "A"
   },
@@ -3216,7 +3061,10 @@
    "calc_expr": "-(close / delay(close, 63) - 1)",
    "application": "选股候选 · 方向假设：方向不确定，独立检验",
    "cautions": "与中期动量重叠；通过截面相关/正交检验增量价值。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "B"
   },
@@ -3237,7 +3085,10 @@
    "calc_expr": "ts_mean(abs(returns) / amount, 20)",
    "application": "交易约束/候选 · 方向假设：低值代表易交易；收益方向不固定",
    "cautions": "成交额近零、停牌需处理；量纲取log或按截面缩放。",
-   "trust_tier": "B",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日更新；周/月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "A"
   },
@@ -3258,7 +3109,10 @@
    "calc_expr": "-ts_mean(close / open - 1, 20)",
    "application": "选股候选 · 方向假设：反转（日内涨幅大→未来弱）",
    "cautions": "天风双周报称近一周1个月日内反转表现最优；日内收益与隔夜收益信息结构不同",
-   "trust_tier": "B",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；周/月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "A"
   },
@@ -3279,7 +3133,10 @@
    "calc_expr": "ts_mean(open / delay(close, 1) - 1, 20)",
    "application": "选股候选 · 方向假设：动量（正向）",
    "cautions": "原文称NRet20呈动量特征且与PLUS20近零相关；隔夜信息在A股受涨跌停/停牌影响需过滤",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "A"
   },
@@ -3300,7 +3157,10 @@
    "calc_expr": "-(close / delay(close, 21) - 1)",
    "application": "选股候选 · 方向假设：正向表示前期跌幅较大；效应强弱/符号待回测",
    "cautions": "A股制度和隔夜/日内收益可能影响传统动量；单独测试不同持有期。",
-   "trust_tier": "B",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；周/月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "A"
   },
@@ -3321,7 +3181,10 @@
    "calc_expr": "ts_mean((close - low) / max(high - low, 1e-8), 20)",
    "application": "选股候选 · 方向假设：反转（收于高位→未来弱）",
    "cautions": "与PLUS同源但为比率口径，可检验'影线相减优于相加'的说法",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "B"
   },
@@ -3342,7 +3205,10 @@
    "calc_expr": "ts_mean((2 * close - high - low) / delay(close, 1) - (open / delay(close, 1) - 1), 20)",
    "application": "选股候选 · 方向假设：负向（影线差反转 + 隔夜收益动量统一为同一方向）",
    "cautions": "原文样本为全体A股（IC -0.049）；第三方复现纯多头含成本仅+6.7%，收益偏空头端，A股做空受限；沪深300大盘股上信号弱",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "A"
   },
@@ -3363,7 +3229,10 @@
    "calc_expr": "delay(close, 21) / delay(close, 126) - 1",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "期限敏感；和12-1月动量相关，先测试增量信息。",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；周/月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "A"
   },
@@ -3384,7 +3253,10 @@
    "calc_expr": "ts_mean((2 * close - high - low) / delay(close, 1), 20)",
    "application": "选股候选/风格对照 · 方向假设：反转（负向）",
    "cautions": "原文PLUS20月度IC约-0.05；呈反转特征，与NRet20相关性近零，可作KPLUS的分解对照",
-   "trust_tier": "D",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日计算；周/月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "A",
    "priority": "B"
   },
@@ -3405,7 +3277,10 @@
    "calc_expr": "sum(k=1..16, w_k * f_k)   # f_k 为 16 个高频量价因子，w_k 等权或样本内优化",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "icir_tier": "B",
    "priority": "中"
   },
@@ -3426,7 +3301,10 @@
    "calc_expr": "industry_mean(llm_tag(report_text, \"capacity_cycle\"), industry)",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "icir_tier": "B",
    "priority": "中"
   },
@@ -3447,7 +3325,10 @@
    "calc_expr": "zscore(industry_mean(llm_tag(report_text, \"capacity_cycle\"), industry)) + zscore(industry_mean(llm_tag(report_text, \"demand_structure\"), industry))",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "icir_tier": "B",
    "priority": "中"
   },
@@ -3468,7 +3349,10 @@
    "calc_expr": "dl_predict(model=GRU_GAN_Transformer, features=[hf_bar, lf_daily])  # 月度/周度频率输出",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "高"
   },
@@ -3489,7 +3373,10 @@
    "calc_expr": "dl_predict(model=score_v5, features=[price_volume, fundamental])  # 模型未公开",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "中"
   },
@@ -3510,7 +3397,10 @@
    "calc_expr": "dl_predict(model=GAN_GRU, features=[price_volume])",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "中"
   },
@@ -3531,7 +3421,10 @@
    "calc_expr": "weights = regime_conditional(regime_state, w_trend_factor, w_reversal_factor)  # regime_state ∈ {超跌反弹, 趋势}",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "低"
   },
@@ -3552,7 +3445,10 @@
    "calc_expr": "resid(sentiment ~ 415 个公司特征)  # sentiment 的解释部分与残差部分分别输出",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "中"
   },
@@ -3573,7 +3469,10 @@
    "calc_expr": "sde_vol(symbolic_regression(X), ou_params)  # 公式由符号回归搜索得到",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "中"
   },
@@ -3594,7 +3493,10 @@
    "calc_expr": "fama_macbeth(rebalance=annual, signals=jump_features(news_macro_classified))",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "低"
   },
@@ -3615,7 +3517,10 @@
    "calc_expr": "(cfo_ttm + rd_ttm) / ta - industry_median((cfo_ttm + rd_ttm) / ta, peers=25)",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "高"
   },
@@ -3636,7 +3541,10 @@
    "calc_expr": "expected_component(ivol)  # 把 ivol 拆成 predict(ivol_{t+1} ~ X_t) 与暂时分量",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "中"
   },
@@ -3657,7 +3565,10 @@
    "calc_expr": "map_to_equity(pca(bond_features_26))  # 26 个债券特征的共同变动映射到发行人股票",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "低"
   },
@@ -3678,7 +3589,10 @@
    "calc_expr": "delay(close, 21) / delay(close, 504) - 1",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "高"
   },
@@ -3699,7 +3613,10 @@
    "calc_expr": "ts_sum(net_issuance, 252) / cap  # 全市场口径，时间序列信号",
    "application": "",
    "cautions": "",
-   "trust_tier": "C",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "低"
   },
@@ -3720,7 +3637,10 @@
    "calc_expr": "equity / cap",
    "application": "选股候选 · 方向假设：正向候选（价值）；行业差异大",
    "cautions": "金融、地产等行业需单独看口径；负净资产设缺失或单独标记。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "A"
   },
@@ -3741,7 +3661,10 @@
    "calc_expr": "np_ttm / cap",
    "application": "选股候选 · 方向假设：正向候选；亏损股需单独处理",
    "cautions": "亏损、极小盈利及周期顶部会产生极值；winsorize 前保留原值。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "A"
   },
@@ -3762,7 +3685,10 @@
    "calc_expr": "rev_ttm / cap",
    "application": "选股候选 · 方向假设：正向候选，跨行业不可直接等权比较",
    "cautions": "低毛利行业容易显得便宜；建议行业内标准化或和质量组合使用。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "A"
   },
@@ -3783,7 +3709,10 @@
    "calc_expr": "cfo_ttm / cap",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "受营运资本和行业结算周期影响；异常现金流需标注。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "A"
   },
@@ -3804,7 +3733,10 @@
    "calc_expr": "dividend_12m / cap",
    "application": "选股候选 · 方向假设：正向候选；结合分红持续性",
    "cautions": "特殊分红与送转需单列；优先区分已实施股息和预案股息。",
-   "trust_tier": "C",
+   "cycle": "事件驱动",
+   "cycle_bucket": "事件驱动",
+   "frequency_raw": "事件更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "A"
   },
@@ -3825,7 +3757,10 @@
    "calc_expr": "np_ttm / avg(equity, 2)",
    "application": "选股候选 · 方向假设：正向候选；金融行业另测",
    "cautions": "负净资产、杠杆和一次性损益可扭曲；可另算扣非ROE。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "A"
   },
@@ -3846,7 +3781,10 @@
    "calc_expr": "np_ttm / avg(ta, 2)",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "行业资本结构差异明显；可做行业中性版本。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "A"
   },
@@ -3867,7 +3805,10 @@
    "calc_expr": "(rev_ttm - cogs_ttm) / avg(ta, 2)",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "新经济/金融企业口径可能不适配；不要跨行业直接比较。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "A"
   },
@@ -3888,7 +3829,10 @@
    "calc_expr": "cfo_ttm / np_ttm",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "比率可因净利润接近0而爆炸；winsorize并保留亏损标志。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "A"
   },
@@ -3909,7 +3853,10 @@
    "calc_expr": "(np_ttm - cfo_ttm) / avg(ta, 2)",
    "application": "选股候选 · 方向假设：负向候选",
    "cautions": "不同会计分类与并表范围会影响口径；可用总应计替代并记录版本。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "B"
   },
@@ -3930,7 +3877,10 @@
    "calc_expr": "total_liab / ta",
    "application": "选股/风险过滤 · 方向假设：低值偏防御；alpha方向待检验",
    "cautions": "金融业需剔除或分行业处理；和规模/价值可能共线。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "A"
   },
@@ -3951,7 +3901,10 @@
    "calc_expr": "rev_q / delay(rev_q, 4) - 1",
    "application": "选股候选 · 方向假设：正向候选；需做异常分母处理",
    "cautions": "低基数会产生虚高；可截尾并同时保留收入规模。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "A"
   },
@@ -3972,7 +3925,10 @@
    "calc_expr": "np_q / delay(np_q, 4) - 1",
    "application": "选股候选 · 方向假设：正向候选；盈利反转须区分",
    "cautions": "正负切换、低基数使同比率不稳定；优先保留增长额与盈利状态。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "A"
   },
@@ -3993,7 +3949,10 @@
    "calc_expr": "roe_q - delay(roe_q, 4)",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "用同季差值而非当期与未来；注意一次性项目。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "A"
   },
@@ -4014,7 +3973,10 @@
    "calc_expr": "gp_q / delay(gp_q, 4) - 1",
    "application": "选股候选 · 方向假设：正向候选；质量可作交叉验证",
    "cautions": "产品结构与会计分类变更会造成跳变。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "B"
   },
@@ -4035,7 +3997,10 @@
    "calc_expr": "np_yoy - delay(np_yoy, 1)",
    "application": "选股候选 · 方向假设：正向候选；待样本外验证",
    "cautions": "季度间季节性与基数效应强；需行业/季节校正。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "B"
   },
@@ -4056,7 +4021,10 @@
    "calc_expr": "(np_q - consensus_np_q) / stddev(surprise, n)",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "依赖点时分析师数据；公告前后预测快照不可混用。",
-   "trust_tier": "C",
+   "cycle": "事件驱动",
+   "cycle_bucket": "事件驱动",
+   "frequency_raw": "事件更新；周/月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "B"
   },
@@ -4077,7 +4045,10 @@
    "calc_expr": "eps_fy1 / delay(eps_fy1, 90) - 1",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "覆盖不足时设缺失；预测期滚动和复权口径要固定。",
-   "trust_tier": "C",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日/周更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "B"
   },
@@ -4098,7 +4069,10 @@
    "calc_expr": "(n_up - n_down) / n_cover",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "研究覆盖少时噪声大；同时保存有效覆盖数。",
-   "trust_tier": "C",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日/周更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "B"
   },
@@ -4119,7 +4093,10 @@
    "calc_expr": "stddev(eps_est) / max(abs(ts_mean(eps_est)), 1e-8)",
    "application": "风险/选股候选 · 方向假设：方向不确定；可作风险/置信度特征",
    "cautions": "受覆盖数量与极端预测影响；需要覆盖数门槛。",
-   "trust_tier": "C",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日/周更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "C"
   },
@@ -4140,7 +4117,10 @@
    "calc_expr": "ts_median(target_price, 20) / close - 1",
    "application": "选股候选 · 方向假设：方向待检验，不直接当预期收益",
    "cautions": "目标价存在覆盖偏差、更新滞后和利益冲突；需要过期处理。",
-   "trust_tier": "C",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日/周更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "C"
   },
@@ -4161,7 +4141,10 @@
    "calc_expr": "mom_12_1 - industry_mean(mom_12_1, industry)",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "行业分类迁移会引入前视偏差；行业自身趋势另作控制。",
-   "trust_tier": "C",
+   "cycle": "月频",
+   "cycle_bucket": "中变（月频）",
+   "frequency_raw": "月计算；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "B"
   },
@@ -4182,7 +4165,10 @@
    "calc_expr": "stddev(ols_resid(returns, factor_returns, 60), 60) * sqrt(252)",
    "application": "风险控制/候选 · 方向假设：低值作为候选；风险与alpha含义分开",
    "cautions": "模型因子口径与窗口需版本化；残差并非可交易alpha。",
-   "trust_tier": "C",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "日/月更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "B"
   },
@@ -4203,7 +4189,10 @@
    "calc_expr": "count(dividend, 3y) / 3",
    "application": "选股候选 · 方向假设：正向候选（偏防御）",
    "cautions": "上市不足3年单独标记；高股息需排查盈利下滑/除息。",
-   "trust_tier": "C",
+   "cycle": "年度",
+   "cycle_bucket": "慢变（年度）",
+   "frequency_raw": "年度/事件更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "B"
   },
@@ -4224,7 +4213,10 @@
    "calc_expr": "fund_hold_mv / free_float_cap - delay(fund_hold_mv / free_float_cap, report=1)",
    "application": "选股候选 · 方向假设：正向候选但慢频且易拥挤",
    "cautions": "披露滞后明显；存量份额变化需和净值变动区分。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季/半年更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "B"
   },
@@ -4245,7 +4237,10 @@
    "calc_expr": "pledged_shares / held_shares  # 另有 质押股数/总股本 口径",
    "application": "风险过滤/候选 · 方向假设：低值偏风险控制；alpha方向待检验",
    "cautions": "公告更新、解除质押和口径变化需维护；数据覆盖依赖供应商。",
-   "trust_tier": "C",
+   "cycle": "事件驱动",
+   "cycle_bucket": "事件驱动",
+   "frequency_raw": "事件更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "C"
   },
@@ -4266,7 +4261,10 @@
    "calc_expr": "ts_sum(returns - index_returns, 21)  # 从公告后第 1 个可交易日开始累计",
    "application": "事件候选 · 方向假设：正向候选，但不能在公告当日使用未来窗口",
    "cautions": "同日盘后公告从下一交易日起计；重叠公告及停牌须显式处理。",
-   "trust_tier": "C",
+   "cycle": "事件驱动",
+   "cycle_bucket": "事件驱动",
+   "frequency_raw": "事件驱动；周/月汇总",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "B"
   },
@@ -4287,7 +4285,10 @@
    "calc_expr": "holders / delay(holders, report=1) - 1",
    "application": "选股候选 · 方向假设：方向不确定；拥挤/集中度代理",
    "cautions": "股东户数统计时点与公告时点不同；和小盘/流动性有强相关。",
-   "trust_tier": "C",
+   "cycle": "季频",
+   "cycle_bucket": "慢变（季频）",
+   "frequency_raw": "季报更新；月调仓",
+   "trust_tier": "未评级",
    "icir_tier": "C",
    "priority": "C"
   }

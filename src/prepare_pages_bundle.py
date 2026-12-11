@@ -50,9 +50,10 @@ CORE = [
 # 直接整目录复制的部分（源目录 → 发布目录，同名）
 DIRS = ("digests", "skills", "factor-library", "docs")
 # 站点源码里需要打进发布包的子目录：本地下级目录 → 发布路径
-SITE_DIRS = {"site/factor-db": "factor-db", "site/src": "src"}
-# 一并入包的生成脚本（GitHub 上备份源码，桌面丢了也能重建两版页面）
-SRC_SCRIPTS = ("build_factor_db_snapshot.py", "build_factor_db_site.py",
+# 只把数据目录打进 /factor-db/data/（页面本身现在发布为仓库根 index.html）
+SITE_DIRS = {"site/factor-db/data": "factor-db/data", "site/src": "src"}
+# 一并入包的生成脚本（GitHub 上备份源码，桌面丢了也能重建页面）
+SRC_SCRIPTS = ("build_factor_db_snapshot.py", "build_factor_dict_page.py",
                "build_factor_distributions.py", "qa_formula_overview.py",
                "prepare_pages_bundle.py")
 # 发布的目录（保留在仓库根的文件）
@@ -111,36 +112,51 @@ def main() -> None:
         else:
             print(f"  ! 缺少生成脚本：{name}")
 
-    # ---- index.html：把内嵌文档清单指向带目录的路径 ----
-    html = (QR / "site" / "因子目录.html").read_text(encoding="utf-8")
+    # ---- 仓库根 index.html = 「A股因子库目录 · 因子字典」单页（原两页已合并）----
+    html = (QR / "site" / "factor-db" / "index.html").read_text(encoding="utf-8")
     m = re.search(r'(<script id="data" type="application/json">)(.*?)(</script>)', html, re.S)
     if m is None:
         raise SystemExit("因子目录.html 里找不到 <script id=\"data\">，模板结构变了")
     data = json.loads(m.group(2))
-    data["core_docs"] = CORE
     digest_dir = QR / "digests"
     names = sorted(f.name for f in digest_dir.iterdir()
                    if f.is_file() and f.name != ".DS_Store") if digest_dir.is_dir() else []
-    data["digest_docs"] = ([[n, f"digests/{n}"] for n in names if n.endswith(".md")] +
-                           [[n, f"digests/{n}"] for n in names if n.endswith(".pdf")])
-    # 顶部"相关站点"：保留原有外链，补上自有因子库目录（信任分级版）
-    data["ext_links"] = [l for l in (data.get("ext_links") or []) if "factor-db" not in l[1]] + \
-        [["因子库目录 · 信任分级 S/A/B/C/D（自有因子 63）", "factor-db/index.html"]]
+    # 文档中心与相关站点（注入到单页的 JSON 里，由页面 footer 渲染）
+    data["docs_center"] = {
+        "core": CORE,
+        "digests": ([[n, f"digests/{n}"] for n in names if n.endswith(".md")] +
+                    [[n, f"digests/{n}"] for n in names if n.endswith(".pdf")]),
+    }
+    data["ext_links"] = [
+        ["因子文献库（69 篇 · 61 份 PDF）", "https://hanming-c.github.io/factor-lit/"],
+    ]
     html = html[:m.start(2)] + json.dumps(data, ensure_ascii=False) + html[m.end(2):]
-    html = html.replace('<div class="counts" id="counts"></div>',
-        '<div style="display:inline-block;background:#dcfce7;color:#166534;border:1px solid #86efac;'
-        'border-radius:4px;padding:2px 8px;font-size:11.5px;margin-bottom:8px">'
-        '发布版本 build-4 · 目录结构 + 因子库目录 · 2026-12-10</div>\n<div class="counts" id="counts"></div>', 1)
     (PUB / "index.html").write_text(html, encoding="utf-8")
     (PUB / ".nojekyll").write_text("", encoding="utf-8")
 
+    # ---- /factor-db/ 保留为跳转页（旧链接不 404），数据文件仍在 /factor-db/data/ ----
+    (PUB / "factor-db").mkdir(parents=True, exist_ok=True)
+    (PUB / "factor-db" / "index.html").write_text(
+        """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>已合并到 A股因子库目录 · 因子字典</title>
+<meta http-equiv="refresh" content="0; url=../index.html">
+<link rel="canonical" href="../index.html">
+<style>body{font:14px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:40px;color:#334155}
+a{color:#2563eb}</style></head><body>
+<p><b>本页已合并。</b>「因子目录站」与「因子库目录页」现合为一页：
+<a href="../index.html">A股因子库目录 · 因子字典</a>。</p>
+<p>数据文件位置不变：<a href="data/dictionary.csv">data/dictionary.csv</a> ·
+<a href="data/dictionary.json">data/dictionary.json</a> ·
+<a href="data/factors.json">data/factors.json</a></p>
+</body></html>""", encoding="utf-8")
+
     # ---- 自检：清单里的每个路径都必须存在 ----
-    missing = [p for _, p in data["core_docs"] + data["digest_docs"] if not (PUB / p).exists()]
+    missing = [p for _, p in data["docs_center"]["core"] + data["docs_center"]["digests"] if not (PUB / p).exists()]
     out = {
         "bundle": str(PUB),
         "files": len(copied) + 2,
-        "core_docs": len(data["core_docs"]),
-        "digest_docs": len(data["digest_docs"]),
+        "core_docs": len(data["docs_center"]["core"]),
+        "digest_docs": len(data["docs_center"]["digests"]),
         "kb": round(sum(f.stat().st_size for f in PUB.rglob("*") if f.is_file()) / 1024),
         "missing_paths": missing,
     }
