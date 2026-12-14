@@ -161,7 +161,7 @@ Produce a concise Chinese report with:
 3. 在覆盖说明末尾注明当日两份归档文件的路径。
 4. 无新增日：即使按 monitor 规则最终响应为 `[SILENT]`，也必须**先**写入并渲染当日归档（正文为简短扫描状态行：完成/部分完成｜窗口｜新增数｜失败来源），**再**输出 `[SILENT]`。
 5. **归档后必须提交并发布，无新增、`[SILENT]` 的运行也一样**：在 `~/Desktop/quant_research` 执行 `git add -A digests && git commit`，再运行 `python3 ~/Desktop/agentmatrix-research/scripts/prepare_pages_bundle.py` 并把发布包 `~/Desktop/factor-catalog` 推到 `Hanming-C/factor-catalog`，使站点「每日扫描日报」区块出现当天两份文件。漏掉这一步的运行，日报只留在本地、站上看不到。
-6. 日报里的「扫描完成时间」填**当天实际完成时间**，不要写预估值：`python3 -c "import sqlite3,os;c=sqlite3.connect(os.path.expanduser('~/.hermes/cron/executions.db'));print([r for r in c.execute('select job_id,status,started_at,finished_at from executions order by rowid desc limit 3')])"`。
+6. 日报里的「扫描完成时间」填**当天实际完成时间**，不要写预估值：查 `~/.hermes/cron/executions.db`（表 `executions`）里本次任务最近一条记录的 `finished_at`，按 `job_id` 匹配。
 
 兜底/还原：若某次运行漏写，或需从 Hermes 自动保存的原始输出重建，运行
 `python3 <this_skill_dir>/scripts/export_digest.py --job-id <job_id>`——它从 `~/.hermes/cron/output/<job_id>/` 取最新一次输出，提取 `## Response` 正文，写出同样的 md+pdf（幂等，可重复运行）。
