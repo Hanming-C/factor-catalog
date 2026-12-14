@@ -72,6 +72,11 @@ Use multiple independent routes; a single index does not establish completeness.
 
 For an active sweep, search at least one primary route and one independent discovery/index route for each major topic family. For a broad review, distribute queries across source tiers and report coverage by tier.
 
+**A recurring weekly sweep must cover five source classes, not just arXiv/SSRN** — this is the routine retrieval list, not an optional extra:
+① arXiv（按提交日期拉当日/本周**全量**列表，不要只靠关键词命中）；② SSRN 及其聚合页（ml-quant 等）；③ **NBER working papers** 与 **RePEc/IDEAS**；④ 期刊与会议论文集（JF/JFE/RFS/Management Science/Journal of Econometrics + China-focused 期刊，ACM/IEEE/Atlantis 等会议）；⑤ 中文公开源（新浪财经研报页、慧博、金谷讯、微信公号转载、中文作者主页）。
+- **判“无合格新增”之前先自查来源覆盖**：只扫 arXiv/SSRN 得出的“本周无合格文章”几乎必然是覆盖缺口——每周都有合格文章，差别只在质量与来源；落笔“无新增”前逐类确认已查，并在覆盖说明里逐类登记。
+- **判证据形态之前先查自家资料**：`~/Desktop/factor-lit/literature.json`（含已存档全文 PDF 的 `file_published`，PDF 在 `factor-lit/pdf/`）与 `~/Desktop/quant_research/factor-library/因子字典*.csv`。有存档全文就按全文判定，不要写“需读全文”；同一篇文章/因子已在字典里的标注“已在字典”，不重复入库。
+
 ### 4. Add QS ranking as a research-priority signal
 For university-affiliated candidates, record the latest **QS World University Rankings (QS WUR)** edition available at search time. Consult the official QS ranking page at https://www.topuniversities.com/qs-top-uni-wur, not a search snippet or a third-party copied table. Use https://www.topuniversities.com/world-university-rankings/methodology for the official methodology context. The current edition can change over time; store the edition/year, rank exactly as displayed (including ties or bands), official URL, and date checked. Do not hard-code a permanent ranking table into the skill.
 
@@ -155,6 +160,8 @@ Produce a concise Chinese report with:
      把每页转成 PNG 再用 vision 查：列是否被压成竖排、代码块/表格是否被截断、有无空白字形（emoji 常见）、页尾是否完整。这一眼能拓到排版级错误，而脚本自报的 `OK PDF` 什么也不保证。
 3. 在覆盖说明末尾注明当日两份归档文件的路径。
 4. 无新增日：即使按 monitor 规则最终响应为 `[SILENT]`，也必须**先**写入并渲染当日归档（正文为简短扫描状态行：完成/部分完成｜窗口｜新增数｜失败来源），**再**输出 `[SILENT]`。
+5. **归档后必须提交并发布，无新增、`[SILENT]` 的运行也一样**：在 `~/Desktop/quant_research` 执行 `git add -A digests && git commit`，再运行 `python3 ~/Desktop/agentmatrix-research/scripts/prepare_pages_bundle.py` 并把发布包 `~/Desktop/factor-catalog` 推到 `Hanming-C/factor-catalog`，使站点「每日扫描日报」区块出现当天两份文件。漏掉这一步的运行，日报只留在本地、站上看不到。
+6. 日报里的「扫描完成时间」填**当天实际完成时间**，不要写预估值：`python3 -c "import sqlite3,os;c=sqlite3.connect(os.path.expanduser('~/.hermes/cron/executions.db'));print([r for r in c.execute('select job_id,status,started_at,finished_at from executions order by rowid desc limit 3')])"`。
 
 兜底/还原：若某次运行漏写，或需从 Hermes 自动保存的原始输出重建，运行
 `python3 <this_skill_dir>/scripts/export_digest.py --job-id <job_id>`——它从 `~/.hermes/cron/output/<job_id>/` 取最新一次输出，提取 `## Response` 正文，写出同样的 md+pdf（幂等，可重复运行）。
@@ -202,7 +209,23 @@ python3 ~/Desktop/agentmatrix-research/scripts/lit/add_paper.py \
 - **发布（主路径，已打通）：SSH + git** —— `/usr/local/bin/python3 ~/Desktop/agentmatrix-research/scripts/lit/publish_library.py --git`（`~/Desktop/factor-lit` 即 git 仓库，远端走已注册的 SSH key，无需 token，原生带 `pdf/` 目录）。若已配 `$GITHUB_PAT` 或 `~/.hermes/secrets/github_pat`，也可用 `add_paper.py --publish` 走 Contents API（**token 只读不打印**）。两者都没有时，在日报末尾附 `文献库待上传：<N> 篇 → https://github.com/Hanming-C/factor-lit/upload/main`，**不得声称已上传**。
 - 没有 token 时脚本仍完成入库，返回 `publish.skipped`：此时在日报末尾附一行 `文献库待上传：<N> 篇 → https://github.com/Hanming-C/factor-lit/upload/main`，**不得声称已上传**。
 
-**文献入库 ≠ 因子入库**：文献进文献库不改 `A股中低频因子库.csv`；因子是否入库仍走验证器与主表流程。
+**文献入库 ≠ 因子入库（口径已变，别再照旧说）**：文献进文献库不改 `A股中低频因子库.csv`；但**合格文章提取出来的因子要直接进「因子字典」**——字典是「多多益善」收录，**不跑验证器、不打红黄绿、不等复现**；「待复现/未验证」不是不入库的理由。合格 = 能落到「具体因子构造 + 可核对的 IC/ICIR 或分层·多空结果」。
+
+### 3. 因子入库（每期扫完顺手做，标准与筛选一致）
+把本次从合格文章里提取的因子写成 JSON（字段与判准见 `scripts/add_dict_factors.py` 头部：`name` / `formula` / `source` 必填，`article_ok` 或 `ic` / `icir` 至少其一），然后：
+```bash
+cd ~/Desktop/agentmatrix-research
+python3 scripts/add_dict_factors.py --in <new_factors.json> --dry-run --src-type 高校论文   # 先看拒绝明细
+python3 scripts/add_dict_factors.py --in <new_factors.json> --src-type 高校论文            # 正式入库
+# 再跑上线链（顺序不能换）：
+python3 scripts/build_factor_dictionary.py && python3 scripts/render_factor_dictionary_print.py \
+ && python3 scripts/build_factor_db_snapshot.py && python3 scripts/build_factor_dict_page.py \
+ && python3 scripts/prepare_pages_bundle.py
+```
+- **必带 `--src-type`**（高校论文 / 券商研报）：漏了会让该因子在站点「来源」筛选里落空（脚本已有兜底值「未标注」，但那是补救不是正解）。
+- 入库只能写 `factor-library/因子字典_候选.csv`，**不要直改 `因子字典.csv`、也不要把因子硬编码进生成脚本**——`因子字典.csv` 是生成物，下次重建会把它冲掉。
+- 日报末尾追加「本次入库」一节：新增因子名 + 来源 + 原文 IC/ICIR；没有合格新增就写「本次无新增入库」+ 理由（并列出因缺数值而待补的候选）。
+- 完整链路、路径常量与验收见 `factor-lab-validation` skill。
 
 ## Reliable recurring monitoring
 A Skill describes a procedure; it does not execute itself on a clock. For recurring scans, pair this skill with a durable scheduler such as Hermes cron, configured in the user's timezone, delivered to the Desktop Inbox, with catch-up enabled so a missed run is attempted once when the scheduler returns.
@@ -210,6 +233,8 @@ A Skill describes a procedure; it does not execute itself on a clock. For recurr
 **Cadence is a user preference, not a fixed default**: this project has already moved from a daily scan to a weekly one (Mondays, 09:00 Asia/Shanghai), so read the live cron job before describing or changing the schedule. When the cadence changes, update three things together — the schedule, the prompt wording (a job that still says 每日 while firing weekly contradicts itself), and the search window (a weekly run covers roughly 7 days; the 72-hour overlap rule still applies). Change the paired broker-report job in the same pass so both windows stay aligned.
 
 **To edit a cron prompt, read the full text from `~/.hermes/cron/jobs.json` first.** `cronjob_manage action=list` returns only a truncated `prompt_preview`, and `action=update` REPLACES the whole prompt — rewriting from the preview silently truncates the job's instructions. Look up the stored `prompt` for that job id, apply targeted replacements, then send the complete string back.
+
+**核实一次定时任务究竟跑没跑**（用户会直接问“几点了几点了，执行了吗”）：`~/.hermes/cron/executions.db`（sqlite）的 `executions` 表是权威记录——`select job_id,status,started_at,finished_at,delivery_outcome from executions order by rowid desc limit 3`。两种读法别读反：`status=running` 且 `finished_at` 为空 = **正在跑**（此时 `jobs.json` 的 `next_run_at` 已经滚到下一周、`last_run_at` 仍停在上一次完成时间，据 `last_run_at` 说“没跑”是错的）；`completed` + `delivered` = 跑完并投递。再核产物（`digests/<date>-*.md|pdf` 是否出现、字典/候选表 mtime 是否变化）。一次扫描全程约 6–12 分钟，过早断言失败是误判。
 
 At each run:
 - Record `scan_started_at`, `scan_completed_at`, timezone, prior successful scan, and the exact search-window start/end.

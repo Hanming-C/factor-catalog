@@ -183,7 +183,29 @@ python3 ~/Desktop/agentmatrix-research/scripts/lit/add_paper.py \
 - **发布（主路径，已打通）：SSH + git** —— `/usr/local/bin/python3 ~/Desktop/agentmatrix-research/scripts/lit/publish_library.py --git`（无需 token，原生带 `pdf/` 目录）。若已配 PAT 也可用 `add_paper.py --publish` 走 Contents API（**token 只读不打印**）。两者都没有时不声称已上传，改为在日报附 `文献库待上传：<N> 篇 → https://github.com/Hanming-C/factor-lit/upload/main`。
 - Phase 1（免费公开源）拿不到直链 PDF 时：**优先用公开页正文存档**（见上条），确实只有元数据时用 `--url <研报页>` 登记并标「无原文」，**不得声称已上传或已有原文**。
 
-**文献入库 ≠ 因子入库**：研报进文献库不改 `A股中低频因子库.csv`。
+**文献入库 ≠ 因子入库（口径已变）**：研报进文献库不改 `A股中低频因子库.csv`；但**合格研报提取出来的因子要直接进「因子字典」**——字典「多多益善」收录，**不跑验证器、不打红黄绿、不等复现**；「待复现/未验证」不是不入库的理由。合格 = 能落到「具体因子构造 + 可核对的 IC/ICIR 或分层·多空结果」。
+
+### 3. 因子入库（每期扫完顺手做，标准与筛选一致）
+把本次从合格研报里提取的因子写成 JSON（字段与判准见 `scripts/add_dict_factors.py` 头部：`name` / `formula` / `source` 必填，`article_ok` 或 `ic` / `icir` 至少其一），然后：
+```bash
+cd ~/Desktop/agentmatrix-research
+python3 scripts/add_dict_factors.py --in <new_factors.json> --dry-run --src-type 券商研报   # 先看拒绝明细
+python3 scripts/add_dict_factors.py --in <new_factors.json> --src-type 券商研报            # 正式入库
+# 上线链（顺序不能换）：
+python3 scripts/build_factor_dictionary.py && python3 scripts/render_factor_dictionary_print.py \
+ && python3 scripts/build_factor_db_snapshot.py && python3 scripts/build_factor_dict_page.py \
+ && python3 scripts/prepare_pages_bundle.py
+```
+- **必带 `--src-type 券商研报`**：漏了会让因子在站点「来源」筛选里落空（脚本已有兜底值「未标注」，但那是补救）。
+- 只写 `factor-library/因子字典_候选.csv`；**不要直改 `因子字典.csv`，也不要把因子硬编码进生成脚本**（它是生成物，下次重建会冲掉）。
+- 入库前先查自家资料，不要停在“仅有摘要”：`~/Desktop/factor-lit/literature.json`（含已存档全文 PDF 的 `file_published`）与 `factor-library/因子字典*.csv`；有存档全文按全文判定，已在字典里的标“已在字典”不重复入库。
+- 日报末尾追加「本次入库」：新增因子名 + 来源 + 原文 IC/ICIR；无合格新增就写「本次无新增入库」+ 理由。
+
+### 4. 日报归档与发布（每期必做，无新增/`[SILENT]` 也一样）
+1. 写 `digests/<YYYY-MM-DD>-券商研报.md` 并用 `~/.hermes/skills/university-paper-discovery/scripts/render_digest.py` 产出同名 `.pdf`。
+2. 在 `~/Desktop/quant_research` 提交 `digests/`（以及本次改动的 `factor-library/`、`site/`）。
+3. 跑 `python3 ~/Desktop/agentmatrix-research/scripts/prepare_pages_bundle.py` 并把发布包 `~/Desktop/factor-catalog` 推到 `Hanming-C/factor-catalog`（**只推自己的仓库**），使站点「每日扫描日报」出现当天两份文件；漏掉这一步日报只留在本地。
+4. 日报「扫描完成时间」填实际完成时间（查 `~/.hermes/cron/executions.db`），不写预估值；发布或推送失败要在日报里写明失败环节与错误信息。
 
 ## Search-log template
 Keep one row per source/query attempt:
