@@ -133,8 +133,9 @@ input.search:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var
 .sec>h3 .hint{font-weight:400;color:var(--mut);font-size:11.8px}
 .txt{font-size:13.5px;color:var(--fg);line-height:1.75}
 .tierline{display:flex;gap:12px;align-items:flex-start}
-.tierbadge{min-width:38px;height:38px;border-radius:10px;border:1px solid var(--acc);background:rgba(59,130,246,.12);
- color:var(--acc);display:grid;place-items:center;font-weight:800;font-size:14px;padding:0 8px}
+.tierbadge{flex:0 0 auto;min-height:38px;border-radius:10px;border:1px solid var(--acc);background:rgba(59,130,246,.12);
+ color:var(--acc);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;
+ padding:6px 12px;white-space:nowrap;line-height:1.2}
 .tierhead{font-weight:650;font-size:13.5px}
 .tiersub{color:var(--mut);font-size:12.5px;margin-top:4px}
 .fbox{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
