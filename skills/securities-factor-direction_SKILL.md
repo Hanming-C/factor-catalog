@@ -200,6 +200,7 @@ python3 scripts/build_factor_dictionary.py && python3 scripts/render_factor_dict
  && python3 scripts/prepare_pages_bundle.py
 ```
 - **必带 `--src-type 券商研报`**：漏了会让因子在站点「来源」筛选里落空（脚本已有兜底值「未标注」，但那是补救）。
+- **两条硬门槛（2026-12-14 起，用户否决了“无公式无出处”的条目）**：① 必须给**可点开的原文链接**（仅有报告名不够，要链接到研报页/PDF）——看不到原文的条目不收；② **方法论 / 框架 / 复现筛选口径 / 因子轮动**类条目**不是因子**，除非给出可核对的 IC/ICIR 数值，否则留在文献库、不进因子字典。入库前先跑 `python3 scripts/add_dict_factors.py --audit` 自查；已据此移出 4 条，移出记录见 `factor-library/因子字典_移出记录.csv`。
 - 只写 `factor-library/因子字典_候选.csv`；**不要直改 `因子字典.csv`，也不要把因子硬编码进生成脚本**（它是生成物，下次重建会冲掉）。
 - 入库前先查自家资料，不要停在“仅有摘要”：`~/Desktop/factor-lit/literature.json`（含已存档全文 PDF 的 `file_published`）与 `factor-library/因子字典*.csv`；有存档全文按全文判定，已在字典里的标“已在字典”不重复入库。
 - 日报末尾追加「本次入库」：新增因子名 + 来源 + 原文 IC/ICIR；无合格新增就写「本次无新增入库」+ 理由。
