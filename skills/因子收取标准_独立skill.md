@@ -1,11 +1,9 @@
-# 因子收取标准（「因子字典」入库口径）
-
-**独立文件版｜版本 1.0（2026-12-14）**
+**使用说明｜版本 1.0（2026-12-14）**
 
 > 这份文件只讲一件事：**什么样的因子能收进「因子字典」、什么样的不能**。
 它从 `factor-intake-standard` skill 同步生成；改标准时两处一起改。
 
-## When to Use
+## 适用场景
 
 要把某条从文献/研报里提取的因子收进「因子字典」时；要判断一条已入库的条目该不该留（自查/复核）；要回答“这条因子为什么能收 / 为什么被拒”时。
 
@@ -105,4 +103,4 @@ python3 scripts/build_factor_dictionary.py && python3 scripts/render_factor_dict
 
 ---
 
-**文件用途**：本 Markdown 是《因子收取标准》的文本版（同一内容 PDF 为 `因子收取标准_独立skill.pdf`）。两者都在 `~/Desktop/quant_research/skills/`，并随发布包上线到 `factor-catalog` 的 `skills/` 目录。同目录另有 `university-paper-discovery_SKILL.md`（高校论文扫描）、`securities-factor-direction_SKILL.md`（券商研报扫描）、`factor-literature-screening` 系列（文献扫码与打分）。
+**文件用途**：本 Markdown 是《因子收取标准》的文本版（同一内容 PDF 为 `因子收取标准_独立skill.pdf`）。两者都在 `~/Desktop/quant_research/skills/`，并随发布包上线到 `factor-catalog` 的 `skills/` 目录。同目录另有 `university-paper-discovery_SKILL.md`（高校论文扫描）、`securities-factor-direction_SKILL.md`（券商研报扫描）与文献筛选/打分说明。
