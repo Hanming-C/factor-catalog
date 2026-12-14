@@ -77,6 +77,7 @@ Use multiple independent routes; a single platform does not establish completene
 
 **Tier B — research platforms and aggregators**
 - **免费公开平台（优先）**：新浪财经研报中心、东方财富研报中心（data.eastmoney.com/report）、发现报告 (fxbaogao.com)、未来智库 (vzkoo.com)、萝卜投研公开页、慧博投研资讯 (hibor) 免费页、券商研究所官网公开报告页、微信公众号研报摘要/转载。仅使用其**免费公开**的检索页、标题、摘要与免费 PDF。
+- 上列免费公开平台是**每期的常规检索清单，不是可选项**——每期逐平台登记已查/无结果/失败。
 - Phase 2（后续接入）：付费/登录/终端订阅的全文（Wind/iFinD/Choice、券商 VIP 研报库）。在 Phase 1 下不纳入；若仅有付费全文但存在免费公开摘要/转载，则用该摘要并标注证据级别。
 - Use only openly accessible metadata/abstracts; if full text is paywalled, use visible metadata and label the evidence level. Do not attempt access-control circumvention.
 - General web search and site-restricted queries to discover primary pages not returned by platforms.
@@ -86,6 +87,8 @@ Use multiple independent routes; a single platform does not establish completene
 - The project factor library (e.g. A股中低频因子库) as a read-only mapping target: check whether a candidate direction duplicates or extends existing entries.
 
 For an active sweep, search at least one primary route and one independent discovery route for each major factor family. For a broad review, distribute queries across tiers and report coverage by tier.
+
+**判「无合格新增」之前先自查来源覆盖**：只查一两个平台就下「本周无合格研报」的结论几乎必然是覆盖缺口——每周都有合格研报，差别只在质量与来源；落笔「无新增」前至少覆盖 3 个免费平台（其中至少 1 个聚合站：发现报告 / 未来智库 / 慧博），并在覆盖说明里**逐平台**登记已查或失败。
 
 ### 4. Verify reports and record evidence
 For each candidate report, create a temporary record with:
