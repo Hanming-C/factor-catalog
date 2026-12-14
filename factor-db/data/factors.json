@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-14T09:43:49+08:00",
+ "generated_at": "2026-12-14T14:25:30+08:00",
  "mode": "static-snapshot",
  "note": "自有因子字典快照：收录口径为「多多益善」，只要文献/研报给出因子定义与 IC / IR 值即可入库，不走验证器，因此不输出三色/门禁/分级字段；字段为自有一套（因子 ID / 名称 / 大类·子类 / 数据来源 / 频率·覆盖 / 样本起始 / 定义 / 公式 / 逻辑 / 应用 / 注意 / 来源与原文链接），分类按因子变化周期。",
  "stats": {
-  "total_factors": 91,
+  "total_factors": 87,
   "by_source": {
    "自有复现（真实A股）": 20,
-   "券商研报": 24,
-   "高校论文": 19,
+   "券商研报": 23,
+   "高校论文": 16,
    "库内既有": 28
   },
   "by_category": {
@@ -22,15 +22,12 @@
    "交易行为": 1,
    "机器学习": 11,
    "文本": 2,
-   "组合": 1,
    "情绪": 1,
    "盈利质量": 7,
    "跨资产": 1,
    "时间序列": 1,
    "预期": 7,
    "持仓": 1,
-   "方法论": 2,
-   "组合构建": 1,
    "行为": 1,
    "估值": 4,
    "红利": 2,
@@ -1494,54 +1491,6 @@
    "is_new": true
   },
   {
-   "factor_id": "HM:因子状态切换/因子轮动",
-   "name_cn": "因子状态切换/因子轮动",
-   "name_en": "",
-   "category": "组合",
-   "subcategory": "择时",
-   "data_source": "因子收益序列+状态模型",
-   "frequency": "",
-   "coverage": "A股四大股池（未实测）",
-   "history_start": "",
-   "definition": "先判断市场处于超跌反弹还是趋势状态，再据此切换因子权重。",
-   "calc_logic": "识别市场状态（超跌反弹 vs 趋势）后切换因子权重",
-   "formula_expr": "识别市场状态（超跌反弹 vs 趋势）后切换因子权重",
-   "formula_latex": "",
-   "formula_impl": "识别市场状态（超跌反弹 vs 趋势）后切换因子权重",
-   "calc_expr": "weights = regime_conditional(regime_state, w_trend_factor, w_reversal_factor)  # regime_state ∈ {超跌反弹, 趋势}",
-   "formula_note": "择时/轮动型，无单一因子公式",
-   "logic_notes": "ICIR 口径：未披露（第三方验证：价值IC -0.392、动量 -0.415、波动率 +0.603）",
-   "application": "",
-   "cautions": "",
-   "cycle": "未标注",
-   "cycle_bucket": "未标注",
-   "frequency_raw": "",
-   "trust_tier": "未评级",
-   "trust_evidence": [
-    "多多益善收录（未走验证器）"
-   ],
-   "priority": "低",
-   "next_step": "反弹周样本仅2个，证据弱",
-   "metrics": {
-    "icir_basis": "未披露（第三方验证：价值IC -0.392、动量 -0.415、波动率 +0.603）",
-    "evidence": "摘要+第三方部分验证"
-   },
-   "source_refs": [
-    "https://www.vzkoo.com/read/123621152059000178f77ad1d27c.html",
-    "国金证券 2026-11-30《量化观市》；财通证券状态回归"
-   ],
-   "source_links": [
-    {
-     "kind": "原文",
-     "label": "原文链接",
-     "url": "https://www.vzkoo.com/read/123621152059000178f77ad1d27c.html"
-    }
-   ],
-   "added_at": "2026-12-09",
-   "src_type": "券商研报",
-   "is_new": true
-  },
-  {
    "factor_id": "HM:结构化情绪因子（特征解释 vs 残差）",
    "name_cn": "结构化情绪因子（特征解释 vs 残差）",
    "name_en": "",
@@ -1873,20 +1822,21 @@
     "多多益善收录（未走验证器）"
    ],
    "priority": "高",
-   "next_step": "可直接下一轮实现验证；注意 train 段前两年样本不足（该期链接未取得，勿填错链）",
+   "next_step": "可直接下一轮实现验证；注意 train 段前两年样本不足（已补原文链接（新浪财经研报页））",
    "metrics": {
     "icir_basis": "未披露（原文称长期动量因子出色）",
     "ic": "未披露",
     "evidence": "摘要"
    },
    "source_refs": [
-    "国信证券 2026-12-06《多因子选股周报》"
+    "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/849892482229/index.phtml",
+    "国信证券 2026-12-06《多因子选股周报：长期动量因子表现出色 沪深300增强组合本周超额1.19%》（张欣慰/张宇）"
    ],
    "source_links": [
     {
-     "kind": "缺",
-     "label": "尚未取到该报告的原文链接",
-     "url": ""
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/849892482229/index.phtml"
     }
    ],
    "added_at": "2026-12-09",
@@ -2900,146 +2850,6 @@
      "kind": "原文",
      "label": "原文链接",
      "url": "https://doi.org/10.1016/j.pacfin.2026.103109"
-    }
-   ],
-   "added_at": "2026-12-14",
-   "src_type": "高校论文",
-   "is_new": true
-  },
-  {
-   "factor_id": "HM:中国因子动物园的贝叶斯筛选（框架）",
-   "name_cn": "中国因子动物园的贝叶斯筛选（框架）",
-   "name_en": "",
-   "category": "方法论",
-   "subcategory": "因子筛选",
-   "data_source": "中国股票因子收益面板",
-   "frequency": "",
-   "coverage": "中国A股（未实测）",
-   "history_start": "",
-   "definition": "",
-   "calc_logic": "用贝叶斯方法对候选因子集合做联合定价检验，识别在中国股票市场真正有独立解释力的因子",
-   "formula_expr": "用贝叶斯方法对候选因子集合做联合定价检验，识别在中国股票市场真正有独立解释力的因子",
-   "formula_latex": "",
-   "formula_impl": "用贝叶斯方法对候选因子集合做联合定价检验，识别在中国股票市场真正有独立解释力的因子",
-   "calc_expr": "",
-   "formula_note": "",
-   "logic_notes": "",
-   "application": "",
-   "cautions": "",
-   "cycle": "未标注",
-   "cycle_bucket": "未标注",
-   "frequency_raw": "",
-   "trust_tier": "未评级",
-   "trust_evidence": [
-    "多多益善收录（未走验证器）"
-   ],
-   "priority": "中",
-   "next_step": "框架型条目，用于校准我们自己的因子筛选口径",
-   "metrics": {
-    "evidence": "公开摘要（正刊）"
-   },
-   "source_refs": [
-    "Pacific-Basin Finance Journal vol. 93（2026）《Taming the factor zoo in China's equity market: A Bayesian approach》",
-    "https://ideas.repec.org/a/eee/pacfin/v93y2026ics0927538x26000036.html"
-   ],
-   "source_links": [
-    {
-     "kind": "原文",
-     "label": "原文链接",
-     "url": "https://ideas.repec.org/a/eee/pacfin/v93y2026ics0927538x26000036.html"
-    }
-   ],
-   "added_at": "2026-12-14",
-   "src_type": "高校论文",
-   "is_new": true
-  },
-  {
-   "factor_id": "HM:动态主题选择 + 两阶段多空组合（框架）",
-   "name_cn": "动态主题选择 + 两阶段多空组合（框架）",
-   "name_en": "",
-   "category": "组合构建",
-   "subcategory": "框架",
-   "data_source": "A股月度数据",
-   "frequency": "",
-   "coverage": "中国A股（月度）（未实测）",
-   "history_start": "",
-   "definition": "",
-   "calc_logic": "第一阶段：动态主题层排序 + 把下月相对收益分解为方向与幅度（logistic/Ridge/HGB/LightGBM），用带符号 ICIR 加权融合信号；第二阶段：转为考虑成本的市场中性多空组合",
-   "formula_expr": "第一阶段：动态主题层排序 + 把下月相对收益分解为方向与幅度（logistic/Ridge/HGB/LightGBM），用带符号 ICIR 加权融合信号；第二阶段：转为考虑成本的市场中性多空组合",
-   "formula_latex": "",
-   "formula_impl": "第一阶段：动态主题层排序 + 把下月相对收益分解为方向与幅度（logistic/Ridge/HGB/LightGBM），用带符号 ICIR 加权融合信号；第二阶段：转为考虑成本的市场中性多空组合",
-   "calc_expr": "",
-   "formula_note": "",
-   "logic_notes": "",
-   "application": "",
-   "cautions": "",
-   "cycle": "未标注",
-   "cycle_bucket": "未标注",
-   "frequency_raw": "",
-   "trust_tier": "未评级",
-   "trust_evidence": [
-    "多多益善收录（未走验证器）"
-   ],
-   "priority": "中",
-   "next_step": "组合构建框架；同页引用「复现 469 个中国异象变量、83.37% 不稳健」的复现研究",
-   "metrics": {
-    "evidence": "公开摘要（会议论文集）"
-   },
-   "source_refs": [
-    "AIDF '26（ACM, 2026-10-22）《Dynamic Theme-Level Selection and Two-Stage Long-Short Portfolio Construction in China's A-Share Market》(Zhiyan Guan)",
-    "https://doi.org/10.1145/3844275.3844279"
-   ],
-   "source_links": [
-    {
-     "kind": "原文",
-     "label": "原文链接",
-     "url": "https://doi.org/10.1145/3844275.3844279"
-    }
-   ],
-   "added_at": "2026-12-14",
-   "src_type": "高校论文",
-   "is_new": true
-  },
-  {
-   "factor_id": "HM:中国异象复现筛选口径（469 变量）",
-   "name_cn": "中国异象复现筛选口径（469 变量）",
-   "name_en": "",
-   "category": "方法论",
-   "subcategory": "复现",
-   "data_source": "中国A股全样本因子构造数据",
-   "frequency": "",
-   "coverage": "中国A股（主板）（未实测）",
-   "history_start": "",
-   "definition": "",
-   "calc_logic": "按 Hou-Xue-Zhang(2020) 的方式用中国 A 股数据复现 469 个异象变量，采用主板断点与市值加权收益的稳健检验流程",
-   "formula_expr": "按 Hou-Xue-Zhang(2020) 的方式用中国 A 股数据复现 469 个异象变量，采用主板断点与市值加权收益的稳健检验流程",
-   "formula_latex": "",
-   "formula_impl": "按 Hou-Xue-Zhang(2020) 的方式用中国 A 股数据复现 469 个异象变量，采用主板断点与市值加权收益的稳健检验流程",
-   "calc_expr": "",
-   "formula_note": "",
-   "logic_notes": "",
-   "application": "",
-   "cautions": "",
-   "cycle": "未标注",
-   "cycle_bucket": "未标注",
-   "frequency_raw": "",
-   "trust_tier": "未评级",
-   "trust_evidence": [
-    "多多益善收录（未走验证器）"
-   ],
-   "priority": "中",
-   "next_step": "可用于校准我们的因子筛选与复现优先级；原文题录待补",
-   "metrics": {
-    "evidence": "公开摘要/引用页"
-   },
-   "source_refs": [
-    "《Replicating and Digesting Anomalies in the Chinese A-Share Market》（被 AIDF'26 论文引用）"
-   ],
-   "source_links": [
-    {
-     "kind": "缺",
-     "label": "尚未取到该报告的原文链接",
-     "url": ""
     }
    ],
    "added_at": "2026-12-14",
@@ -5408,31 +5218,6 @@
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/券商研报_西南证券_机器学习因子选股月报_2026年12月_20261201.pdf"
   },
   {
-   "factor_id": "HM:因子状态切换/因子轮动",
-   "name_cn": "因子状态切换/因子轮动",
-   "name_en": "",
-   "category": "组合",
-   "subcategory": "择时",
-   "data_source": "因子收益序列+状态模型",
-   "frequency": "",
-   "coverage": "A股四大股池（未实测）",
-   "history_start": "",
-   "definition": "先判断市场处于超跌反弹还是趋势状态，再据此切换因子权重。",
-   "formula_expr": "识别市场状态（超跌反弹 vs 趋势）后切换因子权重",
-   "formula_latex": "",
-   "formula_impl": "识别市场状态（超跌反弹 vs 趋势）后切换因子权重",
-   "calc_expr": "weights = regime_conditional(regime_state, w_trend_factor, w_reversal_factor)  # regime_state ∈ {超跌反弹, 趋势}",
-   "application": "",
-   "cautions": "",
-   "cycle": "未标注",
-   "cycle_bucket": "未标注",
-   "frequency_raw": "",
-   "trust_tier": "未评级",
-   "priority": "低",
-   "link_original": "https://www.vzkoo.com/read/123621152059000178f77ad1d27c.html",
-   "link_archive": ""
-  },
-  {
    "factor_id": "HM:结构化情绪因子（特征解释 vs 残差）",
    "name_cn": "结构化情绪因子（特征解释 vs 残差）",
    "name_en": "",
@@ -5604,7 +5389,7 @@
    "frequency_raw": "",
    "trust_tier": "未评级",
    "priority": "高",
-   "link_original": "",
+   "link_original": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/849892482229/index.phtml",
    "link_archive": ""
   },
   {
@@ -6130,81 +5915,6 @@
    "trust_tier": "未评级",
    "priority": "高",
    "link_original": "https://doi.org/10.1016/j.pacfin.2026.103109",
-   "link_archive": ""
-  },
-  {
-   "factor_id": "HM:中国因子动物园的贝叶斯筛选（框架）",
-   "name_cn": "中国因子动物园的贝叶斯筛选（框架）",
-   "name_en": "",
-   "category": "方法论",
-   "subcategory": "因子筛选",
-   "data_source": "中国股票因子收益面板",
-   "frequency": "",
-   "coverage": "中国A股（未实测）",
-   "history_start": "",
-   "definition": "",
-   "formula_expr": "用贝叶斯方法对候选因子集合做联合定价检验，识别在中国股票市场真正有独立解释力的因子",
-   "formula_latex": "",
-   "formula_impl": "用贝叶斯方法对候选因子集合做联合定价检验，识别在中国股票市场真正有独立解释力的因子",
-   "calc_expr": "",
-   "application": "",
-   "cautions": "",
-   "cycle": "未标注",
-   "cycle_bucket": "未标注",
-   "frequency_raw": "",
-   "trust_tier": "未评级",
-   "priority": "中",
-   "link_original": "https://ideas.repec.org/a/eee/pacfin/v93y2026ics0927538x26000036.html",
-   "link_archive": ""
-  },
-  {
-   "factor_id": "HM:动态主题选择 + 两阶段多空组合（框架）",
-   "name_cn": "动态主题选择 + 两阶段多空组合（框架）",
-   "name_en": "",
-   "category": "组合构建",
-   "subcategory": "框架",
-   "data_source": "A股月度数据",
-   "frequency": "",
-   "coverage": "中国A股（月度）（未实测）",
-   "history_start": "",
-   "definition": "",
-   "formula_expr": "第一阶段：动态主题层排序 + 把下月相对收益分解为方向与幅度（logistic/Ridge/HGB/LightGBM），用带符号 ICIR 加权融合信号；第二阶段：转为考虑成本的市场中性多空组合",
-   "formula_latex": "",
-   "formula_impl": "第一阶段：动态主题层排序 + 把下月相对收益分解为方向与幅度（logistic/Ridge/HGB/LightGBM），用带符号 ICIR 加权融合信号；第二阶段：转为考虑成本的市场中性多空组合",
-   "calc_expr": "",
-   "application": "",
-   "cautions": "",
-   "cycle": "未标注",
-   "cycle_bucket": "未标注",
-   "frequency_raw": "",
-   "trust_tier": "未评级",
-   "priority": "中",
-   "link_original": "https://doi.org/10.1145/3844275.3844279",
-   "link_archive": ""
-  },
-  {
-   "factor_id": "HM:中国异象复现筛选口径（469 变量）",
-   "name_cn": "中国异象复现筛选口径（469 变量）",
-   "name_en": "",
-   "category": "方法论",
-   "subcategory": "复现",
-   "data_source": "中国A股全样本因子构造数据",
-   "frequency": "",
-   "coverage": "中国A股（主板）（未实测）",
-   "history_start": "",
-   "definition": "",
-   "formula_expr": "按 Hou-Xue-Zhang(2020) 的方式用中国 A 股数据复现 469 个异象变量，采用主板断点与市值加权收益的稳健检验流程",
-   "formula_latex": "",
-   "formula_impl": "按 Hou-Xue-Zhang(2020) 的方式用中国 A 股数据复现 469 个异象变量，采用主板断点与市值加权收益的稳健检验流程",
-   "calc_expr": "",
-   "application": "",
-   "cautions": "",
-   "cycle": "未标注",
-   "cycle_bucket": "未标注",
-   "frequency_raw": "",
-   "trust_tier": "未评级",
-   "priority": "中",
-   "link_original": "",
    "link_archive": ""
   },
   {

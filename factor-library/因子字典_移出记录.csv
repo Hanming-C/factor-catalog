@@ -1,0 +1,5 @@
+﻿移出日期,因子名,来源,原文出处,移出理由,原公式字段
+2026-12-14,中国因子动物园的贝叶斯筛选（框架）,Pacific-Basin Finance Journal vol. 93（2026）《Taming the factor zoo in China's equity market: A Bayesian approach》,https://ideas.repec.org/a/eee/pacfin/v93y2026ics0927538x26000036.html,方法论/框架类，非因子：无具体因子构造、无 IC/ICIR 证据,用贝叶斯方法对候选因子集合做联合定价检验，识别在中国股票市场真正有独立解释力的因子
+2026-12-14,动态主题选择 + 两阶段多空组合（框架）,"AIDF '26（ACM, 2026-10-22）《Dynamic Theme-Level Selection and Two-Stage Long-Short Portfolio Construction in China's A-Sha",https://doi.org/10.1145/3844275.3844279,方法论/框架类，非因子：无具体因子构造、无 IC/ICIR 证据,第一阶段：动态主题层排序 + 把下月相对收益分解为方向与幅度（logistic/Ridge/HGB/LightGBM），用带符号 ICIR 加权融合信号；第二阶段：转为考虑成本的市场中性多空组合
+2026-12-14,中国异象复现筛选口径（469 变量）,《Replicating and Digesting Anomalies in the Chinese A-Share Market》（被 AIDF'26 论文引用）,,方法论/框架类，非因子：无具体因子构造、无 IC/ICIR 证据、无原文链接,按 Hou-Xue-Zhang(2020) 的方式用中国 A 股数据复现 469 个异象变量，采用主板断点与市值加权收益的稳健检验流程
+2026-12-14,因子状态切换/因子轮动,国金证券 2026-11-30《量化观市》；财通证券状态回归,https://www.vzkoo.com/read/123621152059000178f77ad1d27c.html,条目自述「方法论，非单因子」，且无 IC/ICIR 数值：按标准进文献库、不进因子字典,识别市场状态（超跌反弹 vs 趋势）后切换因子权重
