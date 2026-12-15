@@ -1,7 +1,14 @@
 ---
 name: university-paper-discovery
-description: "系统发现、核验和筛选与股票因子 / 收益预测 / A 股相关的国内外高校论文：标注 QS 优先级、去重版本、报告检索覆盖，并把合格文章里的因子直接入「因子字典」。Trigger on: 高校论文扫描,学界因子,论文发现,QS 优先级,论文入库."
-maturity: production
+description: "Use when searching university papers on equity factors."
+version: 1.0.0
+author: Hermes Agent
+license: MIT
+metadata:
+  hermes:
+    tags: [academic-research, paper-search, universities, A-share, factors]
+    category: research
+related_skills: [equity-factor-paper-monitor, grounded-citations]
 ---
 
 # University Paper Discovery for Equity-Factor Research
