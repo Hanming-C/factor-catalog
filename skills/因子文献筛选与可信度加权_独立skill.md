@@ -1,14 +1,7 @@
 ---
 name: factor-literature-screening
-description: "Use when screening factor papers for the library."
-version: 2.0.0
-author: Hermes Agent
-license: MIT
-metadata:
-  hermes:
-    tags: [literature, screening, credibility, IC, ICIR, factor-research]
-    category: research
-    related_skills: [factor-literature-library, university-paper-discovery, securities-factor-direction, factor-lab-validation]
+description: "文献扫码：判断一篇因子文献收不收、收进来算几分（可复现性 60% + 排名项 40%）、以什么证据形态入库，并决定其因子是否直接进「因子字典」。Trigger on: 文献筛选,可信度加权,文献打分,证据形态,入库判定."
+maturity: production
 ---
 
 # 因子文献筛选与可信度加权

@@ -1,14 +1,7 @@
 ---
 name: factor-intake-standard
-description: "Use when deciding if a factor may enter the dictionary."
-version: 1.0.0
-author: Hermes Agent
-license: MIT
-metadata:
-  hermes:
-    tags: [factors, intake, dictionary, screening, gate]
-    category: research
-    related_skills: [factor-literature-screening, factor-literature-library, factor-lab-validation, university-paper-discovery, securities-factor-direction]
+description: "「因子字典」的收取标准：四个必要条件（相关性 / 具体构造 / 可核对 IC-ICIR / 可看原文）+ 非因子类拒收清单 + 入库与移出留痕流程。Trigger on: 因子收取标准,入库标准,因子筛选,能不能收,移出记录."
+maturity: production
 ---
 
 # 因子收取标准（「因子字典」入库口径）

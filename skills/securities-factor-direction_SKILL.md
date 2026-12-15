@@ -1,14 +1,7 @@
 ---
 name: securities-factor-direction
-description: "Use when continuously scouting broker reports for leads."
-version: 1.0.0
-author: Hermes Agent
-license: MIT
-metadata:
-  hermes:
-    tags: [securities, broker-reports, factor-direction, continuous-discovery, A-share, quant]
-    category: research
-    related_skills: [university-paper-discovery, equity-factor-paper-monitor, grounded-citations]
+description: "从券商（卖方）研报里持续发现、核验并推荐 A 股中低频因子方向：按证据强度 / A 股适配性 / 实现成本三维度排序，把合格研报里的因子直接入「因子字典」。Trigger on: 券商研报扫描,业界因子,因子方向,研报推荐,研报入库."
+maturity: production
 ---
 
 # Securities Factor Direction Discovery
