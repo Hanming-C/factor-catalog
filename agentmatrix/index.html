@@ -1,0 +1,758 @@
+<!doctype html><meta charset=utf-8>
+<title>因子 → AgentMatrix 标准格式：对照视图</title>
+<style>
+:root { --bg:#f7f8fa; --card:#fff; --line:#e3e6ea; --ink:#1f2933; --mute:#7b8794; --ok:#1f9d55; --warn:#b7791f; --bad:#c53030; }
+* { box-sizing: border-box; }
+body { margin:0; padding:28px 34px 60px; background:var(--bg); color:var(--ink);
+  font: 14px/1.6 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; }
+h1 { font-size:21px; margin:0 0 4px; }
+h1 small { font-size:12px; color:var(--mute); font-weight:400; margin-left:8px; }
+.kpis { display:flex; gap:14px; flex-wrap:wrap; margin:18px 0 10px; }
+.kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 16px; min-width:120px; }
+.kpi b { display:block; font-size:22px; }
+.kpi span { color:var(--mute); font-size:12px; }
+.bar { display:flex; height:10px; border-radius:6px; overflow:hidden; margin:6px 0 22px; border:1px solid var(--line); }
+.bar i { display:block; }
+.toolbar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:6px 0 16px; }
+.toolbar button { border:1px solid var(--line); background:var(--card); border-radius:999px; padding:5px 12px; cursor:pointer; font-size:13px; }
+.toolbar button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+.toolbar input { border:1px solid var(--line); border-radius:8px; padding:6px 10px; min-width:260px; font-size:13px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; margin-bottom:8px; padding:2px 14px; }
+.card[open] { padding-bottom:12px; }
+summary { cursor:pointer; padding:9px 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+summary::-webkit-details-marker { display:none; }
+.dot { width:9px; height:9px; border-radius:50%; display:inline-block; flex:0 0 auto; }
+.dot.ok{background:var(--ok)} .dot.warn{background:var(--warn)} .dot.bad{background:var(--bad)} .dot.mute{background:#cbd2d9}
+.badge { font-size:12px; border-radius:999px; padding:1px 9px; border:1px solid var(--line); }
+.badge.ok{color:var(--ok);border-color:#bfe6cd;background:#f0faf3}
+.badge.warn{color:var(--warn);border-color:#f0e0bd;background:#fdf9ef}
+.badge.bad{color:var(--bad);border-color:#f3c6c6;background:#fdf2f2}
+.badge.mute{color:var(--mute)}
+.tag { color:var(--mute); font-size:12px; }
+.expr-inline { color:var(--mute); font-size:12px; margin-left:auto; }
+.cols { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.3fr); gap:18px; }
+@media (max-width: 1100px) { .cols { grid-template-columns: 1fr; } }
+section h4 { font-size:12px; color:var(--mute); font-weight:600; margin:6px 0 8px; letter-spacing:.03em; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+pre { background:#f2f4f7; border:1px solid var(--line); border-radius:8px; padding:9px 11px; overflow:auto; margin:0 0 8px; font-size:12.5px; }
+pre.small { font-size:11.5px; max-height:340px; }
+.note { color:var(--mute); font-size:12.5px; margin:4px 0; }
+ul.tight { margin:4px 0 8px 16px; padding:0; } ul.tight li { font-size:12.5px; }
+table.map { width:100%; border-collapse:collapse; font-size:12.5px; }
+table.map td { border-bottom:1px solid var(--line); padding:4px 6px; vertical-align:top; }
+.chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.chip { font-size:11.5px; border-radius:6px; padding:2px 8px; border:1px solid var(--line); }
+.chip.ok{color:var(--ok);background:#f0faf3} .chip.bad{color:var(--bad);background:#fdf2f2}
+.chip.warn{color:var(--warn);background:#fdf9ef} .chip.mute{color:var(--mute)}
+footer { margin-top:26px; color:var(--mute); font-size:12px; }
+a.back { display:inline-block; margin-left:10px; font-size:12px; color:#2563eb; text-decoration:none; }
+</style>
+<h1>因子 → AgentMatrix 标准格式：对照视图
+<a class='back' href="../index.html">← 回到因子字典</a>
+<small>生成于 2026-12-16 15:21　｜　字典：data/dictionary.csv　｜　状态：agentmatrix_bundles/_state.json</small></h1>
+<p class='note'>左栏是我们库里原来的写法，中栏是编译器做的事，右栏是对方真正读到的产物（<code>submissions/{factor.py,spec.json,test_factor.py}</code>）。任何一栏都不改变因子含义：右栏产物与引擎逐点一致才标 READY。</p>
+<div class='kpis'>
+<div class='kpi'><b>87</b><span>字典记录</span></div>
+<div class='kpi'><b>62</b><span>有计算表达式</span></div>
+<div class='kpi'><b>21</b><span>编译成标准格式</span></div>
+<div class='kpi'><b>21</b><span>验证通过（READY）</span></div>
+</div>
+<div class='bar'><i style='width:28.74%;background:#cbd2d9' title='BLOCKED_EMPTY: 25'></i><i style='width:26.44%;background:#8a94a6' title='BLOCKED_DATA: 23'></i><i style='width:17.24%;background:#1f9d55' title='COMPILED: 15'></i><i style='width:8.05%;background:#c53030' title='BLOCKED_OP: 7'></i><i style='width:6.90%;background:#b7791f' title='COMPILED_DEMO_BLOCKED: 6'></i><i style='width:5.75%;background:#c53030' title='BLOCKED_SYNTAX: 5'></i><i style='width:4.60%;background:#c53030' title='BLOCKED_WINDOW: 4'></i><i style='width:2.30%;background:#c53030' title='BLOCKED_FIELD: 2'></i></div>
+<div class='toolbar'><button data-status='' class='on'>全部</button>
+<button data-status='BLOCKED_EMPTY'>阻断 · 无计算表达式 (25)</button><button data-status='BLOCKED_DATA'>阻断 · 缺数据 (23)</button><button data-status='COMPILED'>可编译 · demo 可跑 (15)</button><button data-status='BLOCKED_OP'>阻断 · 缺算子（模型型） (7)</button><button data-status='COMPILED_DEMO_BLOCKED'>可编译 · demo 缺字段 (6)</button><button data-status='BLOCKED_SYNTAX'>阻断 · 不是单因子表达式 (5)</button><button data-status='BLOCKED_WINDOW'>阻断 · 窗口/参数待确认 (4)</button><button data-status='BLOCKED_FIELD'>阻断 · 字段名有问题 (2)</button>
+<button data-open='1'>展开可见项</button><button data-open='0'>收起</button>
+<input id='q' placeholder='搜索因子 ID / 名称 / 表达式…'></div>
+<details class='card' data-status='COMPILED_DEMO_BLOCKED' data-name='HM:IVOL_60_MKT 市场模型特质波动率（60日） stddev(ols_resid(returns, index_returns, 60), 60) * sqrt(252)'><summary><span class='dot warn'></span><b>市场模型特质波动率（60日）</b><span class='mono tag'>HM:IVOL_60_MKT</span><span class='badge warn'>可编译 · demo 缺字段</span><span class='mono expr-inline'>stddev(ols_resid(returns, index_returns, 60), 60) * sqrt(252)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>stddev(ols_resid(returns, index_returns, 60), 60) * sqrt(252)</pre><p class='note'>个股收益中剔除市场（沪深300）联动后剩余部分的波动水平，取近 60 个交易日并年化。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：个股日收益、沪深300指数日收益</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>index_returns</code></td><td>→</td><td><code>index_returns</code></td><td class='note'>基准指数收盘价派生，需与个股交易日历一致</td></tr><tr><td><code>returns</code></td><td>→</td><td><code>close</code></td><td class='note'>由同一复权基准收盘价按 code 派生，停牌按缺失</td></tr></table><ul class='tight'><li>windows=[60]</li><li>ddof=0（总体标准差）</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：目标 demo 面板缺字段：index_returns（提交前需对方补数据或改声明）（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;ivol_60_mkt&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;市场模型特质波动率（60日）&quot;,
+  &quot;factor_id&quot;: &quot;HM:IVOL_60_MKT&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：个股日收益、沪深300指数日收益&quot;,
+  &quot;formula&quot;: &quot;std60(OLS残差: r_i ~ r_CSI300)×√252&quot;,
+  &quot;description&quot;: &quot;个股收益中剔除市场（沪深300）联动后剩余部分的波动水平，取近 60 个交易日并年化。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;index_returns&quot;,
+    &quot;close&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;windows&quot;: [
+      60
+    ],
+    &quot;min_periods&quot;: &quot;full_window&quot;,
+    &quot;ddof&quot;: 0,
+    &quot;group_by&quot;: &quot;code&quot;
+  …（共 61 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;index_returns&#x27;, &#x27;returns&#x27;])
+    _v1 = _ols_resid(df, df[&quot;returns&quot;], df[&quot;index_returns&quot;], 60)
+    _v2 = _roll(df, _v1, 60, &quot;std&quot;, ddof=0)
+    _v3 = _sqrt(252)
+    _v4 = _v2 * _v3
+    return _align(_v4, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/ivol_60_mkt/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip bad'>demo 面板: failed</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（500,602 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='COMPILED' data-name='HM:AMPLITUDE_20 高低价振幅（20日） ts_mean((high - low) / delay(close, 1), 20)'><summary><span class='dot ok'></span><b>高低价振幅（20日）</b><span class='mono tag'>HM:AMPLITUDE_20</span><span class='badge ok'>可编译 · demo 可跑</span><span class='mono expr-inline'>ts_mean((high - low) / delay(close, 1), 20)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>ts_mean((high - low) / delay(close, 1), 20)</pre><p class='note'>近 20 个交易日每日高低价差相对昨收的幅度均值，衡量日内波动强度。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：最高、最低、昨收</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>close</code></td><td>→</td><td><code>close</code></td><td class='note'>复权收盘价；入参需已复权，本文件不改复权基准</td></tr><tr><td><code>high</code></td><td>→</td><td><code>high</code></td><td class='note'>复权最高价；与 close 同一复权基准</td></tr><tr><td><code>low</code></td><td>→</td><td><code>low</code></td><td class='note'>复权最低价；与 close 同一复权基准</td></tr></table><ul class='tight'><li>windows=[20]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：可在目标 demo 面板（OHLCV）上执行（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;amplitude_20&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;高低价振幅（20日）&quot;,
+  &quot;factor_id&quot;: &quot;HM:AMPLITUDE_20&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：最高、最低、昨收&quot;,
+  &quot;formula&quot;: &quot;mean20((最高−最低)/昨收)&quot;,
+  &quot;description&quot;: &quot;近 20 个交易日每日高低价差相对昨收的幅度均值，衡量日内波动强度。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;close&quot;,
+    &quot;high&quot;,
+    &quot;low&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;windows&quot;: [
+      20
+    ],
+    &quot;min_periods&quot;: &quot;full_window&quot;,
+    &quot;group_by&quot;: &quot;code&quot;
+  …（共 61 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;close&#x27;, &#x27;high&#x27;, &#x27;low&#x27;])
+    _v1 = df[&quot;high&quot;] - df[&quot;low&quot;]
+    _v2 = _shift(df, df[&quot;close&quot;], 1)
+    _v3 = _v1 / _v2
+    _v4 = _roll(df, _v3, 20, &quot;mean&quot;)
+    return _align(_v4, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/amplitude_20/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip ok'>demo 面板: passed</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（530,302 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='COMPILED' data-name='HM:MAXRET_20 20日最大单日收益 ts_max(returns, 20)'><summary><span class='dot ok'></span><b>20日最大单日收益</b><span class='mono tag'>HM:MAXRET_20</span><span class='badge ok'>可编译 · demo 可跑</span><span class='mono expr-inline'>ts_max(returns, 20)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>ts_max(returns, 20)</pre><p class='note'>近 20 个交易日中最高的单日涨幅，刻画极端上涨倾向。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：复权日收益</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>returns</code></td><td>→</td><td><code>close</code></td><td class='note'>由同一复权基准收盘价按 code 派生，停牌按缺失</td></tr></table><ul class='tight'><li>windows=[20]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：可在目标 demo 面板（OHLCV）上执行（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;maxret_20&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;20日最大单日收益&quot;,
+  &quot;factor_id&quot;: &quot;HM:MAXRET_20&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：复权日收益&quot;,
+  &quot;formula&quot;: &quot;过去20个交易日最大日收益。&quot;,
+  &quot;description&quot;: &quot;近 20 个交易日中最高的单日涨幅，刻画极端上涨倾向。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;close&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;windows&quot;: [
+      20
+    ],
+    &quot;min_periods&quot;: &quot;full_window&quot;,
+    &quot;group_by&quot;: &quot;code&quot;
+  },
+  &quot;preprocessing&quot;: [
+  …（共 53 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;returns&#x27;])
+    _v1 = _roll(df, df[&quot;returns&quot;], 20, &quot;max&quot;)
+    return _align(_v1, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/maxret_20/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip ok'>demo 面板: passed</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（530,302 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='COMPILED_DEMO_BLOCKED' data-name='HM:TURNOVER_CHANGE 短长周期换手率偏离 ts_mean(turn, 20) / ts_mean(turn, 252) - 1'><summary><span class='dot warn'></span><b>短长周期换手率偏离</b><span class='mono tag'>HM:TURNOVER_CHANGE</span><span class='badge warn'>可编译 · demo 缺字段</span><span class='mono expr-inline'>ts_mean(turn, 20) / ts_mean(turn, 252) - 1</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>ts_mean(turn, 20) / ts_mean(turn, 252) - 1</pre><p class='note'>近 20 日平均换手率相对近 252 日平均换手率的抬升幅度，衡量交易活跃度的短期变化。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：成交股数、点时流通股本</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>turn</code></td><td>→</td><td><code>turnover_rate</code></td><td class='note'>供应商换手率（小数）；面板若只有 turn 列由生成代码别名接入</td></tr></table><ul class='tight'><li>windows=[20, 252]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：目标 demo 面板缺字段：turnover_rate（提交前需对方补数据或改声明）（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;turnover_change&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;短长周期换手率偏离&quot;,
+  &quot;factor_id&quot;: &quot;HM:TURNOVER_CHANGE&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：成交股数、点时流通股本&quot;,
+  &quot;formula&quot;: &quot;过去20日平均换手率 / 过去252日平均换手率 − 1。&quot;,
+  &quot;description&quot;: &quot;近 20 日平均换手率相对近 252 日平均换手率的抬升幅度，衡量交易活跃度的短期变化。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;turnover_rate&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;windows&quot;: [
+      20,
+      252
+    ],
+    &quot;min_periods&quot;: &quot;full_window&quot;,
+    &quot;group_by&quot;: &quot;code&quot;
+  },
+  …（共 55 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;turn&#x27;])
+    _v1 = _roll(df, df[&quot;turn&quot;], 20, &quot;mean&quot;)
+    _v2 = _roll(df, df[&quot;turn&quot;], 252, &quot;mean&quot;)
+    _v3 = _v1 / _v2
+    _v4 = _v3 - 1
+    return _align(_v4, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/turnover_change/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip bad'>demo 面板: failed</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（457,852 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='COMPILED' data-name='HM:VOL_20 20日实现波动率 ts_std(returns, 20) * sqrt(252)'><summary><span class='dot ok'></span><b>20日实现波动率</b><span class='mono tag'>HM:VOL_20</span><span class='badge ok'>可编译 · demo 可跑</span><span class='mono expr-inline'>ts_std(returns, 20) * sqrt(252)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>ts_std(returns, 20) * sqrt(252)</pre><p class='note'>近 20 个交易日日收益的标准差并按年化折算，反映短期价格波动。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：复权日收益</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>returns</code></td><td>→</td><td><code>close</code></td><td class='note'>由同一复权基准收盘价按 code 派生，停牌按缺失</td></tr></table><ul class='tight'><li>windows=[20]</li><li>ddof=0（总体标准差）</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：可在目标 demo 面板（OHLCV）上执行（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;vol_20&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;20日实现波动率&quot;,
+  &quot;factor_id&quot;: &quot;HM:VOL_20&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：复权日收益&quot;,
+  &quot;formula&quot;: &quot;过去20个交易日日收益标准差 × sqrt(252)。&quot;,
+  &quot;description&quot;: &quot;近 20 个交易日日收益的标准差并按年化折算，反映短期价格波动。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;close&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;windows&quot;: [
+      20
+    ],
+    &quot;min_periods&quot;: &quot;full_window&quot;,
+    &quot;ddof&quot;: 0,
+    &quot;group_by&quot;: &quot;code&quot;
+  },
+  …（共 56 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;returns&#x27;])
+    _v1 = _roll(df, df[&quot;returns&quot;], 20, &quot;std&quot;, ddof=0)
+    _v2 = _sqrt(252)
+    _v3 = _v1 * _v2
+    return _align(_v3, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/vol_20/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip ok'>demo 面板: passed</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（530,302 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='COMPILED' data-name='HM:VOL_60 60日实现波动率 ts_std(returns, 60) * sqrt(252)'><summary><span class='dot ok'></span><b>60日实现波动率</b><span class='mono tag'>HM:VOL_60</span><span class='badge ok'>可编译 · demo 可跑</span><span class='mono expr-inline'>ts_std(returns, 60) * sqrt(252)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>ts_std(returns, 60) * sqrt(252)</pre><p class='note'>近 60 个交易日日收益的标准差并按年化折算，反映中期价格波动。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：复权日收益</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>returns</code></td><td>→</td><td><code>close</code></td><td class='note'>由同一复权基准收盘价按 code 派生，停牌按缺失</td></tr></table><ul class='tight'><li>windows=[60]</li><li>ddof=0（总体标准差）</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：可在目标 demo 面板（OHLCV）上执行（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;vol_60&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;60日实现波动率&quot;,
+  &quot;factor_id&quot;: &quot;HM:VOL_60&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：复权日收益&quot;,
+  &quot;formula&quot;: &quot;过去60个交易日日收益标准差 × sqrt(252)。&quot;,
+  &quot;description&quot;: &quot;近 60 个交易日日收益的标准差并按年化折算，反映中期价格波动。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;close&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;windows&quot;: [
+      60
+    ],
+    &quot;min_periods&quot;: &quot;full_window&quot;,
+    &quot;ddof&quot;: 0,
+    &quot;group_by&quot;: &quot;code&quot;
+  },
+  …（共 56 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;returns&#x27;])
+    _v1 = _roll(df, df[&quot;returns&quot;], 60, &quot;std&quot;, ddof=0)
+    _v2 = _sqrt(252)
+    _v3 = _v1 * _v2
+    return _align(_v3, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/vol_60/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip warn'>demo 面板: insufficient_history</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（518,302 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='COMPILED_DEMO_BLOCKED' data-name='HM:TURNOVER_20 20日平均换手率 ts_mean(turn, 20)'><summary><span class='dot warn'></span><b>20日平均换手率</b><span class='mono tag'>HM:TURNOVER_20</span><span class='badge warn'>可编译 · demo 缺字段</span><span class='mono expr-inline'>ts_mean(turn, 20)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>ts_mean(turn, 20)</pre><p class='note'>近 20 个交易日的日均换手率，衡量交易活跃度与流动性。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：成交股数、流通股本</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>turn</code></td><td>→</td><td><code>turnover_rate</code></td><td class='note'>供应商换手率（小数）；面板若只有 turn 列由生成代码别名接入</td></tr></table><ul class='tight'><li>windows=[20]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：目标 demo 面板缺字段：turnover_rate（提交前需对方补数据或改声明）（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;turnover_20&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;20日平均换手率&quot;,
+  &quot;factor_id&quot;: &quot;HM:TURNOVER_20&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：成交股数、流通股本&quot;,
+  &quot;formula&quot;: &quot;过去20个交易日每日换手率均值。&quot;,
+  &quot;description&quot;: &quot;近 20 个交易日的日均换手率，衡量交易活跃度与流动性。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;turnover_rate&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;windows&quot;: [
+      20
+    ],
+    &quot;min_periods&quot;: &quot;full_window&quot;,
+    &quot;group_by&quot;: &quot;code&quot;
+  },
+  &quot;preprocessing&quot;: [
+  …（共 53 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;turn&#x27;])
+    _v1 = _roll(df, df[&quot;turn&quot;], 20, &quot;mean&quot;)
+    return _align(_v1, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/turnover_20/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip bad'>demo 面板: failed</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（526,756 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='COMPILED_DEMO_BLOCKED' data-name='HM:TURNOVER_VOL_60 60日换手率变异系数 ts_std(turn, 60) / max(ts_mean(turn, 60), 1e-8)'><summary><span class='dot warn'></span><b>60日换手率变异系数</b><span class='mono tag'>HM:TURNOVER_VOL_60</span><span class='badge warn'>可编译 · demo 缺字段</span><span class='mono expr-inline'>ts_std(turn, 60) / max(ts_mean(turn, 60), 1e-8)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>ts_std(turn, 60) / max(ts_mean(turn, 60), 1e-8)</pre><p class='note'>近 60 日换手率的标准差与其均值之比，衡量换手率的稳定程度。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：每日换手率</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>turn</code></td><td>→</td><td><code>turnover_rate</code></td><td class='note'>供应商换手率（小数）；面板若只有 turn 列由生成代码别名接入</td></tr></table><ul class='tight'><li>windows=[60]</li><li>ddof=0（总体标准差）</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：目标 demo 面板缺字段：turnover_rate（提交前需对方补数据或改声明）（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;turnover_vol_60&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;60日换手率变异系数&quot;,
+  &quot;factor_id&quot;: &quot;HM:TURNOVER_VOL_60&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：每日换手率&quot;,
+  &quot;formula&quot;: &quot;过去60日换手率标准差 / max(均值, epsilon)。&quot;,
+  &quot;description&quot;: &quot;近 60 日换手率的标准差与其均值之比，衡量换手率的稳定程度。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;turnover_rate&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;windows&quot;: [
+      60
+    ],
+    &quot;min_periods&quot;: &quot;full_window&quot;,
+    &quot;ddof&quot;: 0,
+    &quot;group_by&quot;: &quot;code&quot;
+  },
+  …（共 58 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;turn&#x27;])
+    _v1 = _roll(df, df[&quot;turn&quot;], 60, &quot;std&quot;, ddof=0)
+    _v2 = _roll(df, df[&quot;turn&quot;], 60, &quot;mean&quot;)
+    _v3 = _max2(_v2, 1e-08)
+    _v4 = _v1 / _v3
+    return _align(_v4, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/turnover_vol_60/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip bad'>demo 面板: failed</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（514,876 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='COMPILED_DEMO_BLOCKED' data-name='HM:BETA_252 252日市场Beta ols_slope(returns, index_returns, 252)'><summary><span class='dot warn'></span><b>252日市场Beta</b><span class='mono tag'>HM:BETA_252</span><span class='badge warn'>可编译 · demo 缺字段</span><span class='mono expr-inline'>ols_slope(returns, index_returns, 252)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>ols_slope(returns, index_returns, 252)</pre><p class='note'>个股日收益对基准指数日收益的近 252 日滚动回归斜率，衡量系统性风险暴露。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：个股收益、基准收益、交易日历</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>index_returns</code></td><td>→</td><td><code>index_returns</code></td><td class='note'>基准指数收盘价派生，需与个股交易日历一致</td></tr><tr><td><code>returns</code></td><td>→</td><td><code>close</code></td><td class='note'>由同一复权基准收盘价按 code 派生，停牌按缺失</td></tr></table><ul class='tight'><li>windows=[252]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：目标 demo 面板缺字段：index_returns（提交前需对方补数据或改声明）（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;beta_252&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;252日市场Beta&quot;,
+  &quot;factor_id&quot;: &quot;HM:BETA_252&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：个股收益、基准收益、交易日历&quot;,
+  &quot;formula&quot;: &quot;滚动OLS：个股日收益对点时基准指数日收益回归斜率。&quot;,
+  &quot;description&quot;: &quot;个股日收益对基准指数日收益的近 252 日滚动回归斜率，衡量系统性风险暴露。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;index_returns&quot;,
+    &quot;close&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;windows&quot;: [
+      252
+    ],
+    &quot;min_periods&quot;: &quot;full_window&quot;,
+    &quot;group_by&quot;: &quot;code&quot;
+  },
+  …（共 56 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;index_returns&#x27;, &#x27;returns&#x27;])
+    _v1 = _ols_slope(df, df[&quot;returns&quot;], df[&quot;index_returns&quot;], 252)
+    return _align(_v1, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/beta_252/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip bad'>demo 面板: failed</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（460,702 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:SIZE_FLOAT 流通市值（对数） log(float_shares * close)'><summary><span class='dot bad'></span><b>流通市值（对数）</b><span class='mono tag'>HM:SIZE_FLOAT</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>log(float_shares * close)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>log(float_shares * close)</pre><p class='note'>流通股本与收盘价乘积的自然对数，衡量可自由流通的市值规模。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：流通股数、未复权收盘价</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>close</code></td><td>→</td><td><code>close</code></td><td class='note'>复权收盘价；入参需已复权，本文件不改复权基准</td></tr><tr><td><code>float_shares</code></td><td>→</td><td><code>circulation_a</code></td><td class='note'>当日已知流通股数</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：参照面板缺字段，无法生成黄金值：缺少字段 [&#x27;float_shares&#x27;]（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='COMPILED' data-name='HM:MOM_12_1 12-1月动量 delay(close, 21) / delay(close, 252) - 1'><summary><span class='dot ok'></span><b>12-1月动量</b><span class='mono tag'>HM:MOM_12_1</span><span class='badge ok'>可编译 · demo 可跑</span><span class='mono expr-inline'>delay(close, 21) / delay(close, 252) - 1</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>delay(close, 21) / delay(close, 252) - 1</pre><p class='note'>过去约 12 个月、剔除最近 1 个月的累计涨幅，衡量中期趋势延续性。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：含分红复权收盘价、交易日历</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>close</code></td><td>→</td><td><code>close</code></td><td class='note'>复权收盘价；入参需已复权，本文件不改复权基准</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：可在目标 demo 面板（OHLCV）上执行（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;mom_12_1&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;12-1月动量&quot;,
+  &quot;factor_id&quot;: &quot;HM:MOM_12_1&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：含分红复权收盘价、交易日历&quot;,
+  &quot;formula&quot;: &quot;复权总收益率：从t−252至t−21交易日累计收益；跳过最近约1个月。&quot;,
+  &quot;description&quot;: &quot;过去约 12 个月、剔除最近 1 个月的累计涨幅，衡量中期趋势延续性。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;close&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;group_by&quot;: &quot;code&quot;
+  },
+  &quot;preprocessing&quot;: [
+    &quot;复权收盘价（入参需已复权）&quot;,
+    &quot;停牌按缺失处理&quot;,
+    &quot;滚动窗口不足不填充&quot;
+  ],
+  …（共 47 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;close&#x27;])
+    _v1 = _shift(df, df[&quot;close&quot;], 21)
+    _v2 = _shift(df, df[&quot;close&quot;], 252)
+    _v3 = _v1 / _v2
+    _v4 = _v3 - 1
+    return _align(_v4, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/mom_12_1/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip warn'>demo 面板: insufficient_history</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（460,702 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='COMPILED' data-name='HM:REV_3M 3月反转信号 -(close / delay(close, 63) - 1)'><summary><span class='dot ok'></span><b>3月反转信号</b><span class='mono tag'>HM:REV_3M</span><span class='badge ok'>可编译 · demo 可跑</span><span class='mono expr-inline'>-(close / delay(close, 63) - 1)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>-(close / delay(close, 63) - 1)</pre><p class='note'>近 3 个月累计收益的相反数，衡量中期超跌反转。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：含分红复权日收益</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>close</code></td><td>→</td><td><code>close</code></td><td class='note'>复权收盘价；入参需已复权，本文件不改复权基准</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：可在目标 demo 面板（OHLCV）上执行（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;rev_3m&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;3月反转信号&quot;,
+  &quot;factor_id&quot;: &quot;HM:REV_3M&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：含分红复权日收益&quot;,
+  &quot;formula&quot;: &quot;−(t−63至t期间复权累计收益率)。&quot;,
+  &quot;description&quot;: &quot;近 3 个月累计收益的相反数，衡量中期超跌反转。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;close&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;group_by&quot;: &quot;code&quot;
+  },
+  &quot;preprocessing&quot;: [
+    &quot;复权收盘价（入参需已复权）&quot;,
+    &quot;停牌按缺失处理&quot;,
+    &quot;滚动窗口不足不填充&quot;
+  ],
+  …（共 47 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;close&#x27;])
+    _v1 = _shift(df, df[&quot;close&quot;], 63)
+    _v2 = df[&quot;close&quot;] / _v1
+    _v3 = _v2 - 1
+    _v4 = -_v3
+    return _align(_v4, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/rev_3m/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip warn'>demo 面板: insufficient_history</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（517,402 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='COMPILED' data-name='HM:AMIHUD_20 20日Amihud非流动性 ts_mean(abs(returns) / amount, 20)'><summary><span class='dot ok'></span><b>20日Amihud非流动性</b><span class='mono tag'>HM:AMIHUD_20</span><span class='badge ok'>可编译 · demo 可跑</span><span class='mono expr-inline'>ts_mean(abs(returns) / amount, 20)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>ts_mean(abs(returns) / amount, 20)</pre><p class='note'>日收益绝对值与当日成交额之比的近 20 日均值，衡量单位成交额引起的价格冲击。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：复权日收益、成交额</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>amount</code></td><td>→</td><td><code>amount</code></td><td class='note'>成交额（元）；面板若只有 total_turnover 由生成代码别名接入</td></tr><tr><td><code>returns</code></td><td>→</td><td><code>close</code></td><td class='note'>由同一复权基准收盘价按 code 派生，停牌按缺失</td></tr></table><ul class='tight'><li>windows=[20]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：可在目标 demo 面板（OHLCV）上执行（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;amihud_20&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;20日Amihud非流动性&quot;,
+  &quot;factor_id&quot;: &quot;HM:AMIHUD_20&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：复权日收益、成交额&quot;,
+  &quot;formula&quot;: &quot;过去20日 mean(|日收益| / 日成交额)；成交额用同一货币单位。&quot;,
+  &quot;description&quot;: &quot;日收益绝对值与当日成交额之比的近 20 日均值，衡量单位成交额引起的价格冲击。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;amount&quot;,
+    &quot;close&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;windows&quot;: [
+      20
+    ],
+    &quot;min_periods&quot;: &quot;full_window&quot;,
+    &quot;group_by&quot;: &quot;code&quot;
+  },
+  …（共 58 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;amount&#x27;, &#x27;returns&#x27;])
+    _v1 = df[&quot;returns&quot;].abs()
+    _v2 = _v1 / df[&quot;amount&quot;]
+    _v3 = _roll(df, _v2, 20, &quot;mean&quot;)
+    return _align(_v3, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/amihud_20/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip ok'>demo 面板: passed</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（530,302 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='COMPILED' data-name='HM:INTRADAY_REV_20 日内收益反转（20日） -ts_mean(close / open - 1, 20)'><summary><span class='dot ok'></span><b>日内收益反转（20日）</b><span class='mono tag'>HM:INTRADAY_REV_20</span><span class='badge ok'>可编译 · demo 可跑</span><span class='mono expr-inline'>-ts_mean(close / open - 1, 20)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>-ts_mean(close / open - 1, 20)</pre><p class='note'>近 20 日日内收益（开盘到收盘）均值的相反数，捕捉日内过度反应后的回补。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：开盘、收盘</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>close</code></td><td>→</td><td><code>close</code></td><td class='note'>复权收盘价；入参需已复权，本文件不改复权基准</td></tr><tr><td><code>open</code></td><td>→</td><td><code>open</code></td><td class='note'>复权开盘价；与 close 同一复权基准</td></tr></table><ul class='tight'><li>windows=[20]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：可在目标 demo 面板（OHLCV）上执行（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;intraday_rev_20&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;日内收益反转（20日）&quot;,
+  &quot;factor_id&quot;: &quot;HM:INTRADAY_REV_20&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：开盘、收盘&quot;,
+  &quot;formula&quot;: &quot;−mean20(收盘/开盘−1)&quot;,
+  &quot;description&quot;: &quot;近 20 日日内收益（开盘到收盘）均值的相反数，捕捉日内过度反应后的回补。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;close&quot;,
+    &quot;open&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;windows&quot;: [
+      20
+    ],
+    &quot;min_periods&quot;: &quot;full_window&quot;,
+    &quot;group_by&quot;: &quot;code&quot;
+  },
+  …（共 56 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;close&#x27;, &#x27;open&#x27;])
+    _v1 = df[&quot;close&quot;] / df[&quot;open&quot;]
+    _v2 = _v1 - 1
+    _v3 = _roll(df, _v2, 20, &quot;mean&quot;)
+    _v4 = -_v3
+    return _align(_v4, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/intraday_rev_20/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip ok'>demo 面板: passed</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（530,602 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='COMPILED' data-name='HM:NRET_20 隔夜收益动量（20日） ts_mean(open / delay(close, 1) - 1, 20)'><summary><span class='dot ok'></span><b>隔夜收益动量（20日）</b><span class='mono tag'>HM:NRET_20</span><span class='badge ok'>可编译 · demo 可跑</span><span class='mono expr-inline'>ts_mean(open / delay(close, 1) - 1, 20)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>ts_mean(open / delay(close, 1) - 1, 20)</pre><p class='note'>近 20 日隔夜收益（昨收到今开）均值，衡量夜间信息带来的收益延续性。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：开盘价、昨收</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>close</code></td><td>→</td><td><code>close</code></td><td class='note'>复权收盘价；入参需已复权，本文件不改复权基准</td></tr><tr><td><code>open</code></td><td>→</td><td><code>open</code></td><td class='note'>复权开盘价；与 close 同一复权基准</td></tr></table><ul class='tight'><li>windows=[20]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：可在目标 demo 面板（OHLCV）上执行（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;nret_20&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;隔夜收益动量（20日）&quot;,
+  &quot;factor_id&quot;: &quot;HM:NRET_20&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：开盘价、昨收&quot;,
+  &quot;formula&quot;: &quot;NRet=开盘/昨收−1，取20日均值&quot;,
+  &quot;description&quot;: &quot;近 20 日隔夜收益（昨收到今开）均值，衡量夜间信息带来的收益延续性。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;close&quot;,
+    &quot;open&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;windows&quot;: [
+      20
+    ],
+    &quot;min_periods&quot;: &quot;full_window&quot;,
+    &quot;group_by&quot;: &quot;code&quot;
+  },
+  …（共 58 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;close&#x27;, &#x27;open&#x27;])
+    _v1 = _shift(df, df[&quot;close&quot;], 1)
+    _v2 = df[&quot;open&quot;] / _v1
+    _v3 = _v2 - 1
+    _v4 = _roll(df, _v3, 20, &quot;mean&quot;)
+    return _align(_v4, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/nret_20/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip ok'>demo 面板: passed</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（530,302 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='COMPILED' data-name='HM:REV_1M 1月反转信号 -(close / delay(close, 21) - 1)'><summary><span class='dot ok'></span><b>1月反转信号</b><span class='mono tag'>HM:REV_1M</span><span class='badge ok'>可编译 · demo 可跑</span><span class='mono expr-inline'>-(close / delay(close, 21) - 1)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>-(close / delay(close, 21) - 1)</pre><p class='note'>近 1 个月累计收益的相反数，衡量短期反转。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：含分红复权日收益</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>close</code></td><td>→</td><td><code>close</code></td><td class='note'>复权收盘价；入参需已复权，本文件不改复权基准</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：可在目标 demo 面板（OHLCV）上执行（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;rev_1m&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;1月反转信号&quot;,
+  &quot;factor_id&quot;: &quot;HM:REV_1M&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：含分红复权日收益&quot;,
+  &quot;formula&quot;: &quot;−(t−21至t期间复权累计收益率)。&quot;,
+  &quot;description&quot;: &quot;近 1 个月累计收益的相反数，衡量短期反转。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;close&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;group_by&quot;: &quot;code&quot;
+  },
+  &quot;preprocessing&quot;: [
+    &quot;复权收盘价（入参需已复权）&quot;,
+    &quot;停牌按缺失处理&quot;,
+    &quot;滚动窗口不足不填充&quot;
+  ],
+  …（共 47 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;close&#x27;])
+    _v1 = _shift(df, df[&quot;close&quot;], 21)
+    _v2 = df[&quot;close&quot;] / _v1
+    _v3 = _v2 - 1
+    _v4 = -_v3
+    return _align(_v4, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/rev_1m/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip ok'>demo 面板: passed</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（530,002 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='COMPILED' data-name='HM:SHADOW_RATIO_20 收盘价日内区间位置（20日） ts_mean((close - low) / max(high - low, 1e-8), 20)'><summary><span class='dot ok'></span><b>收盘价日内区间位置（20日）</b><span class='mono tag'>HM:SHADOW_RATIO_20</span><span class='badge ok'>可编译 · demo 可跑</span><span class='mono expr-inline'>ts_mean((close - low) / max(high - low, 1e-8), 20)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>ts_mean((close - low) / max(high - low, 1e-8), 20)</pre><p class='note'>近 20 日收盘价在当日高低区间中所处位置的均值，衡量收盘强弱与买盘承接。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：最高、最低、收盘</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>close</code></td><td>→</td><td><code>close</code></td><td class='note'>复权收盘价；入参需已复权，本文件不改复权基准</td></tr><tr><td><code>high</code></td><td>→</td><td><code>high</code></td><td class='note'>复权最高价；与 close 同一复权基准</td></tr><tr><td><code>low</code></td><td>→</td><td><code>low</code></td><td class='note'>复权最低价；与 close 同一复权基准</td></tr></table><ul class='tight'><li>windows=[20]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：可在目标 demo 面板（OHLCV）上执行（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;shadow_ratio_20&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;收盘价日内区间位置（20日）&quot;,
+  &quot;factor_id&quot;: &quot;HM:SHADOW_RATIO_20&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：最高、最低、收盘&quot;,
+  &quot;formula&quot;: &quot;mean20((收盘−最低)/(最高−最低))&quot;,
+  &quot;description&quot;: &quot;近 20 日收盘价在当日高低区间中所处位置的均值，衡量收盘强弱与买盘承接。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;close&quot;,
+    &quot;high&quot;,
+    &quot;low&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;windows&quot;: [
+      20
+    ],
+    &quot;min_periods&quot;: &quot;full_window&quot;,
+    &quot;group_by&quot;: &quot;code&quot;
+  …（共 61 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;close&#x27;, &#x27;high&#x27;, &#x27;low&#x27;])
+    _v1 = df[&quot;close&quot;] - df[&quot;low&quot;]
+    _v2 = df[&quot;high&quot;] - df[&quot;low&quot;]
+    _v3 = _max2(_v2, 1e-08)
+    _v4 = _v1 / _v3
+    _v5 = _roll(df, _v4, 20, &quot;mean&quot;)
+    return _align(_v5, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/shadow_ratio_20/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip ok'>demo 面板: passed</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（530,602 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='COMPILED' data-name='HM:KPLUS_20 K线复合因子KPLUS（20日） ts_mean((2 * close - high - low) / delay(close, 1) - (open / delay(close, 1) - 1), 20)'><summary><span class='dot ok'></span><b>K线复合因子KPLUS（20日）</b><span class='mono tag'>HM:KPLUS_20</span><span class='badge ok'>可编译 · demo 可跑</span><span class='mono expr-inline'>ts_mean((2 * close - high - low) / delay(close, 1) - (open / delay(clo</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>ts_mean((2 * close - high - low) / delay(close, 1) - (open / delay(close, 1) - 1), 20)</pre><p class='note'>由影线差（下影线减上影线）与隔夜收益合成的 K 线形态信号，取 20 日均值。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：开盘、最高、最低、收盘、昨收</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>close</code></td><td>→</td><td><code>close</code></td><td class='note'>复权收盘价；入参需已复权，本文件不改复权基准</td></tr><tr><td><code>high</code></td><td>→</td><td><code>high</code></td><td class='note'>复权最高价；与 close 同一复权基准</td></tr><tr><td><code>low</code></td><td>→</td><td><code>low</code></td><td class='note'>复权最低价；与 close 同一复权基准</td></tr><tr><td><code>open</code></td><td>→</td><td><code>open</code></td><td class='note'>复权开盘价；与 close 同一复权基准</td></tr></table><ul class='tight'><li>windows=[20]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：可在目标 demo 面板（OHLCV）上执行（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;kplus_20&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;K线复合因子KPLUS（20日）&quot;,
+  &quot;factor_id&quot;: &quot;HM:KPLUS_20&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：开盘、最高、最低、收盘、昨收&quot;,
+  &quot;formula&quot;: &quot;KPLUS=PLUS−NRet；PLUS=(2·收盘−最高−最低)/昨收，NRet=开盘/昨收−1；取20日均值（原文再作市值中性化）&quot;,
+  &quot;description&quot;: &quot;由影线差（下影线减上影线）与隔夜收益合成的 K 线形态信号，取 20 日均值。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;close&quot;,
+    &quot;high&quot;,
+    &quot;low&quot;,
+    &quot;open&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;windows&quot;: [
+      20
+    ],
+    &quot;min_periods&quot;: &quot;full_window&quot;,
+  …（共 64 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;close&#x27;, &#x27;high&#x27;, &#x27;low&#x27;, &#x27;open&#x27;])
+    _v1 = 2 * df[&quot;close&quot;]
+    _v2 = _v1 - df[&quot;high&quot;]
+    _v3 = _v2 - df[&quot;low&quot;]
+    _v4 = _shift(df, df[&quot;close&quot;], 1)
+    _v5 = _v3 / _v4
+    _v6 = _shift(df, df[&quot;close&quot;], 1)
+    _v7 = df[&quot;open&quot;] / _v6
+    _v8 = _v7 - 1
+    _v9 = _v5 - _v8
+    _v10 = _roll(df, _v9, 20, &quot;mean&quot;)
+    return _align(_v10, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/kplus_20/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip ok'>demo 面板: passed</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（530,302 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='COMPILED' data-name='HM:MOM_6_1 6-1月动量 delay(close, 21) / delay(close, 126) - 1'><summary><span class='dot ok'></span><b>6-1月动量</b><span class='mono tag'>HM:MOM_6_1</span><span class='badge ok'>可编译 · demo 可跑</span><span class='mono expr-inline'>delay(close, 21) / delay(close, 126) - 1</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>delay(close, 21) / delay(close, 126) - 1</pre><p class='note'>过去约 6 个月、剔除最近 1 个月的累计涨幅，衡量较短周期的趋势延续。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：含分红复权收盘价</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>close</code></td><td>→</td><td><code>close</code></td><td class='note'>复权收盘价；入参需已复权，本文件不改复权基准</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：可在目标 demo 面板（OHLCV）上执行（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;mom_6_1&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;6-1月动量&quot;,
+  &quot;factor_id&quot;: &quot;HM:MOM_6_1&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：含分红复权收盘价&quot;,
+  &quot;formula&quot;: &quot;复权总收益率：从t−126至t−21交易日累计收益。&quot;,
+  &quot;description&quot;: &quot;过去约 6 个月、剔除最近 1 个月的累计涨幅，衡量较短周期的趋势延续。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;close&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;group_by&quot;: &quot;code&quot;
+  },
+  &quot;preprocessing&quot;: [
+    &quot;复权收盘价（入参需已复权）&quot;,
+    &quot;停牌按缺失处理&quot;,
+    &quot;滚动窗口不足不填充&quot;
+  ],
+  …（共 47 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;close&#x27;])
+    _v1 = _shift(df, df[&quot;close&quot;], 21)
+    _v2 = _shift(df, df[&quot;close&quot;], 126)
+    _v3 = _v1 / _v2
+    _v4 = _v3 - 1
+    return _align(_v4, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/mom_6_1/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip warn'>demo 面板: insufficient_history</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（498,502 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='COMPILED' data-name='HM:PLUS_20 影线差PLUS（今收基准，20日） ts_mean((2 * close - high - low) / delay(close, 1), 20)'><summary><span class='dot ok'></span><b>影线差PLUS（今收基准，20日）</b><span class='mono tag'>HM:PLUS_20</span><span class='badge ok'>可编译 · demo 可跑</span><span class='mono expr-inline'>ts_mean((2 * close - high - low) / delay(close, 1), 20)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>ts_mean((2 * close - high - low) / delay(close, 1), 20)</pre><p class='note'>近 20 日下影线减上影线（以昨收为参照）的均值，衡量盘中买盘力量。</p><p class='note'>来源：真实A股行情/财务（新浪财经 akshare）· 输入：最高、最低、收盘、昨收</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>close</code></td><td>→</td><td><code>close</code></td><td class='note'>复权收盘价；入参需已复权，本文件不改复权基准</td></tr><tr><td><code>high</code></td><td>→</td><td><code>high</code></td><td class='note'>复权最高价；与 close 同一复权基准</td></tr><tr><td><code>low</code></td><td>→</td><td><code>low</code></td><td class='note'>复权最低价；与 close 同一复权基准</td></tr></table><ul class='tight'><li>windows=[20]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：可在目标 demo 面板（OHLCV）上执行（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;plus_20&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;影线差PLUS（今收基准，20日）&quot;,
+  &quot;factor_id&quot;: &quot;HM:PLUS_20&quot;,
+  &quot;source_document&quot;: &quot;真实A股行情/财务（新浪财经 akshare）· 输入：最高、最低、收盘、昨收&quot;,
+  &quot;formula&quot;: &quot;PLUS=(2·收盘−最高−最低)/昨收，20日均值（下影线−上影线，以今收为参照）&quot;,
+  &quot;description&quot;: &quot;近 20 日下影线减上影线（以昨收为参照）的均值，衡量盘中买盘力量。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股 沪深300（本库实测池：沪深300 成分 300 只）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;close&quot;,
+    &quot;high&quot;,
+    &quot;low&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;windows&quot;: [
+      20
+    ],
+    &quot;min_periods&quot;: &quot;full_window&quot;,
+    &quot;group_by&quot;: &quot;code&quot;
+  …（共 61 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;close&#x27;, &#x27;high&#x27;, &#x27;low&#x27;])
+    _v1 = 2 * df[&quot;close&quot;]
+    _v2 = _v1 - df[&quot;high&quot;]
+    _v3 = _v2 - df[&quot;low&quot;]
+    _v4 = _shift(df, df[&quot;close&quot;], 1)
+    _v5 = _v3 / _v4
+    _v6 = _roll(df, _v5, 20, &quot;mean&quot;)
+    return _align(_v6, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/plus_20/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip ok'>demo 面板: passed</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（530,302 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='BLOCKED_SYNTAX' data-name='HM:综合量价因子（16个高频量价合成） 综合量价因子（16个高频量价合成） sum(k=1..16, w_k * f_k)'><summary><span class='dot bad'></span><b>综合量价因子（16个高频量价合成）</b><span class='mono tag'>HM:综合量价因子（16个高频量价合成）</span><span class='badge bad'>阻断 · 不是单因子表达式</span><span class='mono expr-inline'>sum(k=1..16, w_k * f_k)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>sum(k=1..16, w_k * f_k)</pre><p class='note'>把 16 个高频量价因子按等权或优化权重合成为一个综合选股信号。</p><p class='note'>来源：https://finance.sina.com.cn/roll/2026-12-01/doc-inkarnqf2924307.shtml</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：E_SYNTAX: invalid syntax. Perhaps you forgot a comma?（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:固定日历增强成长因子 Growth_Cal_LHN 固定日历增强成长因子 Growth_Cal_LHN （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>固定日历增强成长因子 Growth_Cal_LHN</b><span class='mono tag'>HM:固定日历增强成长因子 Growth_Cal_LHN</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://www.fxbaogao.com/detail/5945784</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:交易行为合成因子（开源金工） 交易行为合成因子（开源金工） （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>交易行为合成因子（开源金工）</b><span class='mono tag'>HM:交易行为合成因子（开源金工）</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://finance.sina.com.cn/roll/2026-12-02/doc-inkatvuy6865307.shtml</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:可解释ML因子（XGBoost+SHAP 分解，A股） 可解释ML因子（XGBoost+SHAP 分解，A股） （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>可解释ML因子（XGBoost+SHAP 分解，A股）</b><span class='mono tag'>HM:可解释ML因子（XGBoost+SHAP 分解，A股）</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://arxiv.org/abs/2606.12843</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_SYNTAX' data-name='HM:产能周期文本因子 产能周期文本因子 industry_mean(llm_tag(report_text, &quot;capacity_cycle&quot;), industry)'><summary><span class='dot bad'></span><b>产能周期文本因子</b><span class='mono tag'>HM:产能周期文本因子</span><span class='badge bad'>阻断 · 不是单因子表达式</span><span class='mono expr-inline'>industry_mean(llm_tag(report_text, &quot;capacity_cycle&quot;), industry)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>industry_mean(llm_tag(report_text, &quot;capacity_cycle&quot;), industry)</pre><p class='note'>用大模型从行业研报中抽取产能周期标签，构造行业层面的景气与产能信号。</p><p class='note'>来源：https://finance.sina.com.cn/stock/stockzmt/2026-12-04/doc-inkaxhpq8738594.shtml</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：E_SYNTAX: 只允许数值常量（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_SYNTAX' data-name='HM:研报文本复合因子 研报文本复合因子 zscore(industry_mean(llm_tag(report_text, &quot;capacity_cycle&quot;), industry)) + zscore(industry_mean(llm_tag(report_text, &quot;demand_structure&quot;), industry))'><summary><span class='dot bad'></span><b>研报文本复合因子</b><span class='mono tag'>HM:研报文本复合因子</span><span class='badge bad'>阻断 · 不是单因子表达式</span><span class='mono expr-inline'>zscore(industry_mean(llm_tag(report_text, &quot;capacity_cycle&quot;), industry)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>zscore(industry_mean(llm_tag(report_text, &quot;capacity_cycle&quot;), industry)) + zscore(industry_mean(llm_tag(report_text, &quot;demand_structure&quot;), industry))</pre><p class='note'>把产能周期与需求结构两类文本标签合成为研报文本复合信号。</p><p class='note'>来源：https://finance.sina.com.cn/stock/stockzmt/2026-12-04/doc-inkaxhpq8738594.shtml</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：E_SYNTAX: 只允许数值常量（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_OP' data-name='HM:深度学习全频段融合因子 深度学习全频段融合因子 dl_predict(model=GRU_GAN_Transformer, features=[hf_bar, lf_daily])'><summary><span class='dot bad'></span><b>深度学习全频段融合因子</b><span class='mono tag'>HM:深度学习全频段融合因子</span><span class='badge bad'>阻断 · 缺算子（模型型）</span><span class='mono expr-inline'>dl_predict(model=GRU_GAN_Transformer, features=[hf_bar, lf_daily])</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>dl_predict(model=GRU_GAN_Transformer, features=[hf_bar, lf_daily])</pre><p class='note'>用 GRU、GAN、Transformer 对高频与低频量价数据端到端挖掘，输出月度或周度选股信号。</p><p class='note'>来源：https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/849880898945/index.phtml</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：未登记算子：dl_predict（待办归属：算子需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_OP' data-name='HM:Score_v5 深度学习因子 Score_v5 深度学习因子 dl_predict(model=score_v5, features=[price_volume, fundamental])'><summary><span class='dot bad'></span><b>Score_v5 深度学习因子</b><span class='mono tag'>HM:Score_v5 深度学习因子</span><span class='badge bad'>阻断 · 缺算子（模型型）</span><span class='mono expr-inline'>dl_predict(model=score_v5, features=[price_volume, fundamental])</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>dl_predict(model=score_v5, features=[price_volume, fundamental])</pre><p class='note'>券商深度学习打分模型的月度选股得分，模型细节未公开。</p><p class='note'>来源：https://www.nxny.com/stype_1009/</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：未登记算子：dl_predict（待办归属：算子需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_OP' data-name='HM:GAN_GRU 因子 GAN_GRU 因子 dl_predict(model=GAN_GRU, features=[price_volume])'><summary><span class='dot bad'></span><b>GAN_GRU 因子</b><span class='mono tag'>HM:GAN_GRU 因子</span><span class='badge bad'>阻断 · 缺算子（模型型）</span><span class='mono expr-inline'>dl_predict(model=GAN_GRU, features=[price_volume])</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>dl_predict(model=GAN_GRU, features=[price_volume])</pre><p class='note'>用生成对抗网络与 GRU 组合训练的选股因子。</p><p class='note'>来源：https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/849455026967/index.phtml</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：未登记算子：dl_predict（待办归属：算子需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_SYNTAX' data-name='HM:结构化情绪因子（特征解释 vs 残差） 结构化情绪因子（特征解释 vs 残差） resid(sentiment ~ 415 个公司特征)'><summary><span class='dot bad'></span><b>结构化情绪因子（特征解释 vs 残差）</b><span class='mono tag'>HM:结构化情绪因子（特征解释 vs 残差）</span><span class='badge bad'>阻断 · 不是单因子表达式</span><span class='mono expr-inline'>resid(sentiment ~ 415 个公司特征)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>resid(sentiment ~ 415 个公司特征)</pre><p class='note'>用 415 个公司特征把注意力与情绪指标拆成可解释部分与残差部分。</p><p class='note'>来源：https://arxiv.org/abs/2612.09376</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：E_SYNTAX: invalid syntax. Perhaps you forgot a comma?（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_OP' data-name='HM:VolSDEFactor 符号波动率因子 VolSDEFactor 符号波动率因子 sde_vol(symbolic_regression(X), ou_params)'><summary><span class='dot bad'></span><b>VolSDEFactor 符号波动率因子</b><span class='mono tag'>HM:VolSDEFactor 符号波动率因子</span><span class='badge bad'>阻断 · 缺算子（模型型）</span><span class='mono expr-inline'>sde_vol(symbolic_regression(X), ou_params)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>sde_vol(symbolic_regression(X), ou_params)</pre><p class='note'>用符号回归自动搜索公式、并结合随机波动率过程参数化的波动率因子。</p><p class='note'>来源：https://arxiv.org/abs/2612.03947</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：未登记算子：sde_vol, symbolic_regression（待办归属：算子需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_OP' data-name='HM:宏观新闻跳跃风险因子 宏观新闻跳跃风险因子 fama_macbeth(rebalance=annual, signals=jump_features(news_macro_classified))'><summary><span class='dot bad'></span><b>宏观新闻跳跃风险因子</b><span class='mono tag'>HM:宏观新闻跳跃风险因子</span><span class='badge bad'>阻断 · 缺算子（模型型）</span><span class='mono expr-inline'>fama_macbeth(rebalance=annual, signals=jump_features(news_macro_classi</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>fama_macbeth(rebalance=annual, signals=jump_features(news_macro_classified))</pre><p class='note'>从宏观新闻中识别跳跃事件并按主题分类，构造年度再平衡的因子组合。</p><p class='note'>来源：https://arxiv.org/abs/2604.13458</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：未登记算子：fama_macbeth（待办归属：算子需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_WINDOW' data-name='HM:同行相对现金盈利 PR-CP 同行相对现金盈利 PR-CP (cfo_ttm + rd_ttm) / ta - industry_median((cfo_ttm + rd_ttm) / ta, peers=25)'><summary><span class='dot bad'></span><b>同行相对现金盈利 PR-CP</b><span class='mono tag'>HM:同行相对现金盈利 PR-CP</span><span class='badge bad'>阻断 · 窗口/参数待确认</span><span class='mono expr-inline'>(cfo_ttm + rd_ttm) / ta - industry_median((cfo_ttm + rd_ttm) / ta, pee</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>(cfo_ttm + rd_ttm) / ta - industry_median((cfo_ttm + rd_ttm) / ta, peers=25)</pre><p class='note'>公司经营现金流与研发投入之和占总资产的比重，减去同行中位数，衡量相对现金盈利能力。</p><p class='note'>来源：https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7734979</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>cfo_ttm</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr><tr><td><code>rd_ttm</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr><tr><td><code>ta</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：窗口/参数待确认：industry_median() 用了不支持的参数 peers=（写法待回原文确认）（回原文确认，不猜）（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_OP' data-name='HM:预期特质波动率 Expected IVOL 预期特质波动率 Expected IVOL expected_component(ivol)'><summary><span class='dot bad'></span><b>预期特质波动率 Expected IVOL</b><span class='mono tag'>HM:预期特质波动率 Expected IVOL</span><span class='badge bad'>阻断 · 缺算子（模型型）</span><span class='mono expr-inline'>expected_component(ivol)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>expected_component(ivol)</pre><p class='note'>把已实现特质波动率拆成可预测分量与暂时分量，只取其中的预期部分。</p><p class='note'>来源：https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7731819</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：未登记算子：expected_component（待办归属：算子需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_OP' data-name='HM:债券信号股票因子 债券信号股票因子 map_to_equity(pca(bond_features_26))'><summary><span class='dot bad'></span><b>债券信号股票因子</b><span class='mono tag'>HM:债券信号股票因子</span><span class='badge bad'>阻断 · 缺算子（模型型）</span><span class='mono expr-inline'>map_to_equity(pca(bond_features_26))</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>map_to_equity(pca(bond_features_26))</pre><p class='note'>从 26 个债券特征中提取共同变动，映射到发行人的股票上形成信号。</p><p class='note'>来源：https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7527218</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：未登记算子：map_to_equity, pca（待办归属：算子需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='COMPILED' data-name='HM:长期动量 MOM_24_1 长期动量 MOM_24_1 delay(close, 21) / delay(close, 504) - 1'><summary><span class='dot ok'></span><b>长期动量 MOM_24_1</b><span class='mono tag'>HM:长期动量 MOM_24_1</span><span class='badge ok'>可编译 · demo 可跑</span><span class='mono expr-inline'>delay(close, 21) / delay(close, 504) - 1</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>delay(close, 21) / delay(close, 504) - 1</pre><p class='note'>过去约 24 个月、剔除最近 1 个月的累计涨幅，衡量长期趋势。</p><p class='note'>来源：https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/849892482229/index.phtml</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>close</code></td><td>→</td><td><code>close</code></td><td class='note'>复权收盘价；入参需已复权，本文件不改复权基准</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：可在目标 demo 面板（OHLCV）上执行（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;mom_24_1&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;长期动量 MOM_24_1&quot;,
+  &quot;factor_id&quot;: &quot;HM:长期动量 MOM_24_1&quot;,
+  &quot;source_document&quot;: &quot;https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/849892482229/index.phtml&quot;,
+  &quot;formula&quot;: &quot;close[t-504]/close[t-21]-1（24个月动量，跳过最近1月）&quot;,
+  &quot;description&quot;: &quot;过去约 24 个月、剔除最近 1 个月的累计涨幅，衡量长期趋势。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股（未实测）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;close&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;group_by&quot;: &quot;code&quot;
+  },
+  &quot;preprocessing&quot;: [
+    &quot;复权收盘价（入参需已复权）&quot;,
+    &quot;停牌按缺失处理&quot;,
+    &quot;滚动窗口不足不填充&quot;
+  ],
+  …（共 47 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;close&#x27;])
+    _v1 = _shift(df, df[&quot;close&quot;], 21)
+    _v2 = _shift(df, df[&quot;close&quot;], 504)
+    _v3 = _v1 / _v2
+    _v4 = _v3 - 1
+    return _align(_v4, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/mom_24_1/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip warn'>demo 面板: insufficient_history</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（385,102 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:总量净股票发行 NSI 总量净股票发行 NSI ts_sum(net_issuance, 252) / cap'><summary><span class='dot bad'></span><b>总量净股票发行 NSI</b><span class='mono tag'>HM:总量净股票发行 NSI</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>ts_sum(net_issuance, 252) / cap</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>ts_sum(net_issuance, 252) / cap</pre><p class='note'>全市场净股票发行规模占总市值的比重，属择时用的时间序列信号而非横截面因子。</p><p class='note'>来源：https://doi.org/10.1111/fire.70094</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>cap</code></td><td>→</td><td><code>cap</code></td><td class='note'>总市值（未复权价 × 总股本）</td></tr><tr><td><code>net_issuance</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>windows=[252]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：net_issuance（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:Kronos 时序模型直接预测因子 Kronos 时序模型直接预测因子 （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>Kronos 时序模型直接预测因子</b><span class='mono tag'>HM:Kronos 时序模型直接预测因子</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://finance.sina.com.cn/stock/stockzmt/2026-12-10/doc-inkcsayh6410798.shtml</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:Kronos 向量回归因子 Kronos 向量回归因子 （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>Kronos 向量回归因子</b><span class='mono tag'>HM:Kronos 向量回归因子</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://finance.sina.com.cn/stock/stockzmt/2026-12-10/doc-inkcsayh6410798.shtml</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:ViT 视觉模型 K线因子 ViT 视觉模型 K线因子 （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>ViT 视觉模型 K线因子</b><span class='mono tag'>HM:ViT 视觉模型 K线因子</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://finance.sina.com.cn/stock/stockzmt/2026-12-10/doc-inkcsayh6410798.shtml</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:行业12个月动量因子 行业12个月动量因子 （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>行业12个月动量因子</b><span class='mono tag'>HM:行业12个月动量因子</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://finance.sina.com.cn/stock/stockzmt/2026-12-04/doc-inkaxhpq8738594.shtml</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:行业低自由流通换手因子 行业低自由流通换手因子 （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>行业低自由流通换手因子</b><span class='mono tag'>HM:行业低自由流通换手因子</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://finance.sina.com.cn/stock/stockzmt/2026-12-04/doc-inkaxhpq8738594.shtml</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:行业ROE同比改善因子 行业ROE同比改善因子 （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>行业ROE同比改善因子</b><span class='mono tag'>HM:行业ROE同比改善因子</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://finance.sina.com.cn/stock/stockzmt/2026-12-04/doc-inkaxhpq8738594.shtml</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:行业分析师预期3个月修正因子 行业分析师预期3个月修正因子 （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>行业分析师预期3个月修正因子</b><span class='mono tag'>HM:行业分析师预期3个月修正因子</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://finance.sina.com.cn/stock/stockzmt/2026-12-04/doc-inkaxhpq8738594.shtml</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:Amihud 非流动性因子（A股十分组） Amihud 非流动性因子（A股十分组） （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>Amihud 非流动性因子（A股十分组）</b><span class='mono tag'>HM:Amihud 非流动性因子（A股十分组）</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://dl.acm.org/doi/full/10.1145/3845872.3845883</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:换手率流动性因子（A股十分组） 换手率流动性因子（A股十分组） （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>换手率流动性因子（A股十分组）</b><span class='mono tag'>HM:换手率流动性因子（A股十分组）</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://dl.acm.org/doi/full/10.1145/3845872.3845883</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:流动性复合得分因子 流动性复合得分因子 （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>流动性复合得分因子</b><span class='mono tag'>HM:流动性复合得分因子</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://dl.acm.org/doi/full/10.1145/3845872.3845883</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:投资者因子 SophMinusOther（机构持仓） 投资者因子 SophMinusOther（机构持仓） （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>投资者因子 SophMinusOther（机构持仓）</b><span class='mono tag'>HM:投资者因子 SophMinusOther（机构持仓）</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://www.atlantis-press.com/article/126028794.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:Auto-Alpha 自动因子库（框架型） Auto-Alpha 自动因子库（框架型） （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>Auto-Alpha 自动因子库（框架型）</b><span class='mono tag'>HM:Auto-Alpha 自动因子库（框架型）</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://arxiv.org/abs/2611.25732</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:AlphaRLM 文献驱动符号因子 AlphaRLM 文献驱动符号因子 （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>AlphaRLM 文献驱动符号因子</b><span class='mono tag'>HM:AlphaRLM 文献驱动符号因子</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://arxiv.org/abs/2610.14959</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:60特征 ML 随机折扣因子（SDF） 60特征 ML 随机折扣因子（SDF） （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>60特征 ML 随机折扣因子（SDF）</b><span class='mono tag'>HM:60特征 ML 随机折扣因子（SDF）</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://research.cuhk.edu.hk/en/publications/beyond-size-and-value-in-china-a-stochastic-discount-factor-from-/</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:盈利-现金流-应计分解因子（A股） 盈利-现金流-应计分解因子（A股） （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>盈利-现金流-应计分解因子（A股）</b><span class='mono tag'>HM:盈利-现金流-应计分解因子（A股）</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://www.nber.org/papers/w35178</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:非经常性损益 NRGLs 因子 非经常性损益 NRGLs 因子 （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>非经常性损益 NRGLs 因子</b><span class='mono tag'>HM:非经常性损益 NRGLs 因子</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://www.nber.org/papers/w35178</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:SVR 多周期趋势因子（A股） SVR 多周期趋势因子（A股） （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>SVR 多周期趋势因子（A股）</b><span class='mono tag'>HM:SVR 多周期趋势因子（A股）</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://doi.org/10.1080/10293523.2026.2732362</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:成长板 ML 收益预测因子 成长板 ML 收益预测因子 （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>成长板 ML 收益预测因子</b><span class='mono tag'>HM:成长板 ML 收益预测因子</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://doi.org/10.70267/fer.v3n8.131150</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:成长板特质波动率因子 成长板特质波动率因子 （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>成长板特质波动率因子</b><span class='mono tag'>HM:成长板特质波动率因子</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://doi.org/10.70267/fer.v3n8.131150</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:异常分析师覆盖度因子（A股） 异常分析师覆盖度因子（A股） （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>异常分析师覆盖度因子（A股）</b><span class='mono tag'>HM:异常分析师覆盖度因子（A股）</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://doi.org/10.1016/j.pacfin.2026.103109</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:显著性变化因子（A股） 显著性变化因子（A股） （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>显著性变化因子（A股）</b><span class='mono tag'>HM:显著性变化因子（A股）</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://ideas.repec.org/a/eee/pacfin/v85y2026ics0927538x25001779.html</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_EMPTY' data-name='HM:滚动日历增强成长因子 Growth_Cal_Roll 滚动日历增强成长因子 Growth_Cal_Roll （字典未提供计算表达式）'><summary><span class='dot mute'></span><b>滚动日历增强成长因子 Growth_Cal_Roll</b><span class='mono tag'>HM:滚动日历增强成长因子 Growth_Cal_Roll</span><span class='badge mute'>阻断 · 无计算表达式</span><span class='mono expr-inline'>（字典未提供计算表达式）</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>（字典未提供计算表达式）</pre><p class='note'>来源：https://www.fxbaogao.com/detail/5945784</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字典未提供计算表达式（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:BP 账面市值比（BP） equity / cap'><summary><span class='dot bad'></span><b>账面市值比（BP）</b><span class='mono tag'>HM:BP</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>equity / cap</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>equity / cap</pre><p class='note'>最近已披露的归母股东权益与总市值之比，衡量估值高低。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanming-</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>cap</code></td><td>→</td><td><code>cap</code></td><td class='note'>总市值（未复权价 × 总股本）</td></tr><tr><td><code>equity</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：equity（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:EP_TTM TTM 盈利收益率（EP） np_ttm / cap'><summary><span class='dot bad'></span><b>TTM 盈利收益率（EP）</b><span class='mono tag'>HM:EP_TTM</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>np_ttm / cap</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>np_ttm / cap</pre><p class='note'>归母净利润（滚动 12 个月）与总市值之比，即市盈率的倒数；亏损公司记为缺失。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanming-</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>cap</code></td><td>→</td><td><code>cap</code></td><td class='note'>总市值（未复权价 × 总股本）</td></tr><tr><td><code>np_ttm</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：np_ttm（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:SP_TTM TTM 销售收益率（SP） rev_ttm / cap'><summary><span class='dot bad'></span><b>TTM 销售收益率（SP）</b><span class='mono tag'>HM:SP_TTM</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>rev_ttm / cap</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>rev_ttm / cap</pre><p class='note'>营业收入（滚动 12 个月）与总市值之比，衡量相对收入规模。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>cap</code></td><td>→</td><td><code>cap</code></td><td class='note'>总市值（未复权价 × 总股本）</td></tr><tr><td><code>rev_ttm</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：rev_ttm（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:CFP_TTM 经营现金流收益率（CFP） cfo_ttm / cap'><summary><span class='dot bad'></span><b>经营现金流收益率（CFP）</b><span class='mono tag'>HM:CFP_TTM</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>cfo_ttm / cap</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>cfo_ttm / cap</pre><p class='note'>经营活动现金流净额（滚动 12 个月）与总市值之比。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>cap</code></td><td>→</td><td><code>cap</code></td><td class='note'>总市值（未复权价 × 总股本）</td></tr><tr><td><code>cfo_ttm</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：cfo_ttm（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:DIVYIELD 现金股息率 dividend_12m / cap'><summary><span class='dot bad'></span><b>现金股息率</b><span class='mono tag'>HM:DIVYIELD</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>dividend_12m / cap</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>dividend_12m / cap</pre><p class='note'>最近 12 个月实际派发的现金红利与总市值之比。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>cap</code></td><td>→</td><td><code>cap</code></td><td class='note'>总市值（未复权价 × 总股本）</td></tr><tr><td><code>dividend_12m</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：dividend_12m（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:ROE_TTM TTM ROE np_ttm / avg(equity, 2)'><summary><span class='dot bad'></span><b>TTM ROE</b><span class='mono tag'>HM:ROE_TTM</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>np_ttm / avg(equity, 2)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>np_ttm / avg(equity, 2)</pre><p class='note'>归母净利润（滚动 12 个月）与平均归母净资产之比，衡量股东资金的盈利效率。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[2]王熙-A股市场的时变多因子模型.pdf ; https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanmin</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>equity</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr><tr><td><code>np_ttm</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>windows=[2]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：equity, np_ttm（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:ROA_TTM TTM ROA np_ttm / avg(ta, 2)'><summary><span class='dot bad'></span><b>TTM ROA</b><span class='mono tag'>HM:ROA_TTM</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>np_ttm / avg(ta, 2)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>np_ttm / avg(ta, 2)</pre><p class='note'>归母净利润（滚动 12 个月）与平均总资产之比。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>np_ttm</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr><tr><td><code>ta</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>windows=[2]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：np_ttm, ta（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:GPOA 毛利/平均总资产 (rev_ttm - cogs_ttm) / avg(ta, 2)'><summary><span class='dot bad'></span><b>毛利/平均总资产</b><span class='mono tag'>HM:GPOA</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>(rev_ttm - cogs_ttm) / avg(ta, 2)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>(rev_ttm - cogs_ttm) / avg(ta, 2)</pre><p class='note'>营业收入减营业成本（滚动 12 个月）与平均总资产之比，衡量资产创造毛利的效率。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf ; https:/</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>cogs_ttm</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr><tr><td><code>rev_ttm</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr><tr><td><code>ta</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>windows=[2]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：cogs_ttm, rev_ttm, ta（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:CFO_NI 经营现金流/净利润 cfo_ttm / np_ttm'><summary><span class='dot bad'></span><b>经营现金流/净利润</b><span class='mono tag'>HM:CFO_NI</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>cfo_ttm / np_ttm</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>cfo_ttm / np_ttm</pre><p class='note'>经营活动现金流净额与归母净利润（同为滚动 12 个月）之比，衡量盈利的现金含量。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>cfo_ttm</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr><tr><td><code>np_ttm</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：cfo_ttm, np_ttm（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:ACCRUALS 应计利润/平均资产 (np_ttm - cfo_ttm) / avg(ta, 2)'><summary><span class='dot bad'></span><b>应计利润/平均资产</b><span class='mono tag'>HM:ACCRUALS</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>(np_ttm - cfo_ttm) / avg(ta, 2)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>(np_ttm - cfo_ttm) / avg(ta, 2)</pre><p class='note'>净利润与经营现金流之差占平均总资产的比重，衡量应计利润规模。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>cfo_ttm</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr><tr><td><code>np_ttm</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr><tr><td><code>ta</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>windows=[2]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：cfo_ttm, np_ttm, ta（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:LEV 资产负债率 total_liab / ta'><summary><span class='dot bad'></span><b>资产负债率</b><span class='mono tag'>HM:LEV</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>total_liab / ta</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>total_liab / ta</pre><p class='note'>总负债与总资产之比，衡量财务杠杆水平。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>ta</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr><tr><td><code>total_liab</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：ta, total_liab（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:REV_YOY 单季度营收同比增速 rev_q / delay(rev_q, 4) - 1'><summary><span class='dot bad'></span><b>单季度营收同比增速</b><span class='mono tag'>HM:REV_YOY</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>rev_q / delay(rev_q, 4) - 1</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>rev_q / delay(rev_q, 4) - 1</pre><p class='note'>单季营业收入相对上年同期的增速，单季数由累计数差分得到。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>rev_q</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：rev_q（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:NP_YOY 单季度归母净利润同比增速 np_q / delay(np_q, 4) - 1'><summary><span class='dot bad'></span><b>单季度归母净利润同比增速</b><span class='mono tag'>HM:NP_YOY</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>np_q / delay(np_q, 4) - 1</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>np_q / delay(np_q, 4) - 1</pre><p class='note'>单季归母净利润相对上年同期的增速，上年同期接近零时改用差额口径。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>np_q</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：np_q（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:ROE_DELTA_YOY ROE同比变化 roe_q - delay(roe_q, 4)'><summary><span class='dot bad'></span><b>ROE同比变化</b><span class='mono tag'>HM:ROE_DELTA_YOY</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>roe_q - delay(roe_q, 4)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>roe_q - delay(roe_q, 4)</pre><p class='note'>最新单季净资产收益率相对上年同期单季的变化，衡量盈利能力改善幅度。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>roe_q</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：roe_q（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:GROSSPROFIT_YOY 毛利同比增速 gp_q / delay(gp_q, 4) - 1'><summary><span class='dot bad'></span><b>毛利同比增速</b><span class='mono tag'>HM:GROSSPROFIT_YOY</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>gp_q / delay(gp_q, 4) - 1</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>gp_q / delay(gp_q, 4) - 1</pre><p class='note'>单季毛利相对上年同期毛利的增速。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>gp_q</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：gp_q（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:NP_ACCEL 净利润同比增速变化 np_yoy - delay(np_yoy, 1)'><summary><span class='dot bad'></span><b>净利润同比增速变化</b><span class='mono tag'>HM:NP_ACCEL</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>np_yoy - delay(np_yoy, 1)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>np_yoy - delay(np_yoy, 1)</pre><p class='note'>本期单季净利润同比增速减去上季同比增速，衡量盈利增长的加速或减速。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>np_yoy</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：np_yoy（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_FIELD' data-name='HM:SUE 标准化未预期盈利（SUE） (np_q - consensus_np_q) / stddev(surprise, n)'><summary><span class='dot bad'></span><b>标准化未预期盈利（SUE）</b><span class='mono tag'>HM:SUE</span><span class='badge bad'>阻断 · 字段名有问题</span><span class='mono expr-inline'>(np_q - consensus_np_q) / stddev(surprise, n)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>(np_q - consensus_np_q) / stddev(surprise, n)</pre><p class='note'>实际单季盈利超出公告前一致预期的部分，除以历史预测误差的标准差。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.gi</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>ddof=0（总体标准差）</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：未登记字段：n（待办归属：字段需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:EPS_REV_3M 未来12个月EPS一致预期三个月修正 eps_fy1 / delay(eps_fy1, 90) - 1'><summary><span class='dot bad'></span><b>未来12个月EPS一致预期三个月修正</b><span class='mono tag'>HM:EPS_REV_3M</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>eps_fy1 / delay(eps_fy1, 90) - 1</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>eps_fy1 / delay(eps_fy1, 90) - 1</pre><p class='note'>当前一致预期 EPS 相对 90 日前同口径预期的变化率，按预测期对齐。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>eps_fy1</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：eps_fy1（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:ANALYST_UPDOWN_3M 分析师盈利上/下调净扩散 (n_up - n_down) / n_cover'><summary><span class='dot bad'></span><b>分析师盈利上/下调净扩散</b><span class='mono tag'>HM:ANALYST_UPDOWN_3M</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>(n_up - n_down) / n_cover</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>(n_up - n_down) / n_cover</pre><p class='note'>近 3 个月上调盈利预测的机构家数减去下调家数，再除以有效覆盖家数。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>n_cover</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr><tr><td><code>n_down</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr><tr><td><code>n_up</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：n_cover, n_down, n_up（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_WINDOW' data-name='HM:EST_DISPERSION 一致预期离散度 stddev(eps_est) / max(abs(ts_mean(eps_est)), 1e-8)'><summary><span class='dot bad'></span><b>一致预期离散度</b><span class='mono tag'>HM:EST_DISPERSION</span><span class='badge bad'>阻断 · 窗口/参数待确认</span><span class='mono expr-inline'>stddev(eps_est) / max(abs(ts_mean(eps_est)), 1e-8)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>stddev(eps_est) / max(abs(ts_mean(eps_est)), 1e-8)</pre><p class='note'>同一预测期分析师 EPS 预测的标准差与其均值之比，衡量预期分歧程度。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>ddof=0（总体标准差）</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：窗口/参数待确认：stddev() 少第 2 个参数（窗口）；ts_mean() 少第 2 个参数（窗口）（回原文确认，不猜）（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:TARGET_RETURN 分析师目标价隐含空间 ts_median(target_price, 20) / close - 1'><summary><span class='dot bad'></span><b>分析师目标价隐含空间</b><span class='mono tag'>HM:TARGET_RETURN</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>ts_median(target_price, 20) / close - 1</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>ts_median(target_price, 20) / close - 1</pre><p class='note'>有效目标价中位数相对当日未复权收盘价的上涨空间。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>close</code></td><td>→</td><td><code>close</code></td><td class='note'>复权收盘价；入参需已复权，本文件不改复权基准</td></tr><tr><td><code>target_price</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>windows=[20]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：target_price（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:INDUSTRY_MOM_12_1 行业相对12-1月动量 delay(close, 21) / delay(close, 252) - 1 - industry_mean(delay(close, 21) / delay(close, 252) - 1, industry)'><summary><span class='dot bad'></span><b>行业相对12-1月动量</b><span class='mono tag'>HM:INDUSTRY_MOM_12_1</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>delay(close, 21) / delay(close, 252) - 1 - industry_mean(delay(close, </span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>delay(close, 21) / delay(close, 252) - 1 - industry_mean(delay(close, 21) / delay(close, 252) - 1, industry)</pre><p class='note'>个股 12-1 月收益减去同行业同口径收益，衡量行业内的相对强弱。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>close</code></td><td>→</td><td><code>close</code></td><td class='note'>复权收盘价；入参需已复权，本文件不改复权基准</td></tr><tr><td><code>industry</code></td><td>→</td><td>行业分类（分组键）</td><td class='note'>按当日行业截面分组；需行业分类数据</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：industry（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_FIELD' data-name='HM:IVOL_60 60日特质波动率 stddev(ols_resid(returns, factor_returns, 60), 60) * sqrt(252)'><summary><span class='dot bad'></span><b>60日特质波动率</b><span class='mono tag'>HM:IVOL_60</span><span class='badge bad'>阻断 · 字段名有问题</span><span class='mono expr-inline'>stddev(ols_resid(returns, factor_returns, 60), 60) * sqrt(252)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>stddev(ols_resid(returns, factor_returns, 60), 60) * sqrt(252)</pre><p class='note'>滚动剔除市场、规模、价值等风格暴露后残差的波动（年化），衡量特质风险。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>windows=[60]</li><li>ddof=0（总体标准差）</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：未登记字段：factor_returns（待办归属：字段需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_SYNTAX' data-name='HM:DIV_STABILITY 近3年分红稳定度 count(dividend, 3y) / 3'><summary><span class='dot bad'></span><b>近3年分红稳定度</b><span class='mono tag'>HM:DIV_STABILITY</span><span class='badge bad'>阻断 · 不是单因子表达式</span><span class='mono expr-inline'>count(dividend, 3y) / 3</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>count(dividend, 3y) / 3</pre><p class='note'>近 3 个已实施年度中现金分红的次数占比，衡量分红的连续性。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/f</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：E_SYNTAX: invalid decimal literal（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_WINDOW' data-name='HM:FUND_HOLD_DELTA 公募主动权益持仓比例变化 fund_hold_mv / free_float_cap - delay(fund_hold_mv / free_float_cap, report=1)'><summary><span class='dot bad'></span><b>公募主动权益持仓比例变化</b><span class='mono tag'>HM:FUND_HOLD_DELTA</span><span class='badge bad'>阻断 · 窗口/参数待确认</span><span class='mono expr-inline'>fund_hold_mv / free_float_cap - delay(fund_hold_mv / free_float_cap, r</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>fund_hold_mv / free_float_cap - delay(fund_hold_mv / free_float_cap, report=1)</pre><p class='note'>主动权益基金持股市值占自由流通市值的比例，相对上一报告期的变化。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：窗口/参数待确认：delay() 用了不支持的参数 report=（写法待回原文确认）（回原文确认，不猜）（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='BLOCKED_DATA' data-name='HM:PLEDGE_RATIO 控股股东/全体股东质押比例 pledged_shares / held_shares'><summary><span class='dot bad'></span><b>控股股东/全体股东质押比例</b><span class='mono tag'>HM:PLEDGE_RATIO</span><span class='badge bad'>阻断 · 缺数据</span><span class='mono expr-inline'>pledged_shares / held_shares</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>pledged_shares / held_shares</pre><p class='note'>质押股数占相应股东持股数（或总股本）的比例，分为两个口径登记。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>held_shares</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr><tr><td><code>pledged_shares</code></td><td>→</td><td>需数据源提供</td><td class='note'>本库面板无此列</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：字段无面板来源：held_shares, pledged_shares（待办归属：数据需求单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<details class='card' data-status='COMPILED_DEMO_BLOCKED' data-name='HM:PEAD_21 业绩公告后21日超额收益 ts_sum(returns - index_returns, 21)'><summary><span class='dot warn'></span><b>业绩公告后21日超额收益</b><span class='mono tag'>HM:PEAD_21</span><span class='badge warn'>可编译 · demo 缺字段</span><span class='mono expr-inline'>ts_sum(returns - index_returns, 21)</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>ts_sum(returns - index_returns, 21)</pre><p class='note'>业绩公告后第 1 至第 21 个可交易日内个股收益与基准收益之差的累计。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td><code>index_returns</code></td><td>→</td><td><code>index_returns</code></td><td class='note'>基准指数收盘价派生，需与个股交易日历一致</td></tr><tr><td><code>returns</code></td><td>→</td><td><code>close</code></td><td class='note'>由同一复权基准收盘价按 code 派生，停牌按缺失</td></tr></table><ul class='tight'><li>windows=[21]</li><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：目标 demo 面板缺字段：index_returns（提交前需对方补数据或改声明）（待办归属：—）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>spec.json（节选）：</p><pre class='mono small'>{
+  &quot;factor_name&quot;: &quot;pead_21&quot;,
+  &quot;library&quot;: &quot;custom&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;display_name&quot;: &quot;业绩公告后21日超额收益&quot;,
+  &quot;factor_id&quot;: &quot;HM:PEAD_21&quot;,
+  &quot;source_document&quot;: &quot;https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf&quot;,
+  &quot;formula&quot;: &quot;业绩公告后第1至第21个可交易日个股收益 − 基准/行业收益；实时应用需只累计已发生部分。&quot;,
+  &quot;description&quot;: &quot;业绩公告后第 1 至第 21 个可交易日内个股收益与基准收益之差的累计。&quot;,
+  &quot;frequency&quot;: &quot;day&quot;,
+  &quot;sample_scope&quot;: &quot;A股（未实测）&quot;,
+  &quot;required_fields&quot;: [
+    &quot;index_returns&quot;,
+    &quot;close&quot;
+  ],
+  &quot;parameters&quot;: {
+    &quot;windows&quot;: [
+      21
+    ],
+    &quot;min_periods&quot;: &quot;full_window&quot;,
+    &quot;group_by&quot;: &quot;code&quot;
+  },
+  …（共 56 行）</pre><p class='note'>factor.py · compute(panel)（节选）：</p><pre class='mono small'>def compute(panel: pd.DataFrame) -&gt; pd.Series:
+    df = _frame(panel, [&#x27;index_returns&#x27;, &#x27;returns&#x27;])
+    _v1 = df[&quot;returns&quot;] - df[&quot;index_returns&quot;]
+    _v2 = _roll(df, _v1, 21, &quot;sum&quot;)
+    return _align(_v2, panel)</pre><p class='note'>产物目录：<code>build/agentmatrix_bundles/pead_21/</code>（factor.py / spec.json / test_factor.py）</p><div class='chips'><span class='chip ok'>spec 契约: passed</span><span class='chip ok'>自包含: passed</span><span class='chip bad'>demo 面板: failed</span><span class='chip ok'>单元测试: passed</span><span class='chip ok'>manifest 哈希: passed</span><span class='chip ok'>与引擎逐点一致: passed（530,002 点，差 0.0）</span></div></section></div></details>
+<details class='card' data-status='BLOCKED_WINDOW' data-name='HM:SHARECOUNT_CHANGE 股东户数变化率 holders / delay(holders, report=1) - 1'><summary><span class='dot bad'></span><b>股东户数变化率</b><span class='mono tag'>HM:SHARECOUNT_CHANGE</span><span class='badge bad'>阻断 · 窗口/参数待确认</span><span class='mono expr-inline'>holders / delay(holders, report=1) - 1</span></summary><div class='cols'><section><h4>① 我们库里原来的样子</h4><pre class='mono'>holders / delay(holders, report=1) - 1</pre><p class='note'>最新披露股东户数相对上一可比披露户数的变化率。</p><p class='note'>来源：https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf</p></section><section><h4>② 编译器做的事</h4><p class='note'>字段落底（标准字段 → 面板底层列）：</p><table class='map'><tr><td colspan=4 class='note'>该因子没有字段依赖</td></tr></table><ul class='tight'><li>目标契约 submissions/{factor.py,spec.json,test_factor.py}</li><li>对方 demo 面板列：date/code/open/high/low/close/volume/amount</li></ul><p class='note'>判定：窗口/参数待确认：delay() 用了不支持的参数 report=（写法待回原文确认）（回原文确认，不猜）（待办归属：定义待补单）</p></section><section><h4>③ 对方读到的样子</h4><p class='note'>未生成产物——表达式未通过编译，因此对方目前读不到这个因子。</p><div class='note'>未验证（本轮未跑验证，或该因子被阻断）</div></section></div></details>
+<footer>由 factor-ops 的 <code>tools/render_agentmatrix_view.py</code> 自动生成；数据来自字典与编译状态文件，不要手工编辑本页。目标契约：submissions/{factor.py,spec.json,test_factor.py}；spec.json 合法字段 18 个。</footer>
+<script>
+const cards = [...document.querySelectorAll('details.card')];
+const filter = (status, text) => {
+  cards.forEach(el => {
+    const okStatus = !status || el.dataset.status === status;
+    const okText = !text || (el.dataset.name || '').toLowerCase().includes(text);
+    el.style.display = (okStatus && okText) ? '' : 'none';
+  });
+};
+let current = '';
+document.querySelectorAll('.toolbar button[data-status]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.toolbar button[data-status]').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    current = btn.dataset.status;
+    filter(current, document.getElementById('q').value.toLowerCase());
+  });
+});
+document.getElementById('q').addEventListener('input', e => filter(current, e.target.value.toLowerCase()));
+document.querySelectorAll('.toolbar button[data-open]').forEach(btn => {
+  btn.addEventListener('click', () => cards.forEach(el => { if (el.offsetParent !== null) el.open = btn.dataset.open === '1'; }));
+});
+</script>

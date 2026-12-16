@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T14:25:30+08:00",
+ "generated_at": "2026-12-16T14:00:18+08:00",
  "mode": "static-snapshot",
  "note": "自有因子字典快照：收录口径为「多多益善」，只要文献/研报给出因子定义与 IC / IR 值即可入库，不走验证器，因此不输出三色/门禁/分级字段；字段为自有一套（因子 ID / 名称 / 大类·子类 / 数据来源 / 频率·覆盖 / 样本起始 / 定义 / 公式 / 逻辑 / 应用 / 注意 / 来源与原文链接），分类按因子变化周期。",
  "stats": {
@@ -4134,7 +4134,7 @@
    "formula_expr": "个股12-1月收益 − 同行业等权/市值加权12-1月收益。",
    "formula_latex": "\\mathrm{MOM}^{12,1}_{i}-\\mathrm{MOM}^{12,1}_{\\mathrm{industry}}",
    "formula_impl": "个股 12-1 月收益 − 同行业等权/市值加权 12-1 月收益",
-   "calc_expr": "mom_12_1 - industry_mean(mom_12_1, industry)",
+   "calc_expr": "delay(close, 21) / delay(close, 252) - 1 - industry_mean(delay(close, 21) / delay(close, 252) - 1, industry)",
    "formula_note": "",
    "logic_notes": "行业分类需按历史时点还原 · ICIR 口径：未披露（未计算）",
    "application": "选股候选 · 方向假设：正向候选",
@@ -6506,7 +6506,7 @@
    "formula_expr": "个股12-1月收益 − 同行业等权/市值加权12-1月收益。",
    "formula_latex": "\\mathrm{MOM}^{12,1}_{i}-\\mathrm{MOM}^{12,1}_{\\mathrm{industry}}",
    "formula_impl": "个股 12-1 月收益 − 同行业等权/市值加权 12-1 月收益",
-   "calc_expr": "mom_12_1 - industry_mean(mom_12_1, industry)",
+   "calc_expr": "delay(close, 21) / delay(close, 252) - 1 - industry_mean(delay(close, 21) / delay(close, 252) - 1, industry)",
    "application": "选股候选 · 方向假设：正向候选",
    "cautions": "行业分类迁移会引入前视偏差；行业自身趋势另作控制。",
    "cycle": "月频",

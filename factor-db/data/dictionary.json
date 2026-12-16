@@ -2013,7 +2013,7 @@
   "formula_expr": "个股12-1月收益 − 同行业等权/市值加权12-1月收益。",
   "formula_latex": "\\mathrm{MOM}^{12,1}_{i}-\\mathrm{MOM}^{12,1}_{\\mathrm{industry}}",
   "formula_impl": "个股 12-1 月收益 − 同行业等权/市值加权 12-1 月收益",
-  "calc_expr": "mom_12_1 - industry_mean(mom_12_1, industry)",
+  "calc_expr": "delay(close, 21) / delay(close, 252) - 1 - industry_mean(delay(close, 21) / delay(close, 252) - 1, industry)",
   "application": "选股候选 · 方向假设：正向候选",
   "cautions": "行业分类迁移会引入前视偏差；行业自身趋势另作控制。",
   "cycle": "月频",

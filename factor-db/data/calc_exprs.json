@@ -61,7 +61,7 @@
   "ANALYST_UPDOWN_3M": "(n_up - n_down) / n_cover",
   "EST_DISPERSION": "stddev(eps_est) / max(abs(ts_mean(eps_est)), 1e-8)",
   "TARGET_RETURN": "ts_median(target_price, 20) / close - 1",
-  "INDUSTRY_MOM_12_1": "mom_12_1 - industry_mean(mom_12_1, industry)",
+  "INDUSTRY_MOM_12_1": "delay(close, 21) / delay(close, 252) - 1 - industry_mean(delay(close, 21) / delay(close, 252) - 1, industry)",
   "IVOL_60": "stddev(ols_resid(returns, factor_returns, 60), 60) * sqrt(252)",
   "DIV_STABILITY": "count(dividend, 3y) / 3",
   "FUND_HOLD_DELTA": "fund_hold_mv / free_float_cap - delay(fund_hold_mv / free_float_cap, report=1)",
