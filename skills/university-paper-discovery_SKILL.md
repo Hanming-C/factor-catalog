@@ -154,6 +154,7 @@ Produce a concise Chinese report with:
    - **不支持数学公式**：`$x$` 与 `$$...$$` 会被当作普通文本原样打印成 `\text{}` / `\frac{}`。公式必须写成纯文本/Unicode（如 `MOM(i,t) = P(i,t−21) / P(i,t−252) − 1`）；确实需要 LaTeX 时，只放进围栏代码块作为可复制文本。
    - **表格无颜色**：Markdown 表格不支持单元格填色。需要彩色 PDF（状态灯、分行高亮）时，自己生成 HTML（内联 `style="background:#..."`）再用同一套 Chrome headless 参数打印：`--headless=new --disable-gpu --no-pdf-header-footer --no-sandbox --print-to-pdf=<out.pdf> file://<in.html>`，不要试图在 Markdown 里上色。
    - **宽表会被压成竖排**：列多时中文会逐字换行。控制到 ≤8 列、缩短单元格文本，或另出一份窄栏打印版。
+   - **长表格会整表跳到下一页、上一页留大片空白**：模板对 `table` 用了 `page-break-inside: avoid`，表高超过当前页剩余空间就整体推走（一张 15 行的表能把 14 页的文档推成 14 页大半空白）。要跨页就改成 `table{page-break-inside:auto} thead{display:table-header-group} tr{page-break-inside:avoid}`（表头每页重复、行不拆），再配 `pre{white-space:pre-wrap}`。现成实现：`~/Desktop/quant_research/scripts/render_md_pdf.py`（同样走 Chrome headless、同样 CJK 字体栈，已内置这组 CSS 与更紧的表格字号），技术方案/报告类长文档优先用它，日报这种短文档继续用 `render_digest.py`。
    - **代码块不折行，长命令会被右边界截断**：超过版心的命令行会被切成半句（`intake_batch.py <entries.jsc`），看不出错、但别人照抄会失败。写命令时分两行：先 `cd ~/Desktop/agentmatrix-research`，再写相对路径；或在适当位置手动加 `\` 换行，把每行控制在 ~70 字符内。
    - **交付前逐页看一眼，不要只相信“渲染成功”**：`pip install pymupdf`，然后
      `python3 -c "import pymupdf;d=pymupdf.open('x.pdf');[d[i].get_pixmap(dpi=110).save(f'/tmp/p{i+1}.png') for i in range(len(d))]"`
