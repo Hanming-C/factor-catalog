@@ -1,0 +1,2881 @@
+{
+  "tool": "factor-ops 1.1.0",
+  "generated_at": "2026-12-17T15:15:26+08:00",
+  "upstream": {
+    "available": true,
+    "root": "/Users/hanmingcui/Desktop/factor-ops/upstream/agentmatrix-research",
+    "commit": "64c063a7479ca3ad29c08a1b097baff8a2a1cca2",
+    "locked": {
+      "repository": "https://github.com/AgentMatrixLab/agentmatrix-research",
+      "submodule_path": "upstream/agentmatrix-research",
+      "commit": "64c063a7479ca3ad29c08a1b097baff8a2a1cca2",
+      "pinned_at": "2026-12-17",
+      "license": "Apache-2.0",
+      "why_pinned": "编译器产物的正确性以这一版的 formula_compiler.py 与 operators.py 为准；升级版本必须重跑 tests/test_native.py 与 tools/native_sync.py，比对结果变化后才能改这个文件。",
+      "entrypoints": {
+        "compiler": "research_core/factor_lab/formula_compiler.py",
+        "operators": "research_core/factor_lab/operators.py",
+        "validator": "scripts/ci_factor_validate.py"
+      },
+      "validator_contract": {
+        "function": "validate_submission(sub_dir)",
+        "spec_keys_read": [
+          "factor_name",
+          "required_fields",
+          "library"
+        ],
+        "factor_module": "factor.py 暴露 compute(panel) -> Series",
+        "panel_columns": [
+          "date",
+          "code",
+          "open",
+          "high",
+          "low",
+          "close",
+          "volume",
+          "amount",
+          "float_shares",
+          "turnover_rate",
+          "returns",
+          "vwap",
+          "index_returns"
+        ],
+        "demo_shape": {
+          "periods": 320,
+          "codes": 8,
+          "seed": 42
+        },
+        "field_rule": "set(required_fields) 必须是 panel 列的子集；基本面/分析师列不在 demo 面板里"
+      },
+      "sync": [
+        "cd upstream/agentmatrix-research && git fetch --depth 1 origin main && git checkout <new-commit>",
+        "python3 -c \"import json,subprocess;d=json.load(open('upstream/LOCK.json'));d['commit']=subprocess.check_output(['git','-C','upstream/agentmatrix-research','rev-parse','HEAD'],text=True).strip();json.dump(d,open('upstream/LOCK.json','w'),ensure_ascii=False,indent=2)\"",
+        "python3 -m pytest tests/test_native.py -q && python3 tools/native_sync.py --out build/native_bundles"
+      ]
+    },
+    "operators": [
+      "CORR",
+      "COV",
+      "DECAY_LINEAR",
+      "DELTA",
+      "INDNEUTRALIZE",
+      "MAX",
+      "MEAN",
+      "MIN",
+      "RANK",
+      "SCALE",
+      "STD",
+      "SUM",
+      "TS_RANK",
+      "ABS",
+      "LOG",
+      "SIGN",
+      "REGBETA",
+      "SMA",
+      "WMA"
+    ],
+    "extension": {
+      "ZSCORE": false,
+      "WINSORIZE": false,
+      "TS_MEDIAN": false,
+      "TS_COUNT": false,
+      "MAX2": false,
+      "MIN2": false,
+      "GROUP_MEAN": false,
+      "GROUP_MEDIAN": false,
+      "GROUP_RANK": false,
+      "REGRESID": false,
+      "RESIDUAL_STD": false,
+      "MULTIRESID": false,
+      "VECTOR_STD": false,
+      "VECTOR_MEAN": false,
+      "VECMEDIAN25": false
+    }
+  },
+  "dictionary": "/Users/hanmingcui/Desktop/quant_research/site/factor-db/data/dictionary.csv",
+  "stage": "full",
+  "counts": {
+    "BLOCKED_UPSTREAM_OP": 10,
+    "NATIVE_VERIFIED": 17,
+    "NATIVE_MISMATCH": 1,
+    "NATIVE_DATA": 24,
+    "BLOCKED_EMPTY": 25,
+    "BLOCKED_MODEL": 7,
+    "BLOCKED_SYNTAX": 1,
+    "NATIVE_DEMO_WINDOW": 1,
+    "BLOCKED_WINDOW": 1
+  },
+  "with_formula": 62,
+  "native_compiled": 43,
+  "native_compiled_ratio": 0.6935,
+  "native_verified": 17,
+  "native_verified_ratio": 0.2742,
+  "operator_gaps": {
+    "GROUP_MEAN": [
+      "HM:INDUSTRY_MOM_12_1",
+      "HM:产能周期文本因子"
+    ],
+    "MAX2": [
+      "HM:SHADOW_RATIO_20",
+      "HM:TURNOVER_VOL_60"
+    ],
+    "MULTIRESID": [
+      "HM:IVOL_60"
+    ],
+    "REGRESID": [
+      "HM:IVOL_60_MKT"
+    ],
+    "TS_MEDIAN": [
+      "HM:TARGET_RETURN"
+    ],
+    "VECMEDIAN25": [
+      "HM:同行相对现金盈利 PR-CP"
+    ],
+    "VECTOR_STD": [
+      "HM:EST_DISPERSION"
+    ],
+    "ZSCORE": [
+      "HM:研报文本复合因子"
+    ]
+  },
+  "field_gaps": {},
+  "patch_ops": {},
+  "model_blocked": [
+    {
+      "factor_id": "HM:深度学习全频段融合因子",
+      "reason": "dl_predict 属于模型/映射类实现，不是算子库能补的：需要先确定模型与输入口径"
+    },
+    {
+      "factor_id": "HM:Score_v5 深度学习因子",
+      "reason": "dl_predict 属于模型/映射类实现，不是算子库能补的：需要先确定模型与输入口径"
+    },
+    {
+      "factor_id": "HM:GAN_GRU 因子",
+      "reason": "dl_predict 属于模型/映射类实现，不是算子库能补的：需要先确定模型与输入口径"
+    },
+    {
+      "factor_id": "HM:VolSDEFactor 符号波动率因子",
+      "reason": "sde_vol 属于模型/映射类实现，不是算子库能补的：需要先确定模型与输入口径"
+    },
+    {
+      "factor_id": "HM:宏观新闻跳跃风险因子",
+      "reason": "fama_macbeth 属于模型/映射类实现，不是算子库能补的：需要先确定模型与输入口径"
+    },
+    {
+      "factor_id": "HM:预期特质波动率 Expected IVOL",
+      "reason": "expected_component 属于模型/映射类实现，不是算子库能补的：需要先确定模型与输入口径"
+    },
+    {
+      "factor_id": "HM:债券信号股票因子",
+      "reason": "map_to_equity 属于模型/映射类实现，不是算子库能补的：需要先确定模型与输入口径"
+    }
+  ],
+  "depends_on_patch": 0,
+  "entries": [
+    {
+      "factor_id": "HM:IVOL_60_MKT",
+      "slug": "ivol_60_mkt",
+      "status": "BLOCKED_UPSTREAM_OP",
+      "expression": "stddev(ols_resid(returns, index_returns, 60), 60) * sqrt(252)",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [
+        "REGRESID"
+      ],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "目标端还没有 REGRESID（需要补算子）"
+    },
+    {
+      "factor_id": "HM:AMPLITUDE_20",
+      "slug": "amplitude_20",
+      "status": "NATIVE_VERIFIED",
+      "expression": "ts_mean((high - low) / delay(close, 1), 20)",
+      "native_formula": "MEAN(((HIGH - LOW) / ((CLOSE) - DELTA(CLOSE, 1))), 20)",
+      "required_fields": [
+        "close",
+        "high",
+        "low"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [
+        "delay(x,1) 展开为目标端的 (x - DELTA(x,1))"
+      ],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 2400,
+          "rows": 2560,
+          "coverage": 0.9375,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "passed",
+          "common_points": 2400,
+          "mask_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "worst_row": 20,
+          "mask_only": false,
+          "mask_rows": 0,
+          "reason": ""
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 2400 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.9375,
+            "non_null_count": 2400,
+            "rank_ic_mean": 0.019908,
+            "rank_ic_ir": 0.054587,
+            "long_short_mean": 0.019908,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "factor_id": "HM:MAXRET_20",
+      "slug": "maxret_20",
+      "status": "NATIVE_VERIFIED",
+      "expression": "ts_max(returns, 20)",
+      "native_formula": "MAX(RETURNS, 20)",
+      "required_fields": [
+        "returns"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 2400,
+          "rows": 2560,
+          "coverage": 0.9375,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "passed",
+          "common_points": 2400,
+          "mask_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "worst_row": 20,
+          "mask_only": false,
+          "mask_rows": 0,
+          "reason": ""
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 2400 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.9375,
+            "non_null_count": 2400,
+            "rank_ic_mean": -0.004061,
+            "rank_ic_ir": -0.011117,
+            "long_short_mean": -0.004061,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "factor_id": "HM:TURNOVER_CHANGE",
+      "slug": "turnover_change",
+      "status": "NATIVE_VERIFIED",
+      "expression": "ts_mean(turn, 20) / ts_mean(turn, 252) - 1",
+      "native_formula": "((MEAN(TURNOVER_RATE, 20) / MEAN(TURNOVER_RATE, 252)) - 1)",
+      "required_fields": [
+        "turnover_rate"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 552,
+          "rows": 2560,
+          "coverage": 0.215625,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "passed",
+          "common_points": 552,
+          "mask_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "worst_row": 251,
+          "mask_only": false,
+          "mask_rows": 0,
+          "reason": ""
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 552 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.2156,
+            "non_null_count": 552,
+            "rank_ic_mean": -0.021008,
+            "rank_ic_ir": -0.054346,
+            "long_short_mean": -0.021008,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "factor_id": "HM:VOL_20",
+      "slug": "vol_20",
+      "status": "NATIVE_VERIFIED",
+      "expression": "ts_std(returns, 20) * sqrt(252)",
+      "native_formula": "(STD(RETURNS, 20) * ((252) ^ 0.5))",
+      "required_fields": [
+        "returns"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [
+        "sqrt 降到目标端幂运算 (x ^ 0.5)：仅对非负输入等价，逐点比对为最终判据"
+      ],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 2400,
+          "rows": 2560,
+          "coverage": 0.9375,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "passed",
+          "common_points": 2400,
+          "mask_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "worst_row": 20,
+          "mask_only": false,
+          "mask_rows": 0,
+          "reason": ""
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 2400 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.9375,
+            "non_null_count": 2400,
+            "rank_ic_mean": 0.014413,
+            "rank_ic_ir": 0.038132,
+            "long_short_mean": 0.014413,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "factor_id": "HM:VOL_60",
+      "slug": "vol_60",
+      "status": "NATIVE_VERIFIED",
+      "expression": "ts_std(returns, 60) * sqrt(252)",
+      "native_formula": "(STD(RETURNS, 60) * ((252) ^ 0.5))",
+      "required_fields": [
+        "returns"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [
+        "sqrt 降到目标端幂运算 (x ^ 0.5)：仅对非负输入等价，逐点比对为最终判据"
+      ],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 2080,
+          "rows": 2560,
+          "coverage": 0.8125,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "passed",
+          "common_points": 2080,
+          "mask_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "worst_row": 60,
+          "mask_only": false,
+          "mask_rows": 0,
+          "reason": ""
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 2080 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.8125,
+            "non_null_count": 2080,
+            "rank_ic_mean": 0.013054,
+            "rank_ic_ir": 0.035409,
+            "long_short_mean": 0.013054,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "factor_id": "HM:TURNOVER_20",
+      "slug": "turnover_20",
+      "status": "NATIVE_VERIFIED",
+      "expression": "ts_mean(turn, 20)",
+      "native_formula": "MEAN(TURNOVER_RATE, 20)",
+      "required_fields": [
+        "turnover_rate"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 2408,
+          "rows": 2560,
+          "coverage": 0.940625,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "passed",
+          "common_points": 2408,
+          "mask_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "worst_row": 19,
+          "mask_only": false,
+          "mask_rows": 0,
+          "reason": ""
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 2408 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.9406,
+            "non_null_count": 2408,
+            "rank_ic_mean": -0.065476,
+            "rank_ic_ir": -0.166881,
+            "long_short_mean": -0.065476,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "factor_id": "HM:TURNOVER_VOL_60",
+      "slug": "turnover_vol_60",
+      "status": "BLOCKED_UPSTREAM_OP",
+      "expression": "ts_std(turn, 60) / max(ts_mean(turn, 60), 1e-8)",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [
+        "MAX2"
+      ],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "目标端还没有 MAX2（需要补算子）"
+    },
+    {
+      "factor_id": "HM:BETA_252",
+      "slug": "beta_252",
+      "status": "NATIVE_MISMATCH",
+      "expression": "ols_slope(returns, index_returns, 252)",
+      "native_formula": "REGBETA(RETURNS, INDEX_RETURNS, 252)",
+      "required_fields": [
+        "index_returns",
+        "returns"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 552,
+          "rows": 2560,
+          "coverage": 0.215625,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "mismatch_mask",
+          "common_points": 544,
+          "mask_mismatch": 8,
+          "max_abs_diff": 8.881784197001252e-16,
+          "max_rel_diff": 7.862825696677019e-16,
+          "worst_row": 901,
+          "mask_only": true,
+          "mask_rows": 8,
+          "reason": "数值一致但有效点位置不同（缺失处理口径不同）"
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 552 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.2156,
+            "non_null_count": 552,
+            "rank_ic_mean": 0.027661,
+            "rank_ic_ir": 0.069582,
+            "long_short_mean": 0.027661,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "mismatch"
+      }
+    },
+    {
+      "factor_id": "HM:SIZE_FLOAT",
+      "slug": "size_float",
+      "status": "NATIVE_VERIFIED",
+      "expression": "log(float_shares * close)",
+      "native_formula": "LOG((FLOAT_SHARES * CLOSE))",
+      "required_fields": [
+        "close",
+        "float_shares"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 2560,
+          "rows": 2560,
+          "coverage": 1.0,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "passed",
+          "common_points": 2560,
+          "mask_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "worst_row": 0,
+          "mask_only": false,
+          "mask_rows": 0,
+          "reason": ""
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 2560 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 1.0,
+            "non_null_count": 2560,
+            "rank_ic_mean": 0.057695,
+            "rank_ic_ir": 0.151409,
+            "long_short_mean": 0.057695,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "factor_id": "HM:MOM_12_1",
+      "slug": "mom_12_1",
+      "status": "NATIVE_VERIFIED",
+      "expression": "delay(close, 21) / delay(close, 252) - 1",
+      "native_formula": "((((CLOSE) - DELTA(CLOSE, 21)) / ((CLOSE) - DELTA(CLOSE, 252))) - 1)",
+      "required_fields": [
+        "close"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [
+        "delay(x,21) 展开为目标端的 (x - DELTA(x,21))",
+        "delay(x,252) 展开为目标端的 (x - DELTA(x,252))"
+      ],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 544,
+          "rows": 2560,
+          "coverage": 0.2125,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "passed",
+          "common_points": 544,
+          "mask_mismatch": 0,
+          "max_abs_diff": 4.440892098500626e-16,
+          "max_rel_diff": 4.2418554005892136e-16,
+          "worst_row": 2182,
+          "mask_only": false,
+          "mask_rows": 0,
+          "reason": ""
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 544 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.2125,
+            "non_null_count": 544,
+            "rank_ic_mean": 0.012793,
+            "rank_ic_ir": 0.032969,
+            "long_short_mean": 0.012793,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "factor_id": "HM:REV_3M",
+      "slug": "rev_3m",
+      "status": "NATIVE_VERIFIED",
+      "expression": "-(close / delay(close, 63) - 1)",
+      "native_formula": "(-((CLOSE / ((CLOSE) - DELTA(CLOSE, 63))) - 1))",
+      "required_fields": [
+        "close"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [
+        "delay(x,63) 展开为目标端的 (x - DELTA(x,63))"
+      ],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 2056,
+          "rows": 2560,
+          "coverage": 0.803125,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "passed",
+          "common_points": 2056,
+          "mask_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "worst_row": 63,
+          "mask_only": false,
+          "mask_rows": 0,
+          "reason": ""
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 2056 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.8031,
+            "non_null_count": 2056,
+            "rank_ic_mean": -0.049758,
+            "rank_ic_ir": -0.126854,
+            "long_short_mean": -0.049758,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "factor_id": "HM:AMIHUD_20",
+      "slug": "amihud_20",
+      "status": "NATIVE_VERIFIED",
+      "expression": "ts_mean(abs(returns) / amount, 20)",
+      "native_formula": "MEAN((ABS(RETURNS) / AMOUNT), 20)",
+      "required_fields": [
+        "amount",
+        "returns"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 2400,
+          "rows": 2560,
+          "coverage": 0.9375,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "passed",
+          "common_points": 2400,
+          "mask_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "worst_row": 20,
+          "mask_only": false,
+          "mask_rows": 0,
+          "reason": ""
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 2400 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.9375,
+            "non_null_count": 2400,
+            "rank_ic_mean": 0.035754,
+            "rank_ic_ir": 0.090861,
+            "long_short_mean": 0.035754,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "factor_id": "HM:INTRADAY_REV_20",
+      "slug": "intraday_rev_20",
+      "status": "NATIVE_VERIFIED",
+      "expression": "-ts_mean(close / open - 1, 20)",
+      "native_formula": "(-MEAN(((CLOSE / OPEN) - 1), 20))",
+      "required_fields": [
+        "close",
+        "open"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 2408,
+          "rows": 2560,
+          "coverage": 0.940625,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "passed",
+          "common_points": 2408,
+          "mask_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "worst_row": 19,
+          "mask_only": false,
+          "mask_rows": 0,
+          "reason": ""
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 2408 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.9406,
+            "non_null_count": 2408,
+            "rank_ic_mean": 0.03619,
+            "rank_ic_ir": 0.09447,
+            "long_short_mean": 0.03619,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "factor_id": "HM:NRET_20",
+      "slug": "nret_20",
+      "status": "NATIVE_VERIFIED",
+      "expression": "ts_mean(open / delay(close, 1) - 1, 20)",
+      "native_formula": "MEAN(((OPEN / ((CLOSE) - DELTA(CLOSE, 1))) - 1), 20)",
+      "required_fields": [
+        "close",
+        "open"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [
+        "delay(x,1) 展开为目标端的 (x - DELTA(x,1))"
+      ],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 2400,
+          "rows": 2560,
+          "coverage": 0.9375,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "passed",
+          "common_points": 2400,
+          "mask_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "worst_row": 20,
+          "mask_only": false,
+          "mask_rows": 0,
+          "reason": ""
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 2400 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.9375,
+            "non_null_count": 2400,
+            "rank_ic_mean": 0.006291,
+            "rank_ic_ir": 0.017242,
+            "long_short_mean": 0.006291,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "factor_id": "HM:REV_1M",
+      "slug": "rev_1m",
+      "status": "NATIVE_VERIFIED",
+      "expression": "-(close / delay(close, 21) - 1)",
+      "native_formula": "(-((CLOSE / ((CLOSE) - DELTA(CLOSE, 21))) - 1))",
+      "required_fields": [
+        "close"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [
+        "delay(x,21) 展开为目标端的 (x - DELTA(x,21))"
+      ],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 2392,
+          "rows": 2560,
+          "coverage": 0.934375,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "passed",
+          "common_points": 2392,
+          "mask_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "worst_row": 21,
+          "mask_only": false,
+          "mask_rows": 0,
+          "reason": ""
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 2392 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.9344,
+            "non_null_count": 2392,
+            "rank_ic_mean": 0.002956,
+            "rank_ic_ir": 0.008368,
+            "long_short_mean": 0.002956,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "factor_id": "HM:SHADOW_RATIO_20",
+      "slug": "shadow_ratio_20",
+      "status": "BLOCKED_UPSTREAM_OP",
+      "expression": "ts_mean((close - low) / max(high - low, 1e-8), 20)",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [
+        "MAX2"
+      ],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "目标端还没有 MAX2（需要补算子）"
+    },
+    {
+      "factor_id": "HM:KPLUS_20",
+      "slug": "kplus_20",
+      "status": "NATIVE_VERIFIED",
+      "expression": "ts_mean((2 * close - high - low) / delay(close, 1) - (open / delay(close, 1) - 1), 20)",
+      "native_formula": "MEAN((((((2 * CLOSE) - HIGH) - LOW) / ((CLOSE) - DELTA(CLOSE, 1))) - ((OPEN / ((CLOSE) - DELTA(CLOSE, 1))) - 1)), 20)",
+      "required_fields": [
+        "close",
+        "high",
+        "low",
+        "open"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [
+        "delay(x,1) 展开为目标端的 (x - DELTA(x,1))",
+        "delay(x,1) 展开为目标端的 (x - DELTA(x,1))"
+      ],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 2400,
+          "rows": 2560,
+          "coverage": 0.9375,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "passed",
+          "common_points": 2400,
+          "mask_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "worst_row": 20,
+          "mask_only": false,
+          "mask_rows": 0,
+          "reason": ""
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 2400 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.9375,
+            "non_null_count": 2400,
+            "rank_ic_mean": -0.018235,
+            "rank_ic_ir": -0.052105,
+            "long_short_mean": -0.018235,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "factor_id": "HM:MOM_6_1",
+      "slug": "mom_6_1",
+      "status": "NATIVE_VERIFIED",
+      "expression": "delay(close, 21) / delay(close, 126) - 1",
+      "native_formula": "((((CLOSE) - DELTA(CLOSE, 21)) / ((CLOSE) - DELTA(CLOSE, 126))) - 1)",
+      "required_fields": [
+        "close"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [
+        "delay(x,21) 展开为目标端的 (x - DELTA(x,21))",
+        "delay(x,126) 展开为目标端的 (x - DELTA(x,126))"
+      ],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 1552,
+          "rows": 2560,
+          "coverage": 0.60625,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "passed",
+          "common_points": 1552,
+          "mask_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "worst_row": 126,
+          "mask_only": false,
+          "mask_rows": 0,
+          "reason": ""
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 1552 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.6062,
+            "non_null_count": 1552,
+            "rank_ic_mean": 0.020232,
+            "rank_ic_ir": 0.05208,
+            "long_short_mean": 0.020232,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "factor_id": "HM:PLUS_20",
+      "slug": "plus_20",
+      "status": "NATIVE_VERIFIED",
+      "expression": "ts_mean((2 * close - high - low) / delay(close, 1), 20)",
+      "native_formula": "MEAN(((((2 * CLOSE) - HIGH) - LOW) / ((CLOSE) - DELTA(CLOSE, 1))), 20)",
+      "required_fields": [
+        "close",
+        "high",
+        "low"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [
+        "delay(x,1) 展开为目标端的 (x - DELTA(x,1))"
+      ],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 2400,
+          "rows": 2560,
+          "coverage": 0.9375,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "passed",
+          "common_points": 2400,
+          "mask_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "worst_row": 20,
+          "mask_only": false,
+          "mask_rows": 0,
+          "reason": ""
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 2400 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.9375,
+            "non_null_count": 2400,
+            "rank_ic_mean": -0.025323,
+            "rank_ic_ir": -0.068478,
+            "long_short_mean": -0.025323,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "factor_id": "HM:综合量价因子（16个高频量价合成）",
+      "slug": "factor_16",
+      "status": "NATIVE_DATA",
+      "expression": "sum(k=1..16, w_k * f_k)   # f_k 为 16 个高频量价因子，w_k 等权或样本内优化",
+      "native_formula": "((((((((((((((((W_1 * F_1) + (W_2 * F_2)) + (W_3 * F_3)) + (W_4 * F_4)) + (W_5 * F_5)) + (W_6 * F_6)) + (W_7 * F_7)) + (W_8 * F_8)) + (W_9 * F_9)) + (W_10 * F_10)) + (W_11 * F_11)) + (W_12 * F_12)) + (W_13 * F_13)) + (W_14 * F_14)) + (W_15 * F_15)) + (W_16 * F_16))",
+      "required_fields": [
+        "f_1",
+        "f_10",
+        "f_11",
+        "f_12",
+        "f_13",
+        "f_14",
+        "f_15",
+        "f_16",
+        "f_2",
+        "f_3",
+        "f_4",
+        "f_5",
+        "f_6",
+        "f_7",
+        "f_8",
+        "f_9",
+        "w_1",
+        "w_10",
+        "w_11",
+        "w_12",
+        "w_13",
+        "w_14",
+        "w_15",
+        "w_16",
+        "w_2",
+        "w_3",
+        "w_4",
+        "w_5",
+        "w_6",
+        "w_7",
+        "w_8",
+        "w_9"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "f_1",
+            "f_10",
+            "f_11",
+            "f_12",
+            "f_13",
+            "f_14",
+            "f_15",
+            "f_16",
+            "f_2",
+            "f_3",
+            "f_4",
+            "f_5",
+            "f_6",
+            "f_7",
+            "f_8",
+            "f_9",
+            "w_1",
+            "w_10",
+            "w_11",
+            "w_12",
+            "w_13",
+            "w_14",
+            "w_15",
+            "w_16",
+            "w_2",
+            "w_3",
+            "w_4",
+            "w_5",
+            "w_6",
+            "w_7",
+            "w_8",
+            "w_9"
+          ],
+          "reason": "目标 demo 面板没有这些列：f_1, f_10, f_11, f_12, f_13, f_14, f_15, f_16, f_2, f_3, f_4, f_5, f_6, f_7, f_8, f_9, w_1, w_10, w_11, w_12, w_13, w_14, w_15, w_16, w_2, w_3, w_4, w_5, w_6, w_7, w_8, w_9"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：f_1, f_10, f_11, f_12, f_13, f_14, f_15, f_16, f_2, f_3, f_4, f_5, f_6, f_7, f_8, f_9, w_1, w_10, w_11, w_12, w_13, w_14, w_15, w_16, w_2, w_3, w_4, w_5, w_6, w_7, w_8, w_9"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:固定日历增强成长因子 Growth_Cal_LHN",
+      "slug": "growth_cal_lhn",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:交易行为合成因子（开源金工）",
+      "slug": "factor_b86c02f4",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:可解释ML因子（XGBoost+SHAP 分解，A股）",
+      "slug": "ml_xgboost_shap_a",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:产能周期文本因子",
+      "slug": "factor_498ea4da",
+      "status": "BLOCKED_UPSTREAM_OP",
+      "expression": "industry_mean(llm_tag(report_text, \"capacity_cycle\"), industry)",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [
+        "GROUP_MEAN"
+      ],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "目标端还没有 GROUP_MEAN（需要补算子）"
+    },
+    {
+      "factor_id": "HM:研报文本复合因子",
+      "slug": "factor_30466e19",
+      "status": "BLOCKED_UPSTREAM_OP",
+      "expression": "zscore(industry_mean(llm_tag(report_text, \"capacity_cycle\"), industry)) + zscore(industry_mean(llm_tag(report_text, \"demand_structure\"), industry))",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [
+        "ZSCORE"
+      ],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "目标端还没有 ZSCORE（需要补算子）"
+    },
+    {
+      "factor_id": "HM:深度学习全频段融合因子",
+      "slug": "factor_38ce8b45",
+      "status": "BLOCKED_MODEL",
+      "expression": "dl_predict(model=GRU_GAN_Transformer, features=[hf_bar, lf_daily])  # 月度/周度频率输出",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "dl_predict 属于模型/映射类实现，不是算子库能补的：需要先确定模型与输入口径"
+    },
+    {
+      "factor_id": "HM:Score_v5 深度学习因子",
+      "slug": "score_v5",
+      "status": "BLOCKED_MODEL",
+      "expression": "dl_predict(model=score_v5, features=[price_volume, fundamental])  # 模型未公开",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "dl_predict 属于模型/映射类实现，不是算子库能补的：需要先确定模型与输入口径"
+    },
+    {
+      "factor_id": "HM:GAN_GRU 因子",
+      "slug": "gan_gru",
+      "status": "BLOCKED_MODEL",
+      "expression": "dl_predict(model=GAN_GRU, features=[price_volume])",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "dl_predict 属于模型/映射类实现，不是算子库能补的：需要先确定模型与输入口径"
+    },
+    {
+      "factor_id": "HM:结构化情绪因子（特征解释 vs 残差）",
+      "slug": "vs",
+      "status": "BLOCKED_SYNTAX",
+      "expression": "resid(sentiment ~ 415 个公司特征)  # sentiment 的解释部分与残差部分分别输出",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "E_SYNTAX: invalid syntax. Perhaps you forgot a comma?"
+    },
+    {
+      "factor_id": "HM:VolSDEFactor 符号波动率因子",
+      "slug": "volsdefactor",
+      "status": "BLOCKED_MODEL",
+      "expression": "sde_vol(symbolic_regression(X), ou_params)  # 公式由符号回归搜索得到",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "sde_vol 属于模型/映射类实现，不是算子库能补的：需要先确定模型与输入口径"
+    },
+    {
+      "factor_id": "HM:宏观新闻跳跃风险因子",
+      "slug": "factor_816c284a",
+      "status": "BLOCKED_MODEL",
+      "expression": "fama_macbeth(rebalance=annual, signals=jump_features(news_macro_classified))",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "fama_macbeth 属于模型/映射类实现，不是算子库能补的：需要先确定模型与输入口径"
+    },
+    {
+      "factor_id": "HM:同行相对现金盈利 PR-CP",
+      "slug": "pr_cp",
+      "status": "BLOCKED_UPSTREAM_OP",
+      "expression": "(cfo_ttm + rd_ttm) / ta - industry_median((cfo_ttm + rd_ttm) / ta, peers=25)",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [
+        "VECMEDIAN25"
+      ],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "目标端还没有 VECMEDIAN25（需要补算子）"
+    },
+    {
+      "factor_id": "HM:预期特质波动率 Expected IVOL",
+      "slug": "expected_ivol",
+      "status": "BLOCKED_MODEL",
+      "expression": "expected_component(ivol)  # 把 ivol 拆成 predict(ivol_{t+1} ~ X_t) 与暂时分量",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "expected_component 属于模型/映射类实现，不是算子库能补的：需要先确定模型与输入口径"
+    },
+    {
+      "factor_id": "HM:债券信号股票因子",
+      "slug": "factor_85bc1a56",
+      "status": "BLOCKED_MODEL",
+      "expression": "map_to_equity(pca(bond_features_26))  # 26 个债券特征的共同变动映射到发行人股票",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "map_to_equity 属于模型/映射类实现，不是算子库能补的：需要先确定模型与输入口径"
+    },
+    {
+      "factor_id": "HM:长期动量 MOM_24_1",
+      "slug": "mom_24_1",
+      "status": "NATIVE_DEMO_WINDOW",
+      "expression": "delay(close, 21) / delay(close, 504) - 1",
+      "native_formula": "((((CLOSE) - DELTA(CLOSE, 21)) / ((CLOSE) - DELTA(CLOSE, 504))) - 1)",
+      "required_fields": [
+        "close"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [
+        "delay(x,21) 展开为目标端的 (x - DELTA(x,21))",
+        "delay(x,504) 展开为目标端的 (x - DELTA(x,504))"
+      ],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "failed",
+          "non_null": 0,
+          "rows": 2560,
+          "coverage": 0.0,
+          "reason": "全部缺失：窗口/字段口径需要复核"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_window",
+          "mask_mismatch": 0,
+          "reason": "窗口超过目标 demo 面板长度（320 个交易日），面板上取不到有效点"
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "failed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "failed",
+              "description": "已生成 0 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.0,
+            "non_null_count": 0,
+            "rank_ic_mean": 0.0,
+            "rank_ic_ir": 0.0,
+            "long_short_mean": 0.0,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "blocked_window"
+      }
+    },
+    {
+      "factor_id": "HM:总量净股票发行 NSI",
+      "slug": "nsi",
+      "status": "NATIVE_DATA",
+      "expression": "ts_sum(net_issuance, 252) / cap  # 全市场口径，时间序列信号",
+      "native_formula": "(SUM(NET_ISSUANCE, 252) / CAP)",
+      "required_fields": [
+        "cap",
+        "net_issuance"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "cap",
+            "net_issuance"
+          ],
+          "reason": "目标 demo 面板没有这些列：cap, net_issuance"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：cap, net_issuance"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:Kronos 时序模型直接预测因子",
+      "slug": "kronos",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:Kronos 向量回归因子",
+      "slug": "kronos",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:ViT 视觉模型 K线因子",
+      "slug": "vit_k",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:行业12个月动量因子",
+      "slug": "factor_12",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:行业低自由流通换手因子",
+      "slug": "factor_6c9d23e7",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:行业ROE同比改善因子",
+      "slug": "roe",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:行业分析师预期3个月修正因子",
+      "slug": "factor_3",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:Amihud 非流动性因子（A股十分组）",
+      "slug": "amihud_a",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:换手率流动性因子（A股十分组）",
+      "slug": "a",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:流动性复合得分因子",
+      "slug": "factor_594a3642",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:投资者因子 SophMinusOther（机构持仓）",
+      "slug": "sophminusother",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:Auto-Alpha 自动因子库（框架型）",
+      "slug": "auto_alpha",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:AlphaRLM 文献驱动符号因子",
+      "slug": "alpharlm",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:60特征 ML 随机折扣因子（SDF）",
+      "slug": "factor_60_ml_sdf",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:盈利-现金流-应计分解因子（A股）",
+      "slug": "a",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:非经常性损益 NRGLs 因子",
+      "slug": "nrgls",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:SVR 多周期趋势因子（A股）",
+      "slug": "svr_a",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:成长板 ML 收益预测因子",
+      "slug": "ml",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:成长板特质波动率因子",
+      "slug": "factor_7ab7fa8d",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:异常分析师覆盖度因子（A股）",
+      "slug": "a",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:显著性变化因子（A股）",
+      "slug": "a",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:滚动日历增强成长因子 Growth_Cal_Roll",
+      "slug": "growth_cal_roll",
+      "status": "BLOCKED_EMPTY",
+      "expression": "",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "没有计算表达式"
+    },
+    {
+      "factor_id": "HM:BP",
+      "slug": "bp",
+      "status": "NATIVE_DATA",
+      "expression": "equity / cap",
+      "native_formula": "(EQUITY / CAP)",
+      "required_fields": [
+        "cap",
+        "equity"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "cap",
+            "equity"
+          ],
+          "reason": "目标 demo 面板没有这些列：cap, equity"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：cap, equity"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:EP_TTM",
+      "slug": "ep_ttm",
+      "status": "NATIVE_DATA",
+      "expression": "np_ttm / cap",
+      "native_formula": "(NP_TTM / CAP)",
+      "required_fields": [
+        "cap",
+        "np_ttm"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "cap",
+            "np_ttm"
+          ],
+          "reason": "目标 demo 面板没有这些列：cap, np_ttm"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：cap, np_ttm"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:SP_TTM",
+      "slug": "sp_ttm",
+      "status": "NATIVE_DATA",
+      "expression": "rev_ttm / cap",
+      "native_formula": "(REV_TTM / CAP)",
+      "required_fields": [
+        "cap",
+        "rev_ttm"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "cap",
+            "rev_ttm"
+          ],
+          "reason": "目标 demo 面板没有这些列：cap, rev_ttm"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：cap, rev_ttm"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:CFP_TTM",
+      "slug": "cfp_ttm",
+      "status": "NATIVE_DATA",
+      "expression": "cfo_ttm / cap",
+      "native_formula": "(CFO_TTM / CAP)",
+      "required_fields": [
+        "cap",
+        "cfo_ttm"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "cap",
+            "cfo_ttm"
+          ],
+          "reason": "目标 demo 面板没有这些列：cap, cfo_ttm"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：cap, cfo_ttm"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:DIVYIELD",
+      "slug": "divyield",
+      "status": "NATIVE_DATA",
+      "expression": "dividend_12m / cap",
+      "native_formula": "(DIVIDEND_12M / CAP)",
+      "required_fields": [
+        "cap",
+        "dividend_12m"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "cap",
+            "dividend_12m"
+          ],
+          "reason": "目标 demo 面板没有这些列：cap, dividend_12m"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：cap, dividend_12m"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:ROE_TTM",
+      "slug": "roe_ttm",
+      "status": "NATIVE_DATA",
+      "expression": "np_ttm / avg(equity, 2)",
+      "native_formula": "(NP_TTM / ((EQUITY + EQUITY_PERIOD_START) / 2))",
+      "required_fields": [
+        "equity",
+        "equity_period_start",
+        "np_ttm"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "equity",
+            "equity_period_start",
+            "np_ttm"
+          ],
+          "reason": "目标 demo 面板没有这些列：equity, equity_period_start, np_ttm"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：equity, equity_period_start, np_ttm"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:ROA_TTM",
+      "slug": "roa_ttm",
+      "status": "NATIVE_DATA",
+      "expression": "np_ttm / avg(ta, 2)",
+      "native_formula": "(NP_TTM / ((TA + TA_PERIOD_START) / 2))",
+      "required_fields": [
+        "np_ttm",
+        "ta",
+        "ta_period_start"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "np_ttm",
+            "ta",
+            "ta_period_start"
+          ],
+          "reason": "目标 demo 面板没有这些列：np_ttm, ta, ta_period_start"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：np_ttm, ta, ta_period_start"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:GPOA",
+      "slug": "gpoa",
+      "status": "NATIVE_DATA",
+      "expression": "(rev_ttm - cogs_ttm) / avg(ta, 2)",
+      "native_formula": "((REV_TTM - COGS_TTM) / ((TA + TA_PERIOD_START) / 2))",
+      "required_fields": [
+        "cogs_ttm",
+        "rev_ttm",
+        "ta",
+        "ta_period_start"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "cogs_ttm",
+            "rev_ttm",
+            "ta",
+            "ta_period_start"
+          ],
+          "reason": "目标 demo 面板没有这些列：cogs_ttm, rev_ttm, ta, ta_period_start"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：cogs_ttm, rev_ttm, ta, ta_period_start"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:CFO_NI",
+      "slug": "cfo_ni",
+      "status": "NATIVE_DATA",
+      "expression": "cfo_ttm / np_ttm",
+      "native_formula": "(CFO_TTM / NP_TTM)",
+      "required_fields": [
+        "cfo_ttm",
+        "np_ttm"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "cfo_ttm",
+            "np_ttm"
+          ],
+          "reason": "目标 demo 面板没有这些列：cfo_ttm, np_ttm"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：cfo_ttm, np_ttm"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:ACCRUALS",
+      "slug": "accruals",
+      "status": "NATIVE_DATA",
+      "expression": "(np_ttm - cfo_ttm) / avg(ta, 2)",
+      "native_formula": "((NP_TTM - CFO_TTM) / ((TA + TA_PERIOD_START) / 2))",
+      "required_fields": [
+        "cfo_ttm",
+        "np_ttm",
+        "ta",
+        "ta_period_start"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "cfo_ttm",
+            "np_ttm",
+            "ta",
+            "ta_period_start"
+          ],
+          "reason": "目标 demo 面板没有这些列：cfo_ttm, np_ttm, ta, ta_period_start"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：cfo_ttm, np_ttm, ta, ta_period_start"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:LEV",
+      "slug": "lev",
+      "status": "NATIVE_DATA",
+      "expression": "total_liab / ta",
+      "native_formula": "(TOTAL_LIAB / TA)",
+      "required_fields": [
+        "ta",
+        "total_liab"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "ta",
+            "total_liab"
+          ],
+          "reason": "目标 demo 面板没有这些列：ta, total_liab"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：ta, total_liab"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:REV_YOY",
+      "slug": "rev_yoy",
+      "status": "NATIVE_DATA",
+      "expression": "rev_q / delay(rev_q, 4) - 1",
+      "native_formula": "((REV_Q / REV_Q_REPORT_LAG4) - 1)",
+      "required_fields": [
+        "rev_q",
+        "rev_q_report_lag4"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "rev_q",
+            "rev_q_report_lag4"
+          ],
+          "reason": "目标 demo 面板没有这些列：rev_q, rev_q_report_lag4"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：rev_q, rev_q_report_lag4"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:NP_YOY",
+      "slug": "np_yoy",
+      "status": "NATIVE_DATA",
+      "expression": "np_q / delay(np_q, 4) - 1",
+      "native_formula": "((NP_Q / NP_Q_REPORT_LAG4) - 1)",
+      "required_fields": [
+        "np_q",
+        "np_q_report_lag4"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "np_q",
+            "np_q_report_lag4"
+          ],
+          "reason": "目标 demo 面板没有这些列：np_q, np_q_report_lag4"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：np_q, np_q_report_lag4"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:ROE_DELTA_YOY",
+      "slug": "roe_delta_yoy",
+      "status": "NATIVE_DATA",
+      "expression": "roe_q - delay(roe_q, 4)",
+      "native_formula": "(ROE_Q - ROE_Q_REPORT_LAG4)",
+      "required_fields": [
+        "roe_q",
+        "roe_q_report_lag4"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "roe_q",
+            "roe_q_report_lag4"
+          ],
+          "reason": "目标 demo 面板没有这些列：roe_q, roe_q_report_lag4"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：roe_q, roe_q_report_lag4"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:GROSSPROFIT_YOY",
+      "slug": "grossprofit_yoy",
+      "status": "NATIVE_DATA",
+      "expression": "gp_q / delay(gp_q, 4) - 1",
+      "native_formula": "((GP_Q / GP_Q_REPORT_LAG4) - 1)",
+      "required_fields": [
+        "gp_q",
+        "gp_q_report_lag4"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "gp_q",
+            "gp_q_report_lag4"
+          ],
+          "reason": "目标 demo 面板没有这些列：gp_q, gp_q_report_lag4"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：gp_q, gp_q_report_lag4"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:NP_ACCEL",
+      "slug": "np_accel",
+      "status": "NATIVE_DATA",
+      "expression": "np_yoy - delay(np_yoy, 1)",
+      "native_formula": "(NP_YOY - NP_YOY_REPORT_LAG1)",
+      "required_fields": [
+        "np_yoy",
+        "np_yoy_report_lag1"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "np_yoy",
+            "np_yoy_report_lag1"
+          ],
+          "reason": "目标 demo 面板没有这些列：np_yoy, np_yoy_report_lag1"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：np_yoy, np_yoy_report_lag1"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:SUE",
+      "slug": "sue",
+      "status": "BLOCKED_WINDOW",
+      "expression": "(np_q - consensus_np_q) / stddev(surprise, n)",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "窗口/次幂参数未绑定到具体数值：n"
+    },
+    {
+      "factor_id": "HM:EPS_REV_3M",
+      "slug": "eps_rev_3m",
+      "status": "NATIVE_DATA",
+      "expression": "eps_fy1 / delay(eps_fy1, 90) - 1",
+      "native_formula": "((EPS_FY1 / ((EPS_FY1) - DELTA(EPS_FY1, 90))) - 1)",
+      "required_fields": [
+        "eps_fy1"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [
+        "delay(x,90) 展开为目标端的 (x - DELTA(x,90))"
+      ],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "eps_fy1"
+          ],
+          "reason": "目标 demo 面板没有这些列：eps_fy1"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：eps_fy1"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:ANALYST_UPDOWN_3M",
+      "slug": "analyst_updown_3m",
+      "status": "NATIVE_DATA",
+      "expression": "(n_up - n_down) / n_cover",
+      "native_formula": "((N_UP - N_DOWN) / N_COVER)",
+      "required_fields": [
+        "n_cover",
+        "n_down",
+        "n_up"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "n_cover",
+            "n_down",
+            "n_up"
+          ],
+          "reason": "目标 demo 面板没有这些列：n_cover, n_down, n_up"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：n_cover, n_down, n_up"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:EST_DISPERSION",
+      "slug": "est_dispersion",
+      "status": "BLOCKED_UPSTREAM_OP",
+      "expression": "stddev(eps_est) / max(abs(ts_mean(eps_est)), 1e-8)",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [
+        "VECTOR_STD"
+      ],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "目标端还没有 VECTOR_STD（需要补算子）"
+    },
+    {
+      "factor_id": "HM:TARGET_RETURN",
+      "slug": "target_return",
+      "status": "BLOCKED_UPSTREAM_OP",
+      "expression": "ts_median(target_price, 20) / close - 1",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [
+        "TS_MEDIAN"
+      ],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "目标端还没有 TS_MEDIAN（需要补算子）"
+    },
+    {
+      "factor_id": "HM:INDUSTRY_MOM_12_1",
+      "slug": "industry_mom_12_1",
+      "status": "BLOCKED_UPSTREAM_OP",
+      "expression": "delay(close, 21) / delay(close, 252) - 1 - industry_mean(delay(close, 21) / delay(close, 252) - 1, industry)",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [
+        "GROUP_MEAN"
+      ],
+      "requires_patch": [],
+      "notes": [
+        "delay(x,21) 展开为目标端的 (x - DELTA(x,21))",
+        "delay(x,252) 展开为目标端的 (x - DELTA(x,252))"
+      ],
+      "reason": "目标端还没有 GROUP_MEAN（需要补算子）"
+    },
+    {
+      "factor_id": "HM:IVOL_60",
+      "slug": "ivol_60",
+      "status": "BLOCKED_UPSTREAM_OP",
+      "expression": "stddev(ols_resid(returns, factor_returns, 60), 60) * sqrt(252)",
+      "native_formula": null,
+      "required_fields": [],
+      "missing": [
+        "MULTIRESID"
+      ],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "目标端还没有 MULTIRESID（需要补算子）"
+    },
+    {
+      "factor_id": "HM:DIV_STABILITY",
+      "slug": "div_stability",
+      "status": "NATIVE_DATA",
+      "expression": "count(dividend, 3y) / 3",
+      "native_formula": "(((DIVIDEND_EVENTS_Y0 + DIVIDEND_EVENTS_Y1) + DIVIDEND_EVENTS_Y2) / 3)",
+      "required_fields": [
+        "dividend_events_y0",
+        "dividend_events_y1",
+        "dividend_events_y2"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "dividend_events_y0",
+            "dividend_events_y1",
+            "dividend_events_y2"
+          ],
+          "reason": "目标 demo 面板没有这些列：dividend_events_y0, dividend_events_y1, dividend_events_y2"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：dividend_events_y0, dividend_events_y1, dividend_events_y2"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:FUND_HOLD_DELTA",
+      "slug": "fund_hold_delta",
+      "status": "NATIVE_DATA",
+      "expression": "fund_hold_mv / free_float_cap - delay(fund_hold_mv / free_float_cap, report=1)",
+      "native_formula": "((FUND_HOLD_MV / FREE_FLOAT_CAP) - (FUND_HOLD_MV_REPORT_LAG1 / FREE_FLOAT_CAP_REPORT_LAG1))",
+      "required_fields": [
+        "free_float_cap",
+        "free_float_cap_report_lag1",
+        "fund_hold_mv",
+        "fund_hold_mv_report_lag1"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "free_float_cap",
+            "free_float_cap_report_lag1",
+            "fund_hold_mv",
+            "fund_hold_mv_report_lag1"
+          ],
+          "reason": "目标 demo 面板没有这些列：free_float_cap, free_float_cap_report_lag1, fund_hold_mv, fund_hold_mv_report_lag1"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：free_float_cap, free_float_cap_report_lag1, fund_hold_mv, fund_hold_mv_report_lag1"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:PLEDGE_RATIO",
+      "slug": "pledge_ratio",
+      "status": "NATIVE_DATA",
+      "expression": "pledged_shares / held_shares  # 另有 质押股数/总股本 口径",
+      "native_formula": "(PLEDGED_SHARES / HELD_SHARES)",
+      "required_fields": [
+        "held_shares",
+        "pledged_shares"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "held_shares",
+            "pledged_shares"
+          ],
+          "reason": "目标 demo 面板没有这些列：held_shares, pledged_shares"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：held_shares, pledged_shares"
+        },
+        "status": "blocked_data"
+      }
+    },
+    {
+      "factor_id": "HM:PEAD_21",
+      "slug": "pead_21",
+      "status": "NATIVE_VERIFIED",
+      "expression": "ts_sum(returns - index_returns, 21)  # 从公告后第 1 个可交易日开始累计",
+      "native_formula": "SUM((RETURNS - INDEX_RETURNS), 21)",
+      "required_fields": [
+        "index_returns",
+        "returns"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "passed",
+          "non_null": 2392,
+          "rows": 2560,
+          "coverage": 0.934375,
+          "reason": ""
+        },
+        "parity": {
+          "check": "parity",
+          "status": "passed",
+          "common_points": 2392,
+          "mask_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "worst_row": 21,
+          "mask_only": false,
+          "mask_rows": 0,
+          "reason": ""
+        },
+        "upstream_validator": {
+          "check": "upstream_validator",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "field_mapping_match",
+              "status": "passed",
+              "description": "计算输入字段覆盖规格要求。"
+            },
+            {
+              "name": "sample_point_reconciliation",
+              "status": "passed",
+              "description": "已生成 2392 个有效样本点位。"
+            },
+            {
+              "name": "evaluation_consistency",
+              "status": "passed",
+              "description": "已生成覆盖 320 期截面的基础评估指标。"
+            }
+          ],
+          "evaluation": {
+            "coverage_ratio": 0.9344,
+            "non_null_count": 2392,
+            "rank_ic_mean": -0.002717,
+            "rank_ic_ir": -0.00762,
+            "long_short_mean": -0.002717,
+            "cross_section_count": 320
+          },
+          "reason": ""
+        },
+        "status": "passed"
+      }
+    },
+    {
+      "factor_id": "HM:SHARECOUNT_CHANGE",
+      "slug": "sharecount_change",
+      "status": "NATIVE_DATA",
+      "expression": "holders / delay(holders, report=1) - 1",
+      "native_formula": "((HOLDERS / HOLDERS_REPORT_LAG1) - 1)",
+      "required_fields": [
+        "holders",
+        "holders_report_lag1"
+      ],
+      "missing": [],
+      "requires_patch": [],
+      "notes": [],
+      "reason": "",
+      "verification": {
+        "compute": {
+          "check": "compute",
+          "status": "blocked_data",
+          "missing": [
+            "holders",
+            "holders_report_lag1"
+          ],
+          "reason": "目标 demo 面板没有这些列：holders, holders_report_lag1"
+        },
+        "parity": {
+          "check": "parity",
+          "status": "blocked_data",
+          "reason": "目标 demo 面板没有这些列：holders, holders_report_lag1"
+        },
+        "status": "blocked_data"
+      }
+    }
+  ]
+}
