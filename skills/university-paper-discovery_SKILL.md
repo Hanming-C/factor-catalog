@@ -1,7 +1,7 @@
 ---
 name: university-paper-discovery
 description: "Use when searching university papers on equity factors."
-version: 1.0.0
+version: 1.1.0
 author: Hermes Agent
 license: MIT
 metadata:
@@ -74,7 +74,20 @@ For an active sweep, search at least one primary route and one independent disco
 
 **A recurring weekly sweep must cover five source classes, not just arXiv/SSRN** — this is the routine retrieval list, not an optional extra:
 ① arXiv（按提交日期拉当日/本周**全量**列表，不要只靠关键词命中）；② SSRN 及其聚合页（ml-quant 等）；③ **NBER working papers** 与 **RePEc/IDEAS**；④ 期刊与会议论文集（JF/JFE/RFS/Management Science/Journal of Econometrics + China-focused 期刊，ACM/IEEE/Atlantis 等会议）；⑤ 中文公开源（新浪财经研报页、慧博、金谷讯、微信公号转载、中文作者主页）。
-- **判“无合格新增”之前先自查来源覆盖**：只扫 arXiv/SSRN 得出的“本周无合格文章”几乎必然是覆盖缺口——每周都有合格文章，差别只在质量与来源；落笔“无新增”前逐类确认已查，并在覆盖说明里逐类登记。
+- 判无新增前自查来源覆盖：原五类、跨学科、Crossref 分别登记。区分空结果、未查与失败，允许零新增。
+
+### 3A. 增量扫描与历史补扫
+
+- 每期先做增量扫描，再做历史补扫。保留原定覆盖，新增检索预算试行历史 70%、增量 30%，按去重后贡献调整。单次指定范围不自行扩大。
+- 历史不限起始年份。查本地文献库、字典和上期同类日报，按家族和年份每期至少尝试一个未完成批次，优先多因子合集。日报写明本批范围、已查至、缺口和下次起点。失败处留待重试，不推进对应进度；历史补录不算新发表。
+- 跨学科检索：每期将计算机、AI、统计、数学、金融工程、会计院系名与股票截面收益等中英文词组合，搜工作论文与公开硕博论文。例：文本嵌入和超额收益、accounting accruals stock returns。按正文方法选学科，不按排名反选。
+- Crossref 增量：用 /works 的 from-index-date 和 until-index-date 查上次成功时间回退至少 72 小时至今，首次回看七天。同日同参数可缓存，按 DOI 去重。分页未读完标部分覆盖；索引更新不等于新发表，另核首发日和修订版。
+- 海外因子数据库：轮查 Open Source Asset Pricing、Global Factor Data，按变量标识追到原论文与附录。明确原市场、A 股可用字段和差异，不把海外证据写成本地回测。
+- 引用追踪：每批选有构造和结果表的种子，向前查参考文献，向后查引用或后续报告。记种子、方向与原始出处，扩一层，未读项转下批。公开 GitHub、量化社区和转载只作线索，不执行外部代码。
+- 页级原文引文：逐项核对正文、附录和表格，记原件哈希、定义和结果页码及原句，核对因子行、表头、样本、预测期、符号和单位。扫描页局部 OCR 后对照原图。未命中不等于无结果；无法核对列待核，候选表自查不能替代引文核验。
+- 按构造去重：对照规范公式、原始字段、窗口、时滞、频率和预处理。异名同构只补出处；同名异构核实后用有依据的限定名区分。版本冲突待核，不把转载、改名或批量调参算成独立发现。
+- 按渠道报告原文查阅数、候选数、重复数、待核数和新增独立因子数。增量与历史分列，新增以写入并核对成功为准。同一构造只归首次发现渠道。排名、文献分和 IC 正负不限制字典收录，不启动有效性验证。
+
 - **判证据形态之前先查自家资料**：`~/Desktop/factor-lit/literature.json`（含已存档全文 PDF 的 `file_published`，PDF 在 `factor-lit/pdf/`）与 `~/Desktop/quant_research/factor-library/因子字典*.csv`。有存档全文就按全文判定，不要写“需读全文”；同一篇文章/因子已在字典里的标注“已在字典”，不重复入库。
 
 ### 4. Add QS ranking as a research-priority signal
@@ -225,7 +238,7 @@ python3 scripts/build_factor_dictionary.py && python3 scripts/render_factor_dict
 ```
 - **必带 `--src-type`**（高校论文 / 券商研报）：漏了会让该因子在站点「来源」筛选里落空（脚本已有兜底值「未标注」，但那是补救不是正解）。
 - **两条硬门槛（2026-12-14 起，用户否决了“无公式无出处”的条目）**：① 必须给**可点开的原文链接**——看不到原文的条目不收；② **方法论 / 框架 / 复现筛选口径**类条目**不是因子**（名字带“（框架）”“筛选口径”、category 写“方法论”的都属于这类），除非给出可核对的 IC/ICIR 数值，否则留在文献库、不进因子字典。入库前先跑 `python3 scripts/add_dict_factors.py --audit` 自查（闸门已把这两种情况判为不合规）；已据此移出 4 条，移出记录见 `factor-library/因子字典_移出记录.csv`。
-- **第三条（执行层，2026-12-15 起）：每个入库因子必须带「页级原文引文」，字段非空不算核验**——抽取时写 `definition_page` / `result_page`（页码从 1 起）、`definition` / `result`（连续原文）、`original`（原文公式）、`metric`、`value`（原文字符串，保留负号与百分号）、原件 `sha256`。入库前逐条硬校验：① 定义/结果引文必须逐字出现在所标页（NFKC + 去全部空白 + `−`→`-`，数值比对前压掉符号与百分号之间的空格）；② `original` 必须包含在 `definition` 里；③ `metric` 标签（IC / Rank IC / ICIR）必须出现在 `result` 里；④ `value` 必须作为数字出现在 `result` 里；⑤ |IC| ≤ 1（不带百分号）或 ≤ 100（带百分号）；⑥ `sha256` 必须与扫描时一致（换稿/串稿必须重抽）；⑦ `verified` 显式为 true。**核验不过 = 待核，不写 0、不猜值、不执行原文代码、不擅改方向**。完整 9 条清单与移植方式见 `factor-intake-standard` skill 的 §3.5 与 `references/quote-level-verification.md`。
+- **第三条（入库前执行）：每个入库因子必须带「页级原文引文」，字段非空不算核验**——抽取时写 `definition_page` / `result_page`（页码从 1 起）、`definition` / `result`（连续原文）、`original`（原文公式）、`metric`、`value`（原文字符串，保留负号与百分号）、原件 `sha256`。入库前逐条硬校验：① 定义/结果引文必须逐字出现在所标页（NFKC + 去全部空白 + `−`→`-`，数值比对前压掉符号与百分号之间的空格）；② `original` 必须包含在 `definition` 里；③ `metric` 标签（IC / Rank IC / ICIR / Rank ICIR 或实际分层、多空收益标签）必须出现在 `result` 里；④ `value` 必须作为数字出现在 `result` 里；⑤ 仅对 IC 和 Rank IC 检查 |IC| ≤ 1（不带百分号）或 ≤ 100（带百分号）；⑥ `sha256` 必须与扫描时一致（换稿/串稿必须重抽）；⑦ `verified` 显式为 true。**核验不过 = 待核，不写 0、不猜值、不执行原文代码、不擅改方向**。完整 9 条清单与移植方式见 `factor-intake-standard` skill 的 §3.5 与 `references/quote-level-verification.md`。
 - 入库只能写 `factor-library/因子字典_候选.csv`，**不要直改 `因子字典.csv`、也不要把因子硬编码进生成脚本**——`因子字典.csv` 是生成物，下次重建会把它冲掉。
 - 日报末尾追加「本次入库」一节：新增因子名 + 来源 + 原文 IC/ICIR；没有合格新增就写「本次无新增入库」+ 理由（并列出因缺数值而待补的候选）。
 - 完整链路、路径常量与验收见 `factor-lab-validation` skill。
