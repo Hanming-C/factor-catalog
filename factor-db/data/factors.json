@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-16T14:00:18+08:00",
+ "generated_at": "2026-12-21T09:37:57+08:00",
  "mode": "static-snapshot",
  "note": "自有因子字典快照：收录口径为「多多益善」，只要文献/研报给出因子定义与 IC / IR 值即可入库，不走验证器，因此不输出三色/门禁/分级字段；字段为自有一套（因子 ID / 名称 / 大类·子类 / 数据来源 / 频率·覆盖 / 样本起始 / 定义 / 公式 / 逻辑 / 应用 / 注意 / 来源与原文链接），分类按因子变化周期。",
  "stats": {
-  "total_factors": 87,
+  "total_factors": 90,
   "by_source": {
    "自有复现（真实A股）": 20,
-   "券商研报": 23,
+   "券商研报": 26,
    "高校论文": 16,
    "库内既有": 28
   },
@@ -20,6 +20,7 @@
    "技术": 5,
    "基本面": 4,
    "交易行为": 1,
+   "量价": 3,
    "机器学习": 11,
    "文本": 2,
    "情绪": 1,
@@ -1072,7 +1073,7 @@
    ],
    "added_at": "2026-12-09",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:固定日历增强成长因子 Growth_Cal_LHN",
@@ -1170,6 +1171,56 @@
     }
    ],
    "added_at": "2026-12-14",
+   "src_type": "券商研报",
+   "is_new": true
+  },
+  {
+   "factor_id": "HM:ETF流量价格冲击反转因子 EFPI10",
+   "name_cn": "ETF流量价格冲击反转因子 EFPI10",
+   "name_en": "",
+   "category": "量价",
+   "subcategory": "量价",
+   "data_source": "ETF日度申赎份额+PCF+日频行情+Amihud",
+   "frequency": "",
+   "coverage": "A股全市场（本库实测池：沪深300 成分 300 只）",
+   "history_start": "2020-01-02",
+   "definition": "",
+   "calc_logic": "EFPI10 = ERFS10 × Amihud × (1/ln(MktCap))，其中 ERFS10 为过去 10 日 ETF 净申赎穿透至个股的相对流量冲击，Amihud 为非流动性指标，MktCap 为流通市值；取头部 25% 冲击区间做多",
+   "formula_expr": "EFPI10 = ERFS10 × Amihud × (1/ln(MktCap))，其中 ERFS10 为过去 10 日 ETF 净申赎穿透至个股的相对流量冲击，Amihud 为非流动性指标，MktCap 为流通市值；取头部 25% 冲击区间做多",
+   "formula_latex": "",
+   "formula_impl": "EFPI10 = ERFS10 × Amihud × (1/ln(MktCap))，其中 ERFS10 为过去 10 日 ETF 净申赎穿透至个股的相对流量冲击，Amihud 为非流动性指标，MktCap 为流通市值；取头部 25% 冲击区间做多",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：头部 25% 区间 RankIC 3.78%(t=4.55)，年化 ICIR 1.62，FM alpha 2.1pct(NW t=3.46)",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "2026-12-11 发布，35页深度报告。面板 VAR 验证冲击-回归模式。叠加 EPS 基本面否决后年化 21.56%。单边换手 72.7%（偏高）。10日窗口+10日持有期。",
+   "metrics": {
+    "icir": "1.62",
+    "icir_basis": "头部 25% 区间 RankIC 3.78%(t=4.55)，年化 ICIR 1.62，FM alpha 2.1pct(NW t=3.46)",
+    "ic": "3.78",
+    "evidence": "正文披露 IC/IR"
+   },
+   "source_refs": [
+    "https://www.fxbaogao.com/detail/5955657",
+    "西南证券 2026-12-11《ETF申赎非基本面冲击——个股反转因子与市场择时策略研究》郑琳琳"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://www.fxbaogao.com/detail/5955657"
+    }
+   ],
+   "added_at": "2026-12-21",
    "src_type": "券商研报",
    "is_new": true
   },
@@ -1276,7 +1327,7 @@
    ],
    "added_at": "2026-12-09",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:研报文本复合因子",
@@ -1326,7 +1377,7 @@
    ],
    "added_at": "2026-12-09",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:深度学习全频段融合因子",
@@ -1380,7 +1431,7 @@
    ],
    "added_at": "2026-12-09",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:Score_v5 深度学习因子",
@@ -1434,7 +1485,7 @@
    ],
    "added_at": "2026-12-09",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:GAN_GRU 因子",
@@ -1488,7 +1539,7 @@
    ],
    "added_at": "2026-12-09",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:结构化情绪因子（特征解释 vs 残差）",
@@ -1542,7 +1593,7 @@
    ],
    "added_at": "2026-12-09",
    "src_type": "高校论文",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:VolSDEFactor 符号波动率因子",
@@ -1591,7 +1642,7 @@
    ],
    "added_at": "2026-12-09",
    "src_type": "高校论文",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:宏观新闻跳跃风险因子",
@@ -1645,7 +1696,7 @@
    ],
    "added_at": "2026-12-09",
    "src_type": "高校论文",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:同行相对现金盈利 PR-CP",
@@ -1694,7 +1745,7 @@
    ],
    "added_at": "2026-12-09",
    "src_type": "高校论文",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:预期特质波动率 Expected IVOL",
@@ -1743,7 +1794,7 @@
    ],
    "added_at": "2026-12-09",
    "src_type": "高校论文",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:债券信号股票因子",
@@ -1792,7 +1843,7 @@
    ],
    "added_at": "2026-12-09",
    "src_type": "高校论文",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:长期动量 MOM_24_1",
@@ -1841,7 +1892,7 @@
    ],
    "added_at": "2026-12-09",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:总量净股票发行 NSI",
@@ -1890,7 +1941,7 @@
    ],
    "added_at": "2026-12-09",
    "src_type": "高校论文",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:Kronos 时序模型直接预测因子",
@@ -2948,6 +2999,104 @@
     }
    ],
    "added_at": "2026-12-14",
+   "src_type": "券商研报",
+   "is_new": true
+  },
+  {
+   "factor_id": "HM:个股收益共振因子 PC1",
+   "name_cn": "个股收益共振因子 PC1",
+   "name_en": "",
+   "category": "量价",
+   "subcategory": "量价",
+   "data_source": "日度收益率，全A",
+   "frequency": "",
+   "coverage": "A股全市场（未实测）",
+   "history_start": "",
+   "definition": "",
+   "calc_logic": "基于收益加权二阶矩矩阵 M = Σ(r_t × r_t^T × |r_m,t|) 提取第一主成分载荷，衡量主要共同收益模式对个股收益变化的解释占比；r_t 为截面收益向量，r_m,t 为市场收益，取过去 20 个交易日日度数据",
+   "formula_expr": "基于收益加权二阶矩矩阵 M = Σ(r_t × r_t^T × |r_m,t|) 提取第一主成分载荷，衡量主要共同收益模式对个股收益变化的解释占比；r_t 为截面收益向量，r_m,t 为市场收益，取过去 20 个交易日日度数据",
+   "formula_latex": "",
+   "formula_impl": "基于收益加权二阶矩矩阵 M = Σ(r_t × r_t^T × |r_m,t|) 提取第一主成分载荷，衡量主要共同收益模式对个股收益变化的解释占比；r_t 为截面收益向量，r_m,t 为市场收益，取过去 20 个交易日日度数据",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：RankIC 均值 7.27%，正 IC 占比 70.02%，多空年化 26.28%，夏普 1.42",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "2017.01-2026.10 样本。近两年有效性下降，今年回撤较大；小时级数据可提升。控制 Barra 后 PC1 残差 RankIC 3.85% 仍显著。",
+   "metrics": {
+    "icir_basis": "RankIC 均值 7.27%，正 IC 占比 70.02%，多空年化 26.28%，夏普 1.42",
+    "ic": "7.27",
+    "evidence": "正文披露 IC/IR"
+   },
+   "source_refs": [
+    "https://www.fxbaogao.com/detail/5962929",
+    "西南证券 2026-12-17《因子选股系列：收益共振与网络中心性因子研究》郑琳琳、盛宝丹"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://www.fxbaogao.com/detail/5962929"
+    }
+   ],
+   "added_at": "2026-12-21",
+   "src_type": "券商研报",
+   "is_new": true
+  },
+  {
+   "factor_id": "HM:股票关联中心性因子 Katz",
+   "name_cn": "股票关联中心性因子 Katz",
+   "name_en": "",
+   "category": "量价",
+   "subcategory": "量价",
+   "data_source": "日度收益率，全A",
+   "frequency": "",
+   "coverage": "A股全市场（未实测）",
+   "history_start": "",
+   "definition": "",
+   "calc_logic": "以股票间收益率相关系数构造相似距离 d_ij = √(2(1-ρ_ij))，通过 Kruskal 最小生成树保留全市场连通骨架，再计算 Katz 中心性 c = (I - αA)^{-1} × 1 衡量个股在收益关联网络中的中心位置",
+   "formula_expr": "以股票间收益率相关系数构造相似距离 d_ij = √(2(1-ρ_ij))，通过 Kruskal 最小生成树保留全市场连通骨架，再计算 Katz 中心性 c = (I - αA)^{-1} × 1 衡量个股在收益关联网络中的中心位置",
+   "formula_latex": "",
+   "formula_impl": "以股票间收益率相关系数构造相似距离 d_ij = √(2(1-ρ_ij))，通过 Kruskal 最小生成树保留全市场连通骨架，再计算 Katz 中心性 c = (I - αA)^{-1} × 1 衡量个股在收益关联网络中的中心位置",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：RankIC 均值 6.19%，正 IC 占比 76.31%，多空年化 20.81%，夏普 1.78，最大回撤 13.85%",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "2017.01-2026.10 样本。Katz 风险调整后表现更优，但控制 Barra 风格后 RankIC=-0.0058 不显著。与 PC1 相关历史均值 0.666，2026 年降至 0.2 以下。",
+   "metrics": {
+    "icir_basis": "RankIC 均值 6.19%，正 IC 占比 76.31%，多空年化 20.81%，夏普 1.78，最大回撤 13.85%",
+    "ic": "6.19",
+    "evidence": "正文披露 IC/IR"
+   },
+   "source_refs": [
+    "https://www.fxbaogao.com/detail/5962929",
+    "西南证券 2026-12-17《因子选股系列：收益共振与网络中心性因子研究》郑琳琳、盛宝丹"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://www.fxbaogao.com/detail/5962929"
+    }
+   ],
+   "added_at": "2026-12-21",
    "src_type": "券商研报",
    "is_new": true
   },
@@ -5068,6 +5217,31 @@
    "link_archive": ""
   },
   {
+   "factor_id": "HM:ETF流量价格冲击反转因子 EFPI10",
+   "name_cn": "ETF流量价格冲击反转因子 EFPI10",
+   "name_en": "",
+   "category": "量价",
+   "subcategory": "量价",
+   "data_source": "ETF日度申赎份额+PCF+日频行情+Amihud",
+   "frequency": "",
+   "coverage": "A股全市场（本库实测池：沪深300 成分 300 只）",
+   "history_start": "2020-01-02",
+   "definition": "",
+   "formula_expr": "EFPI10 = ERFS10 × Amihud × (1/ln(MktCap))，其中 ERFS10 为过去 10 日 ETF 净申赎穿透至个股的相对流量冲击，Amihud 为非流动性指标，MktCap 为流通市值；取头部 25% 冲击区间做多",
+   "formula_latex": "",
+   "formula_impl": "EFPI10 = ERFS10 × Amihud × (1/ln(MktCap))，其中 ERFS10 为过去 10 日 ETF 净申赎穿透至个股的相对流量冲击，Amihud 为非流动性指标，MktCap 为流通市值；取头部 25% 冲击区间做多",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://www.fxbaogao.com/detail/5955657",
+   "link_archive": ""
+  },
+  {
    "factor_id": "HM:可解释ML因子（XGBoost+SHAP 分解，A股）",
    "name_cn": "可解释ML因子（XGBoost+SHAP 分解，A股）",
    "name_en": "",
@@ -5965,6 +6139,56 @@
    "trust_tier": "未评级",
    "priority": "中",
    "link_original": "https://www.fxbaogao.com/detail/5945784",
+   "link_archive": ""
+  },
+  {
+   "factor_id": "HM:个股收益共振因子 PC1",
+   "name_cn": "个股收益共振因子 PC1",
+   "name_en": "",
+   "category": "量价",
+   "subcategory": "量价",
+   "data_source": "日度收益率，全A",
+   "frequency": "",
+   "coverage": "A股全市场（未实测）",
+   "history_start": "",
+   "definition": "",
+   "formula_expr": "基于收益加权二阶矩矩阵 M = Σ(r_t × r_t^T × |r_m,t|) 提取第一主成分载荷，衡量主要共同收益模式对个股收益变化的解释占比；r_t 为截面收益向量，r_m,t 为市场收益，取过去 20 个交易日日度数据",
+   "formula_latex": "",
+   "formula_impl": "基于收益加权二阶矩矩阵 M = Σ(r_t × r_t^T × |r_m,t|) 提取第一主成分载荷，衡量主要共同收益模式对个股收益变化的解释占比；r_t 为截面收益向量，r_m,t 为市场收益，取过去 20 个交易日日度数据",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://www.fxbaogao.com/detail/5962929",
+   "link_archive": ""
+  },
+  {
+   "factor_id": "HM:股票关联中心性因子 Katz",
+   "name_cn": "股票关联中心性因子 Katz",
+   "name_en": "",
+   "category": "量价",
+   "subcategory": "量价",
+   "data_source": "日度收益率，全A",
+   "frequency": "",
+   "coverage": "A股全市场（未实测）",
+   "history_start": "",
+   "definition": "",
+   "formula_expr": "以股票间收益率相关系数构造相似距离 d_ij = √(2(1-ρ_ij))，通过 Kruskal 最小生成树保留全市场连通骨架，再计算 Katz 中心性 c = (I - αA)^{-1} × 1 衡量个股在收益关联网络中的中心位置",
+   "formula_latex": "",
+   "formula_impl": "以股票间收益率相关系数构造相似距离 d_ij = √(2(1-ρ_ij))，通过 Kruskal 最小生成树保留全市场连通骨架，再计算 Katz 中心性 c = (I - αA)^{-1} × 1 衡量个股在收益关联网络中的中心位置",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://www.fxbaogao.com/detail/5962929",
    "link_archive": ""
   },
   {
