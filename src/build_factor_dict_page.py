@@ -243,13 +243,29 @@ function setTheme(mode){
   try{ localStorage.setItem('factordict-theme', mode); }catch(e){}
 }
 
+const RECENT='近 7 天新增', WEEK='本周扫描新增';
+function shanghaiDay(now=Date.now()){
+  return new Date(now+8*3600000).toISOString().slice(0,10);
+}
+let today=shanghaiDay();
+function weekStart(day){
+  const date=new Date(day+'T00:00:00Z');
+  date.setUTCDate(date.getUTCDate()-(date.getUTCDay()+6)%7);
+  return date.toISOString().slice(0,10);
+}
+let monday=weekStart(today);
+function inPeriod(f,period){
+  if(period===WEEK) return ['高校论文','券商研报'].includes(f.src_type) && !!f.added_at && f.added_at>=monday && f.added_at<=today;
+  return !!f.is_new;
+}
 function initHeader(){
   const st = D.stats, c = D.cycle_counts || {};
   const SHORT = {'快变（日频）':'日频','中变（月频）':'月频','慢变（季频）':'季频','慢变（年度）':'年度','事件驱动':'事件','未标注':'未标注'};
   document.getElementById('hstats').innerHTML =
     `共 <b>${st.total_factors}</b> 个因子　·　${Object.keys(st.by_category).length} 个大类　·　变化周期：` +
     Object.entries(c).map(([k,v])=>`${esc(SHORT[k]||k)} <b>${v}</b>`).join(' · ') +
-    (FACTORS.filter(f=>f.is_new).length ? `　·　<b style="color:var(--acc)">近 7 天新增 ${FACTORS.filter(f=>f.is_new).length}</b>` : '');
+    `　·　<b style="color:var(--acc);white-space:nowrap" title="快照生成日与入库日相差不超过 7 天，包含第 7 天">${RECENT} ${FACTORS.filter(f=>inPeriod(f,RECENT)).length}</b>` +
+    `　·　<b style="color:var(--acc);white-space:nowrap" title="北京时间 ${monday} 至 ${today} 入库的高校论文和券商研报因子，已包含在同期新增中，不重复相加">${WEEK} ${FACTORS.filter(f=>inPeriod(f,WEEK)).length}</b>`;
   const pool = D.dist_pool || {};
   document.getElementById('fbar').innerHTML =
     `<span>静态快照 · 生成于 ${esc(D.generated_at)} · 因子分布来自本地真实面板（${pool.stocks||0} 只 · ${esc(pool.date_start||'')} 至 ${esc(pool.date_end||'')}）</span>` +
@@ -273,14 +289,14 @@ const LIMIT = 8;          // 每个筛选组默认先展示这么多，其余折
 const expanded = {};      // 各组的展开状态
 function initFilters(){
   const cnt = fn => FACTORS.filter(fn).length;
-  const newN = FACTORS.filter(f=>f.is_new).length;
+
   const groups = [
     ['因子变化周期', 'cycle', CYCLE_ORDER.filter(c=>FACTORS.some(f=>f.cycle_bucket===c))],
     ['大类', 'cat', uniq(FACTORS.map(f=>f.category)).sort()],
     ['来源', 'src', uniq(FACTORS.map(f=>f.src_type)).sort()],
   ];
-  if(newN) groups.unshift(['入库时间', 'new', ['近 7 天新增']]);
-  const valOf = {cycle:f=>f.cycle_bucket, cat:f=>f.category, src:f=>f.src_type, new:f=>f.is_new?'近 7 天新增':''};
+  groups.unshift(['入库时间', 'new', [RECENT,WEEK]]);
+  const valOf = {cycle:f=>f.cycle_bucket, cat:f=>f.category, src:f=>f.src_type};
   let html = '';
   groups.forEach(([label, key, vals])=>{
     const open = expanded[key] || vals.length <= LIMIT;
@@ -288,7 +304,7 @@ function initFilters(){
     if(!open && state[key] && vals.includes(state[key]) && !shown.includes(state[key])) shown = shown.concat([state[key]]);
     html += `<div class="grp"><div class="glabel">${esc(label)}</div><div class="chips">` +
       `<span class="chip${state[key]===''?' on':''}" data-k="${key}|">全部<i>${FACTORS.length}</i></span>` +
-      shown.map(v=>`<span class="chip${state[key]===v?' on':''}" data-k="${key}|${esc(v)}">${esc(v)}<i>${cnt(f=>valOf[key](f)===v)}</i></span>`).join('') +
+      shown.map(v=>`<span class="chip${state[key]===v?' on':''}" data-k="${key}|${esc(v)}">${esc(v)}<i>${cnt(f=>key==='new'?inPeriod(f,v):valOf[key](f)===v)}</i></span>`).join('') +
       (vals.length > LIMIT ? (open ? `<span class="chip more" data-fold="${key}|0">收起 ▴</span>`
                                    : `<span class="chip more" data-fold="${key}|1">更多 ${vals.length-LIMIT} ▾</span>`) : '') +
       `</div></div>`;
@@ -307,7 +323,7 @@ function matches(f){
   if(state.cycle && f.cycle_bucket!==state.cycle) return false;
   if(state.cat && f.category!==state.cat) return false;
   if(state.src && f.src_type!==state.src) return false;
-  if(state.new && !f.is_new) return false;
+  if(state.new && !inPeriod(f,state.new)) return false;
   if(!q) return true;
   return [f.factor_id,f.name_cn,f.definition,f.formula_expr,f.calc_expr,f.category,f.subcategory,
           f.application,f.data_source,(f.source_refs||[]).join(' '),(f.source_links||[]).map(l=>l.url+' '+l.label).join(' ')]
@@ -472,7 +488,15 @@ document.getElementById('themeBtn').onclick=()=>setTheme(document.documentElemen
 document.getElementById('q').addEventListener('input', render);
 let saved=null; try{ saved=localStorage.getItem('factordict-theme'); }catch(e){}
 if(saved) setTheme(saved);
+function refreshWeek(){
+  const now=shanghaiDay();
+  if(now===today) return;
+  today=now; monday=weekStart(today);
+  initHeader(); initFilters(); render();
+}
 initHeader(); initFilters(); render();
+setInterval(refreshWeek,60000);
+document.addEventListener('visibilitychange',refreshWeek);
 </script>
 </body>
 </html>
