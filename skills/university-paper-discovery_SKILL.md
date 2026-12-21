@@ -225,6 +225,7 @@ python3 scripts/build_factor_dictionary.py && python3 scripts/render_factor_dict
 ```
 - **必带 `--src-type`**（高校论文 / 券商研报）：漏了会让该因子在站点「来源」筛选里落空（脚本已有兜底值「未标注」，但那是补救不是正解）。
 - **两条硬门槛（2026-12-14 起，用户否决了“无公式无出处”的条目）**：① 必须给**可点开的原文链接**——看不到原文的条目不收；② **方法论 / 框架 / 复现筛选口径**类条目**不是因子**（名字带“（框架）”“筛选口径”、category 写“方法论”的都属于这类），除非给出可核对的 IC/ICIR 数值，否则留在文献库、不进因子字典。入库前先跑 `python3 scripts/add_dict_factors.py --audit` 自查（闸门已把这两种情况判为不合规）；已据此移出 4 条，移出记录见 `factor-library/因子字典_移出记录.csv`。
+- **第三条（执行层，2026-12-15 起）：每个入库因子必须带「页级原文引文」，字段非空不算核验**——抽取时写 `definition_page` / `result_page`（页码从 1 起）、`definition` / `result`（连续原文）、`original`（原文公式）、`metric`、`value`（原文字符串，保留负号与百分号）、原件 `sha256`。入库前逐条硬校验：① 定义/结果引文必须逐字出现在所标页（NFKC + 去全部空白 + `−`→`-`，数值比对前压掉符号与百分号之间的空格）；② `original` 必须包含在 `definition` 里；③ `metric` 标签（IC / Rank IC / ICIR）必须出现在 `result` 里；④ `value` 必须作为数字出现在 `result` 里；⑤ |IC| ≤ 1（不带百分号）或 ≤ 100（带百分号）；⑥ `sha256` 必须与扫描时一致（换稿/串稿必须重抽）；⑦ `verified` 显式为 true。**核验不过 = 待核，不写 0、不猜值、不执行原文代码、不擅改方向**。完整 9 条清单与移植方式见 `factor-intake-standard` skill 的 §3.5 与 `references/quote-level-verification.md`。
 - 入库只能写 `factor-library/因子字典_候选.csv`，**不要直改 `因子字典.csv`、也不要把因子硬编码进生成脚本**——`因子字典.csv` 是生成物，下次重建会把它冲掉。
 - 日报末尾追加「本次入库」一节：新增因子名 + 来源 + 原文 IC/ICIR；没有合格新增就写「本次无新增入库」+ 理由（并列出因缺数值而待补的候选）。
 - 完整链路、路径常量与验收见 `factor-lab-validation` skill。

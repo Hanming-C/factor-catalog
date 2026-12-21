@@ -23,13 +23,7 @@ import json
 import os
 import re
 import shutil
-import subprocess
-import sys
 from pathlib import Path
-
-# 「因子 → AgentMatrix 标准格式」对照视图由 factor-ops 的渲染器生成（缺工具就跳过，不阻断发布）
-VIEW_TOOL = Path(os.path.expanduser("~/Desktop/factor-ops/tools/render_agentmatrix_view.py"))
-VIEW_BUNDLES = Path(os.path.expanduser("~/Desktop/factor-ops/build/agentmatrix_bundles"))
 
 QR = Path(os.path.expanduser("~/Desktop/quant_research"))
 PUB = Path(os.path.expanduser("~/Desktop/factor-catalog"))
@@ -134,7 +128,6 @@ def main() -> None:
                     [[n, f"digests/{n}"] for n in names if n.endswith(".pdf")]),
     }
     data["ext_links"] = [
-        ["因子 → AgentMatrix 标准格式对照（原先写法 → 标准三文件）", "agentmatrix/"],
         ["因子文献库（69 篇 · 61 份 PDF）", "https://hanming-c.github.io/factor-lit/"],
     ]
     html = html[:m.start(2)] + json.dumps(data, ensure_ascii=False) + html[m.end(2):]
@@ -157,24 +150,6 @@ a{color:#2563eb}</style></head><body>
 <a href="data/factors.json">data/factors.json</a></p>
 </body></html>""", encoding="utf-8")
 
-    # ---- /agentmatrix/ ：编译结果对照视图（左：原式 · 中：编译器做了什么 · 右：对方读到的产物）----
-    view_page = PUB / "agentmatrix" / "index.html"
-    if VIEW_TOOL.is_file() and (QR / "site" / "factor-db" / "data" / "dictionary.csv").is_file():
-        view_page.parent.mkdir(parents=True, exist_ok=True)
-        proc = subprocess.run(
-            [sys.executable, str(VIEW_TOOL),
-             "--dictionary", str(QR / "site" / "factor-db" / "data" / "dictionary.csv"),
-             "--bundles", str(VIEW_BUNDLES),
-             "--out", str(view_page), "--back-url", "../index.html"],
-            capture_output=True, text=True,
-        )
-        if proc.returncode == 0:
-            copied.append("agentmatrix/index.html")
-        else:
-            print("  ! 对照视图生成失败：", (proc.stderr or "").strip()[:200])
-    else:
-        print("  ! 跳过对照视图：找不到渲染器或字典（先跑 factor-ops 的 sync + render）")
-
     # ---- 自检：清单里的每个路径都必须存在 ----
     missing = [p for _, p in data["docs_center"]["core"] + data["docs_center"]["digests"] if not (PUB / p).exists()]
     out = {
@@ -184,10 +159,7 @@ a{color:#2563eb}</style></head><body>
         "digest_docs": len(data["docs_center"]["digests"]),
         "kb": round(sum(f.stat().st_size for f in PUB.rglob("*") if f.is_file()) / 1024),
         "missing_paths": missing,
-        "agentmatrix_view": view_page.exists(),
     }
-    if not view_page.exists():
-        print("  ! 提示：本次发布包不含 /agentmatrix/ 对照页")
     print(json.dumps(out, ensure_ascii=False, indent=1))
     if missing:
         raise SystemExit("清单里有路径在发布目录中不存在，请检查上面的 missing_paths")

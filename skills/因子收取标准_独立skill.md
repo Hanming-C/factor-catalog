@@ -68,6 +68,22 @@ maturity: production
 
 ---
 
+## 3.5 验收必须落到「原文引文」，字段非空不算核验
+
+`add_dict_factors.py` 现在只校验**字段在不在**（name / formula / source / link / IC 非空）。**字段非空 ≠ 引文对得上**：链接可以是打不开的页、IC 可以抄错、公式可以自己编。`--audit` 全绿只说明「表单填了」，不说明「原文里确实这么写」。
+
+可执行的校验口径（完整清单、可移植实现与评分参数见 `references/quote-level-verification.md`）：
+
+1. `definition` / `result` 必须**逐字出现在指定页**（记 `definition_page` / `result_page`；归一化 = NFKC + 去全部空白 + `−` 换 `-`）
+2. `original`（原文里的公式或明确算法）必须包含在 `definition` 里
+3. `metric` 标签（IC / Rank IC / ICIR）必须出现在 `result` 引文里
+4. `value` 必须**作为数字**出现在 `result` 引文里（保留符号与百分号，先归一化符号周围的空格）
+5. IC 越界检查：|值| ≤ 1（不带百分号）或 ≤ 100（带百分号）
+6. `sha256` 必须与 scan 时抓到的原件一致——换稿/串稿直接拒，避免「引文来自 A 文、指标来自 B 文」
+7. `verified` 必须显式为 true：没核对过「因子—表头—数值」的对应关系就不许入库
+
+批处理时**不要用 0 补缺、也不要猜值**：材料不足整条留「待核」，同一批里合格条目照常入库，回执逐行给 status。
+
 ## 4. 入库流程（唯一入口）
 
 ```bash
@@ -101,5 +117,6 @@ python3 scripts/build_factor_dictionary.py && python3 scripts/render_factor_dict
 - [ ] 每条都能回答「怎么算」（有变量/窗口，不是口号）
 - [ ] 每条都有 IC/ICIR 或分层·多空结果；确实原文未披露的，在备注里写明「原文未披露 IC/ICIR」
 - [ ] 方法论 / 框架 / 复现口径 / 择时轮动类**一条都没进**
+- [ ] 引文级核验过：`definition` / `result` 逐字落在声明的页上，`metric` 与 `value` 出现在 `result` 引文里，`sha256` 与原件一致（细则见 `references/quote-level-verification.md`）
 - [ ] `--audit` 输出「不合规条数: 0」
 - [ ] 站点「来源」筛选里没有落空（`未标注`）条目
