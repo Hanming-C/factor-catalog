@@ -71,7 +71,7 @@
 | 情况 | 标注方式 | 现有数量 |
 |---|---|---:|
 | 只有定义、没有 IC 表（如 Qlib Alpha360 原始特征） | `status` = 公开定义（无原文 IC），`prio` = 低 | 713 |
-| 海外样本（美股等） | `market` 写明「美股 1963-2025」等，**不当 A 股证据** | 5（如 总量净股票发行 NSI、预期特质波动率） |
+| 海外样本（美股等） | `market` 写明「美股 1963-2025」等，**不当 A 股证据**；这 5 条均来自单篇论文原文（SSRN / arXiv / 期刊），不是从 OSAP 目录导入 | 5（总量净股票发行 NSI、预期特质波动率、同行相对现金盈利 PR-CP、债券信号股票、宏观新闻跳跃风险） |
 | 指标公式体系（通达信 88、TA-Lib 类） | `article_ok` = 公开定义可核对（公式体系） | 88 |
 | 依赖未公开模型 / 高频数据 / 语料 | `status` = 待开发（模型未公开 / 需高频数据 / 需研报全文语料+LLM） | 5 |
 | 同一构造多个出处 | 只留一条，其余并入 `source_refs`；跨套装的归同一 `factor_set` | 见 2.5 |
@@ -246,7 +246,8 @@ python3 scripts/prepare_pages_bundle.py
 ### 7.3 抓取来源（都可点开核对）
 
 - 券商：华泰 `crm.htsc.com.cn`、海通 `htsec.com`、国泰君安（guorn 报告 PDF）、东方财富研报检索 API；
-- 论文：arXiv `q-fin.PM / q-fin.ST`、Crossref API、Open Source Asset Pricing（美股样本，仅作假设来源）；
+- 论文原文：arXiv `q-fin.PM / q-fin.ST`、期刊 / SSRN 原文、Crossref API（查 DOI 元数据）；
+- **线索清单**：Open Source Asset Pricing（OSAP，openassetpricing.com）——它把 200 多篇已发表异象的构造、代码、数据整理成一份目录，**样本是美股**。我们只用它回答「这个想法有没有人研究过、原论文是哪篇」，不用它的任何数字；要入库某个因子，必须回到那篇原论文核对构造，再在 A 股数据上另行计算，并按第二节标 `market`。
 - 因子集：Qlib、聚宽、通达信公式、Barra 文档。
 
 入口与优先级详见 `docs/因子来源地图.md`。
