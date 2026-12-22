@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-21T09:37:57+08:00",
+ "generated_at": "2026-12-22T10:54:49+08:00",
  "mode": "static-snapshot",
  "note": "自有因子字典快照：收录口径为「多多益善」，只要文献/研报给出因子定义与 IC / IR 值即可入库，不走验证器，因此不输出三色/门禁/分级字段；字段为自有一套（因子 ID / 名称 / 大类·子类 / 数据来源 / 频率·覆盖 / 样本起始 / 定义 / 公式 / 逻辑 / 应用 / 注意 / 来源与原文链接），分类按因子变化周期。",
  "stats": {
-  "total_factors": 90,
+  "total_factors": 105,
   "by_source": {
    "自有复现（真实A股）": 20,
-   "券商研报": 26,
+   "券商研报": 41,
    "高校论文": 16,
    "库内既有": 28
   },
@@ -17,14 +17,14 @@
    "规模": 1,
    "动量": 6,
    "反转": 3,
-   "技术": 5,
-   "基本面": 4,
+   "技术": 12,
+   "基本面": 8,
    "交易行为": 1,
    "量价": 3,
    "机器学习": 11,
    "文本": 2,
    "情绪": 1,
-   "盈利质量": 7,
+   "盈利质量": 11,
    "跨资产": 1,
    "时间序列": 1,
    "预期": 7,
@@ -1122,7 +1122,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:交易行为合成因子（开源金工）",
@@ -1172,7 +1172,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:ETF流量价格冲击反转因子 EFPI10",
@@ -1276,6 +1276,391 @@
     }
    ],
    "added_at": "2026-12-14",
+   "src_type": "券商研报",
+   "is_new": false
+  },
+  {
+   "factor_id": "HM:价量背离因子 Alpha13（收盘价与成交量秩协方差）",
+   "name_cn": "价量背离因子 Alpha13（收盘价与成交量秩协方差）",
+   "name_en": "",
+   "category": "技术",
+   "subcategory": "量价",
+   "data_source": "日频 OPEN/CLOSE/HIGH/LOW/VOLUME/VWAP，全A 股票池，T=20 交易日（月频）调仓",
+   "frequency": "",
+   "coverage": "A股全A（本库实测池：沪深300 成分 300 只）",
+   "history_start": "2020-01-02",
+   "definition": "",
+   "calc_logic": "-1 * rank(covariance(rank(CLOSE), rank(VOLUME), 5))",
+   "formula_expr": "-1 * rank(covariance(rank(CLOSE), rank(VOLUME), 5))",
+   "formula_latex": "",
+   "formula_impl": "-1 * rank(covariance(rank(CLOSE), rank(VOLUME), 5))",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：Rank IC 均值 5.92%，IC_IR（非年化）0.95，IC>0 占比 83.30%，T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30（全回测期）",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "全A、月频（T=20）、未中性化口径下的原文披露值；同表 IC_IR 最高者为 Alpha13（0.95）。Alpha13 与 Alpha13/Alpha16 相关性较高（图表51），同时入库时按构造去重需注意。",
+   "metrics": {
+    "icir": "0.95",
+    "icir_basis": "Rank IC 均值 5.92%，IC_IR（非年化）0.95，IC>0 占比 83.30%，T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30（全回测期）",
+    "ic": "5.92",
+    "evidence": "p13 图表7 Rank IC 均值 5.92%、IC_IR 0.95、IC>0 占比 83.30%（2010/1/4–2019/4/30（全回测期））；构造见 p32 图表50（sha256 210d5b868d3b572a…）"
+   },
+   "source_refs": [
+    "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+    "华泰证券《华泰单因子测试之海量技术因子》（华泰多因子11）2019-05-21，林晓明、陈烨、李子钰"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 多因子11",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
+    }
+   ],
+   "added_at": "2026-12-22",
+   "src_type": "券商研报",
+   "is_new": true
+  },
+  {
+   "factor_id": "HM:价量背离因子 Alpha3（开盘价与成交量秩相关）",
+   "name_cn": "价量背离因子 Alpha3（开盘价与成交量秩相关）",
+   "name_en": "",
+   "category": "技术",
+   "subcategory": "量价",
+   "data_source": "日频 OPEN/CLOSE/HIGH/LOW/VOLUME/VWAP，全A 股票池，T=20 交易日（月频）调仓",
+   "frequency": "",
+   "coverage": "A股全A（本库实测池：沪深300 成分 300 只）",
+   "history_start": "2020-01-02",
+   "definition": "",
+   "calc_logic": "-1 * correlation(rank(OPEN), rank(VOLUME), 10)",
+   "formula_expr": "-1 * correlation(rank(OPEN), rank(VOLUME), 10)",
+   "formula_latex": "",
+   "formula_impl": "-1 * correlation(rank(OPEN), rank(VOLUME), 10)",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：Rank IC 均值 4.96%，IC_IR（非年化）0.91，IC>0 占比 83.70%，T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30（全回测期）",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "全A、月频（T=20）、未中性化口径下的原文披露值；同表 IC_IR 最高者为 Alpha13（0.95）。Alpha3 与 Alpha13/Alpha16 相关性较高（图表51），同时入库时按构造去重需注意。",
+   "metrics": {
+    "icir": "0.91",
+    "icir_basis": "Rank IC 均值 4.96%，IC_IR（非年化）0.91，IC>0 占比 83.70%，T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30（全回测期）",
+    "ic": "4.96",
+    "evidence": "p13 图表7 Rank IC 均值 4.96%、IC_IR 0.91、IC>0 占比 83.70%（2010/1/4–2019/4/30（全回测期））；构造见 p32 图表50（sha256 210d5b868d3b572a…）"
+   },
+   "source_refs": [
+    "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+    "华泰证券《华泰单因子测试之海量技术因子》（华泰多因子11）2019-05-21，林晓明、陈烨、李子钰"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 多因子11",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
+    }
+   ],
+   "added_at": "2026-12-22",
+   "src_type": "券商研报",
+   "is_new": true
+  },
+  {
+   "factor_id": "HM:价量背离因子 Alpha16（最高价与成交量秩协方差）",
+   "name_cn": "价量背离因子 Alpha16（最高价与成交量秩协方差）",
+   "name_en": "",
+   "category": "技术",
+   "subcategory": "量价",
+   "data_source": "日频 OPEN/CLOSE/HIGH/LOW/VOLUME/VWAP，全A 股票池，T=20 交易日（月频）调仓",
+   "frequency": "",
+   "coverage": "A股全A（本库实测池：沪深300 成分 300 只）",
+   "history_start": "2020-01-02",
+   "definition": "",
+   "calc_logic": "-1 * rank(covariance(rank(HIGH), rank(VOLUME), 5))",
+   "formula_expr": "-1 * rank(covariance(rank(HIGH), rank(VOLUME), 5))",
+   "formula_latex": "",
+   "formula_impl": "-1 * rank(covariance(rank(HIGH), rank(VOLUME), 5))",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：Rank IC 均值 5.73%，IC_IR（非年化）0.91，IC>0 占比 82.37%，T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30（全回测期）",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "全A、月频（T=20）、未中性化口径下的原文披露值；同表 IC_IR 最高者为 Alpha13（0.95）。Alpha16 与 Alpha13/Alpha16 相关性较高（图表51），同时入库时按构造去重需注意。",
+   "metrics": {
+    "icir": "0.91",
+    "icir_basis": "Rank IC 均值 5.73%，IC_IR（非年化）0.91，IC>0 占比 82.37%，T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30（全回测期）",
+    "ic": "5.73",
+    "evidence": "p13 图表7 Rank IC 均值 5.73%、IC_IR 0.91、IC>0 占比 82.37%（2010/1/4–2019/4/30（全回测期））；构造见 p32 图表50（sha256 210d5b868d3b572a…）"
+   },
+   "source_refs": [
+    "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+    "华泰证券《华泰单因子测试之海量技术因子》（华泰多因子11）2019-05-21，林晓明、陈烨、李子钰"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 多因子11",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
+    }
+   ],
+   "added_at": "2026-12-22",
+   "src_type": "券商研报",
+   "is_new": true
+  },
+  {
+   "factor_id": "HM:价量背离因子 Alpha55（收盘价区间位置与成交量秩相关）",
+   "name_cn": "价量背离因子 Alpha55（收盘价区间位置与成交量秩相关）",
+   "name_en": "",
+   "category": "技术",
+   "subcategory": "量价",
+   "data_source": "日频 OPEN/CLOSE/HIGH/LOW/VOLUME/VWAP，全A 股票池，T=20 交易日（月频）调仓",
+   "frequency": "",
+   "coverage": "A股全A（本库实测池：沪深300 成分 300 只）",
+   "history_start": "2020-01-02",
+   "definition": "",
+   "calc_logic": "-1 * correlation(rank((CLOSE - ts_min(LOW, 12)) / (ts_max(HIGH, 12) - ts_min(LOW, 12))), rank(VOLUME), 6)",
+   "formula_expr": "-1 * correlation(rank((CLOSE - ts_min(LOW, 12)) / (ts_max(HIGH, 12) - ts_min(LOW, 12))), rank(VOLUME), 6)",
+   "formula_latex": "",
+   "formula_impl": "-1 * correlation(rank((CLOSE - ts_min(LOW, 12)) / (ts_max(HIGH, 12) - ts_min(LOW, 12))), rank(VOLUME), 6)",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：Rank IC 均值 4.77%，IC_IR（非年化）0.90，IC>0 占比 83.70%，T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30（全回测期）",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "全A、月频（T=20）、未中性化口径下的原文披露值；同表 IC_IR 最高者为 Alpha13（0.95）。Alpha55 与 Alpha13/Alpha16 相关性较高（图表51），同时入库时按构造去重需注意。",
+   "metrics": {
+    "icir": "0.9",
+    "icir_basis": "Rank IC 均值 4.77%，IC_IR（非年化）0.90，IC>0 占比 83.70%，T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30（全回测期）",
+    "ic": "4.77",
+    "evidence": "p13 图表7 Rank IC 均值 4.77%、IC_IR 0.90、IC>0 占比 83.70%（2010/1/4–2019/4/30（全回测期））；构造见 p32 图表50（sha256 210d5b868d3b572a…）"
+   },
+   "source_refs": [
+    "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+    "华泰证券《华泰单因子测试之海量技术因子》（华泰多因子11）2019-05-21，林晓明、陈烨、李子钰"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 多因子11",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
+    }
+   ],
+   "added_at": "2026-12-22",
+   "src_type": "券商研报",
+   "is_new": true
+  },
+  {
+   "factor_id": "HM:价量背离因子 Alpha44（最高价与成交量秩相关）",
+   "name_cn": "价量背离因子 Alpha44（最高价与成交量秩相关）",
+   "name_en": "",
+   "category": "技术",
+   "subcategory": "量价",
+   "data_source": "日频 OPEN/CLOSE/HIGH/LOW/VOLUME/VWAP，全A 股票池，T=20 交易日（月频）调仓",
+   "frequency": "",
+   "coverage": "A股全A（本库实测池：沪深300 成分 300 只）",
+   "history_start": "2020-01-02",
+   "definition": "",
+   "calc_logic": "-1 * correlation(HIGH, rank(VOLUME), 5)",
+   "formula_expr": "-1 * correlation(HIGH, rank(VOLUME), 5)",
+   "formula_latex": "",
+   "formula_impl": "-1 * correlation(HIGH, rank(VOLUME), 5)",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：Rank IC 均值 5.96%，IC_IR（非年化）0.89，IC>0 占比 83.04%，T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30（全回测期）",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "全A、月频（T=20）、未中性化口径下的原文披露值；同表 IC_IR 最高者为 Alpha13（0.95）。Alpha44 与 Alpha13/Alpha16 相关性较高（图表51），同时入库时按构造去重需注意。",
+   "metrics": {
+    "icir": "0.89",
+    "icir_basis": "Rank IC 均值 5.96%，IC_IR（非年化）0.89，IC>0 占比 83.04%，T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30（全回测期）",
+    "ic": "5.96",
+    "evidence": "p13 图表7 Rank IC 均值 5.96%、IC_IR 0.89、IC>0 占比 83.04%（2010/1/4–2019/4/30（全回测期））；构造见 p32 图表50（sha256 210d5b868d3b572a…）"
+   },
+   "source_refs": [
+    "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+    "华泰证券《华泰单因子测试之海量技术因子》（华泰多因子11）2019-05-21，林晓明、陈烨、李子钰"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 多因子11",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
+    }
+   ],
+   "added_at": "2026-12-22",
+   "src_type": "券商研报",
+   "is_new": true
+  },
+  {
+   "factor_id": "HM:价量背离因子 Alpha50（成交量与均价秩相关的时序最大值）",
+   "name_cn": "价量背离因子 Alpha50（成交量与均价秩相关的时序最大值）",
+   "name_en": "",
+   "category": "技术",
+   "subcategory": "量价",
+   "data_source": "日频 OPEN/CLOSE/HIGH/LOW/VOLUME/VWAP，全A 股票池，T=20 交易日（月频）调仓",
+   "frequency": "",
+   "coverage": "A股全A（本库实测池：沪深300 成分 300 只）",
+   "history_start": "2020-01-02",
+   "definition": "",
+   "calc_logic": "-1 * ts_max(rank(correlation(rank(VOLUME), rank(VWAP), 5)), 5)",
+   "formula_expr": "-1 * ts_max(rank(correlation(rank(VOLUME), rank(VWAP), 5)), 5)",
+   "formula_latex": "",
+   "formula_impl": "-1 * ts_max(rank(correlation(rank(VOLUME), rank(VWAP), 5)), 5)",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：Rank IC 均值 5.41%，IC_IR（非年化）0.87，IC>0 占比 82.59%，T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30（全回测期）",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "全A、月频（T=20）、未中性化口径下的原文披露值；同表 IC_IR 最高者为 Alpha13（0.95）。Alpha50 与 Alpha13/Alpha16 相关性较高（图表51），同时入库时按构造去重需注意。",
+   "metrics": {
+    "icir": "0.87",
+    "icir_basis": "Rank IC 均值 5.41%，IC_IR（非年化）0.87，IC>0 占比 82.59%，T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30（全回测期）",
+    "ic": "5.41",
+    "evidence": "p13 图表7 Rank IC 均值 5.41%、IC_IR 0.87、IC>0 占比 82.59%（2010/1/4–2019/4/30（全回测期））；构造见 p32 图表50（sha256 210d5b868d3b572a…）"
+   },
+   "source_refs": [
+    "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+    "华泰证券《华泰单因子测试之海量技术因子》（华泰多因子11）2019-05-21，林晓明、陈烨、李子钰"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 多因子11",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
+    }
+   ],
+   "added_at": "2026-12-22",
+   "src_type": "券商研报",
+   "is_new": true
+  },
+  {
+   "factor_id": "HM:价量背离因子 Alpha15（最高价与成交量秩相关 3 日求和）",
+   "name_cn": "价量背离因子 Alpha15（最高价与成交量秩相关 3 日求和）",
+   "name_en": "",
+   "category": "技术",
+   "subcategory": "量价",
+   "data_source": "日频 OPEN/CLOSE/HIGH/LOW/VOLUME/VWAP，全A 股票池，T=20 交易日（月频）调仓",
+   "frequency": "",
+   "coverage": "A股全A（本库实测池：沪深300 成分 300 只）",
+   "history_start": "2020-01-02",
+   "definition": "",
+   "calc_logic": "-1 * sum(rank(correlation(rank(HIGH), rank(VOLUME), 3)), 3)",
+   "formula_expr": "-1 * sum(rank(correlation(rank(HIGH), rank(VOLUME), 3)), 3)",
+   "formula_latex": "",
+   "formula_impl": "-1 * sum(rank(correlation(rank(HIGH), rank(VOLUME), 3)), 3)",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：Rank IC 均值 4.57%，IC_IR（非年化）0.85，IC>0 占比 82.77%，T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30（全回测期）",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "全A、月频（T=20）、未中性化口径下的原文披露值；同表 IC_IR 最高者为 Alpha13（0.95）。Alpha15 与 Alpha13/Alpha16 相关性较高（图表51），同时入库时按构造去重需注意。",
+   "metrics": {
+    "icir": "0.85",
+    "icir_basis": "Rank IC 均值 4.57%，IC_IR（非年化）0.85，IC>0 占比 82.77%，T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30（全回测期）",
+    "ic": "4.57",
+    "evidence": "p13 图表7 Rank IC 均值 4.57%、IC_IR 0.85、IC>0 占比 82.77%（2010/1/4–2019/4/30（全回测期））；构造见 p32 图表50（sha256 210d5b868d3b572a…）"
+   },
+   "source_refs": [
+    "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+    "华泰证券《华泰单因子测试之海量技术因子》（华泰多因子11）2019-05-21，林晓明、陈烨、李子钰"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 多因子11",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
+    }
+   ],
+   "added_at": "2026-12-22",
    "src_type": "券商研报",
    "is_new": true
   },
@@ -1989,7 +2374,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:Kronos 向量回归因子",
@@ -2037,7 +2422,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:ViT 视觉模型 K线因子",
@@ -2084,7 +2469,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:行业12个月动量因子",
@@ -2132,7 +2517,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:行业低自由流通换手因子",
@@ -2180,7 +2565,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:行业ROE同比改善因子",
@@ -2228,7 +2613,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:行业分析师预期3个月修正因子",
@@ -2276,7 +2661,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:Amihud 非流动性因子（A股十分组）",
@@ -2324,7 +2709,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:换手率流动性因子（A股十分组）",
@@ -2372,7 +2757,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:流动性复合得分因子",
@@ -2420,7 +2805,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:投资者因子 SophMinusOther（机构持仓）",
@@ -2468,7 +2853,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:Auto-Alpha 自动因子库（框架型）",
@@ -2516,7 +2901,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:AlphaRLM 文献驱动符号因子",
@@ -2563,7 +2948,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "高校论文",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:60特征 ML 随机折扣因子（SDF）",
@@ -2611,7 +2996,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "高校论文",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:盈利-现金流-应计分解因子（A股）",
@@ -2658,7 +3043,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "高校论文",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:非经常性损益 NRGLs 因子",
@@ -2705,7 +3090,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "高校论文",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:SVR 多周期趋势因子（A股）",
@@ -2752,7 +3137,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "高校论文",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:成长板 ML 收益预测因子",
@@ -2805,7 +3190,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "高校论文",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:成长板特质波动率因子",
@@ -2858,7 +3243,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "高校论文",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:异常分析师覆盖度因子（A股）",
@@ -2905,7 +3290,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "高校论文",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:显著性变化因子（A股）",
@@ -2952,7 +3337,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "高校论文",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:滚动日历增强成长因子 Growth_Cal_Roll",
@@ -3000,7 +3385,7 @@
    ],
    "added_at": "2026-12-14",
    "src_type": "券商研报",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:个股收益共振因子 PC1",
@@ -3097,6 +3482,398 @@
     }
    ],
    "added_at": "2026-12-21",
+   "src_type": "券商研报",
+   "is_new": true
+  },
+  {
+   "factor_id": "HM:行业盈利质量因子 ROE_TTM 环比增量",
+   "name_cn": "行业盈利质量因子 ROE_TTM 环比增量",
+   "name_en": "",
+   "category": "盈利质量",
+   "subcategory": "行业",
+   "data_source": "Wind 财务季度数据 + 行业分类（27 个行业）",
+   "frequency": "",
+   "coverage": "A股行业层面（非个股）（未实测）",
+   "history_start": "",
+   "definition": "",
+   "calc_logic": "净资产收益率（TTM）环比增量，行业层面市值加权（原文因子代码 roe_ttm_qoq），行业层面聚合后做截面排序",
+   "formula_expr": "净资产收益率（TTM）环比增量，行业层面市值加权（原文因子代码 roe_ttm_qoq），行业层面聚合后做截面排序",
+   "formula_latex": "",
+   "formula_impl": "净资产收益率（TTM）环比增量，行业层面市值加权（原文因子代码 roe_ttm_qoq），行业层面聚合后做截面排序",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：RankIC 均值 11.59%（T 值 3.21、胜率 77.42%）、IC 均值 8.78%；截面月频；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "行业配置口径（27 行业等权基准），非个股因子；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）。年化超额收益 1.18%–3.84%，年化波动 29%–31%，超额有限但稳定。",
+   "metrics": {
+    "icir_basis": "RankIC 均值 11.59%（T 值 3.21、胜率 77.42%）、IC 均值 8.78%；截面月频；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）",
+    "ic": "11.59",
+    "evidence": "p12 图表8：RankIC 均值 11.59%、IC 均值 8.78%、T 值 3.21、胜率 77.42%；因子代码见 p16 图表14（sha256 1e366f2fab34628e…）"
+   },
+   "source_refs": [
+    "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+    "华泰证券《金工研究：财务质量因子在行业配置中的应用》2018-08-17，林晓明、李聪"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf"
+    }
+   ],
+   "added_at": "2026-12-22",
+   "src_type": "券商研报",
+   "is_new": true
+  },
+  {
+   "factor_id": "HM:行业盈利质量因子 单季度ROA 同比增量",
+   "name_cn": "行业盈利质量因子 单季度ROA 同比增量",
+   "name_en": "",
+   "category": "盈利质量",
+   "subcategory": "行业",
+   "data_source": "Wind 财务季度数据 + 行业分类（27 个行业）",
+   "frequency": "",
+   "coverage": "A股行业层面（非个股）（未实测）",
+   "history_start": "",
+   "definition": "",
+   "calc_logic": "单季度总资产净利率（ROA）同比增量（原文因子代码 qfa_roa_yoy），行业层面聚合后做截面排序",
+   "formula_expr": "单季度总资产净利率（ROA）同比增量（原文因子代码 qfa_roa_yoy），行业层面聚合后做截面排序",
+   "formula_latex": "",
+   "formula_impl": "单季度总资产净利率（ROA）同比增量（原文因子代码 qfa_roa_yoy），行业层面聚合后做截面排序",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：RankIC 均值 10.53%（T 值 2.46、胜率 64.52%）、IC 均值 10.16%；截面月频；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "行业配置口径（27 行业等权基准），非个股因子；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）。年化超额收益 1.18%–3.84%，年化波动 29%–31%，超额有限但稳定。",
+   "metrics": {
+    "icir_basis": "RankIC 均值 10.53%（T 值 2.46、胜率 64.52%）、IC 均值 10.16%；截面月频；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）",
+    "ic": "10.53",
+    "evidence": "p12 图表8：RankIC 均值 10.53%、IC 均值 10.16%、T 值 2.46、胜率 64.52%；因子代码见 p16 图表14（sha256 1e366f2fab34628e…）"
+   },
+   "source_refs": [
+    "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+    "华泰证券《金工研究：财务质量因子在行业配置中的应用》2018-08-17，林晓明、李聪"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf"
+    }
+   ],
+   "added_at": "2026-12-22",
+   "src_type": "券商研报",
+   "is_new": true
+  },
+  {
+   "factor_id": "HM:行业盈利质量因子 销售净利率 TTM 环比增量",
+   "name_cn": "行业盈利质量因子 销售净利率 TTM 环比增量",
+   "name_en": "",
+   "category": "盈利质量",
+   "subcategory": "行业",
+   "data_source": "Wind 财务季度数据 + 行业分类（27 个行业）",
+   "frequency": "",
+   "coverage": "A股行业层面（非个股）（未实测）",
+   "history_start": "",
+   "definition": "",
+   "calc_logic": "销售净利率（TTM）环比增量（原文因子代码 netprofitmargin_ttm_qoq），行业层面聚合后做截面排序",
+   "formula_expr": "销售净利率（TTM）环比增量（原文因子代码 netprofitmargin_ttm_qoq），行业层面聚合后做截面排序",
+   "formula_latex": "",
+   "formula_impl": "销售净利率（TTM）环比增量（原文因子代码 netprofitmargin_ttm_qoq），行业层面聚合后做截面排序",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：RankIC 均值 9.18%（T 值 2.31、胜率 74.19%）、IC 均值 6.33%；截面月频；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "行业配置口径（27 行业等权基准），非个股因子；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）。年化超额收益 1.18%–3.84%，年化波动 29%–31%，超额有限但稳定。",
+   "metrics": {
+    "icir_basis": "RankIC 均值 9.18%（T 值 2.31、胜率 74.19%）、IC 均值 6.33%；截面月频；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）",
+    "ic": "9.18",
+    "evidence": "p12 图表8：RankIC 均值 9.18%、IC 均值 6.33%、T 值 2.31、胜率 74.19%；因子代码见 p16 图表14（sha256 1e366f2fab34628e…）"
+   },
+   "source_refs": [
+    "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+    "华泰证券《金工研究：财务质量因子在行业配置中的应用》2018-08-17，林晓明、李聪"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf"
+    }
+   ],
+   "added_at": "2026-12-22",
+   "src_type": "券商研报",
+   "is_new": true
+  },
+  {
+   "factor_id": "HM:行业盈利质量因子 销售毛利率累计值同比增量",
+   "name_cn": "行业盈利质量因子 销售毛利率累计值同比增量",
+   "name_en": "",
+   "category": "盈利质量",
+   "subcategory": "行业",
+   "data_source": "Wind 财务季度数据 + 行业分类（27 个行业）",
+   "frequency": "",
+   "coverage": "A股行业层面（非个股）（未实测）",
+   "history_start": "",
+   "definition": "",
+   "calc_logic": "销售毛利率（累计值）同比增量（原文因子代码 grossprofitmargin_yoy），行业层面聚合后做截面排序",
+   "formula_expr": "销售毛利率（累计值）同比增量（原文因子代码 grossprofitmargin_yoy），行业层面聚合后做截面排序",
+   "formula_latex": "",
+   "formula_impl": "销售毛利率（累计值）同比增量（原文因子代码 grossprofitmargin_yoy），行业层面聚合后做截面排序",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：RankIC 均值 7.38%（T 值 2.20、胜率 64.52%）、IC 均值 7.21%；截面月频；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "行业配置口径（27 行业等权基准），非个股因子；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）。年化超额收益 1.18%–3.84%，年化波动 29%–31%，超额有限但稳定。",
+   "metrics": {
+    "icir_basis": "RankIC 均值 7.38%（T 值 2.20、胜率 64.52%）、IC 均值 7.21%；截面月频；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）",
+    "ic": "7.38",
+    "evidence": "p12 图表8：RankIC 均值 7.38%、IC 均值 7.21%、T 值 2.20、胜率 64.52%；因子代码见 p16 图表14（sha256 1e366f2fab34628e…）"
+   },
+   "source_refs": [
+    "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+    "华泰证券《金工研究：财务质量因子在行业配置中的应用》2018-08-17，林晓明、李聪"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf"
+    }
+   ],
+   "added_at": "2026-12-22",
+   "src_type": "券商研报",
+   "is_new": true
+  },
+  {
+   "factor_id": "HM:行业成长因子 营业收入 TTM 同比增长率增速",
+   "name_cn": "行业成长因子 营业收入 TTM 同比增长率增速",
+   "name_en": "",
+   "category": "基本面",
+   "subcategory": "成长（行业）",
+   "data_source": "Wind 财务季度数据 + 行业分类（27 个行业）",
+   "frequency": "",
+   "coverage": "A股行业层面（非个股）（未实测）",
+   "history_start": "",
+   "definition": "",
+   "calc_logic": "营业收入（TTM）同比增长率的增速（二阶变化）（原文因子代码 or_ttm2_yoygr_qoq），行业层面聚合后做截面排序",
+   "formula_expr": "营业收入（TTM）同比增长率的增速（二阶变化）（原文因子代码 or_ttm2_yoygr_qoq），行业层面聚合后做截面排序",
+   "formula_latex": "",
+   "formula_impl": "营业收入（TTM）同比增长率的增速（二阶变化）（原文因子代码 or_ttm2_yoygr_qoq），行业层面聚合后做截面排序",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：RankIC 均值 11.28%（T 值 3.16、胜率 64.52%）、IC 均值 7.57%；截面月频；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "行业配置口径（27 行业等权基准），非个股因子；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）。年化超额收益 1.18%–3.84%，年化波动 29%–31%，超额有限但稳定。",
+   "metrics": {
+    "icir_basis": "RankIC 均值 11.28%（T 值 3.16、胜率 64.52%）、IC 均值 7.57%；截面月频；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）",
+    "ic": "11.28",
+    "evidence": "p13 图表10：RankIC 均值 11.28%、IC 均值 7.57%、T 值 3.16、胜率 64.52%；因子代码见 p16 图表14（sha256 1e366f2fab34628e…）"
+   },
+   "source_refs": [
+    "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+    "华泰证券《金工研究：财务质量因子在行业配置中的应用》2018-08-17，林晓明、李聪"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf"
+    }
+   ],
+   "added_at": "2026-12-22",
+   "src_type": "券商研报",
+   "is_new": true
+  },
+  {
+   "factor_id": "HM:行业成长因子 归母净利润累计值同比增长率增速",
+   "name_cn": "行业成长因子 归母净利润累计值同比增长率增速",
+   "name_en": "",
+   "category": "基本面",
+   "subcategory": "成长（行业）",
+   "data_source": "Wind 财务季度数据 + 行业分类（27 个行业）",
+   "frequency": "",
+   "coverage": "A股行业层面（非个股）（未实测）",
+   "history_start": "",
+   "definition": "",
+   "calc_logic": "归母净利润（累计值）同比增长率的增速（原文因子代码 np_belongto_parcomsh_yoygr_qoq），行业层面聚合后做截面排序",
+   "formula_expr": "归母净利润（累计值）同比增长率的增速（原文因子代码 np_belongto_parcomsh_yoygr_qoq），行业层面聚合后做截面排序",
+   "formula_latex": "",
+   "formula_impl": "归母净利润（累计值）同比增长率的增速（原文因子代码 np_belongto_parcomsh_yoygr_qoq），行业层面聚合后做截面排序",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：RankIC 均值 11.12%（T 值 3.71、胜率 77.42%）、IC 均值 3.42%；截面月频；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "行业配置口径（27 行业等权基准），非个股因子；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）。年化超额收益 1.18%–3.84%，年化波动 29%–31%，超额有限但稳定。",
+   "metrics": {
+    "icir_basis": "RankIC 均值 11.12%（T 值 3.71、胜率 77.42%）、IC 均值 3.42%；截面月频；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）",
+    "ic": "11.12",
+    "evidence": "p13 图表10：RankIC 均值 11.12%、IC 均值 3.42%、T 值 3.71、胜率 77.42%；因子代码见 p16 图表14（sha256 1e366f2fab34628e…）"
+   },
+   "source_refs": [
+    "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+    "华泰证券《金工研究：财务质量因子在行业配置中的应用》2018-08-17，林晓明、李聪"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf"
+    }
+   ],
+   "added_at": "2026-12-22",
+   "src_type": "券商研报",
+   "is_new": true
+  },
+  {
+   "factor_id": "HM:行业财务杠杆因子 资产负债率同比增量",
+   "name_cn": "行业财务杠杆因子 资产负债率同比增量",
+   "name_en": "",
+   "category": "基本面",
+   "subcategory": "杠杆（行业）",
+   "data_source": "Wind 财务季度数据 + 行业分类（27 个行业）",
+   "frequency": "",
+   "coverage": "A股行业层面（非个股）（未实测）",
+   "history_start": "",
+   "definition": "",
+   "calc_logic": "资产负债率同比增量（负向，取反后使用）（原文因子代码 debttoassets_yoy），行业层面聚合后做截面排序",
+   "formula_expr": "资产负债率同比增量（负向，取反后使用）（原文因子代码 debttoassets_yoy），行业层面聚合后做截面排序",
+   "formula_latex": "",
+   "formula_impl": "资产负债率同比增量（负向，取反后使用）（原文因子代码 debttoassets_yoy），行业层面聚合后做截面排序",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：RankIC 均值 7.22%（T 值 1.73、胜率 64.52%）、IC 均值 7.26%；截面月频；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "行业配置口径（27 行业等权基准），非个股因子；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）。年化超额收益 1.18%–3.84%，年化波动 29%–31%，超额有限但稳定。",
+   "metrics": {
+    "icir_basis": "RankIC 均值 7.22%（T 值 1.73、胜率 64.52%）、IC 均值 7.26%；截面月频；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）",
+    "ic": "7.22",
+    "evidence": "p14 图表11：RankIC 均值 7.22%、IC 均值 7.26%、T 值 1.73、胜率 64.52%；因子代码见 p16 图表14（sha256 1e366f2fab34628e…）"
+   },
+   "source_refs": [
+    "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+    "华泰证券《金工研究：财务质量因子在行业配置中的应用》2018-08-17，林晓明、李聪"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf"
+    }
+   ],
+   "added_at": "2026-12-22",
+   "src_type": "券商研报",
+   "is_new": true
+  },
+  {
+   "factor_id": "HM:行业营运效率因子 总资产周转率同比增量",
+   "name_cn": "行业营运效率因子 总资产周转率同比增量",
+   "name_en": "",
+   "category": "基本面",
+   "subcategory": "营运（行业）",
+   "data_source": "Wind 财务季度数据 + 行业分类（27 个行业）",
+   "frequency": "",
+   "coverage": "A股行业层面（非个股）（未实测）",
+   "history_start": "",
+   "definition": "",
+   "calc_logic": "总资产周转率同比增量（原文因子代码 assetsturn_yoy），行业层面聚合后做截面排序",
+   "formula_expr": "总资产周转率同比增量（原文因子代码 assetsturn_yoy），行业层面聚合后做截面排序",
+   "formula_latex": "",
+   "formula_impl": "总资产周转率同比增量（原文因子代码 assetsturn_yoy），行业层面聚合后做截面排序",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：RankIC 均值 5.65%（T 值 1.36、胜率 58.06%）、IC 均值 2.90%；截面月频；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "中",
+   "next_step": "行业配置口径（27 行业等权基准），非个股因子；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）。年化超额收益 1.18%–3.84%，年化波动 29%–31%，超额有限但稳定。",
+   "metrics": {
+    "icir_basis": "RankIC 均值 5.65%（T 值 1.36、胜率 58.06%）、IC 均值 2.90%；截面月频；样本 2008/4/30–2018/8/13（截面月频，27 个行业等权基准）",
+    "ic": "5.65",
+    "evidence": "p14 图表11：RankIC 均值 5.65%、IC 均值 2.90%、T 值 1.36、胜率 58.06%；因子代码见 p16 图表14（sha256 1e366f2fab34628e…）"
+   },
+   "source_refs": [
+    "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+    "华泰证券《金工研究：财务质量因子在行业配置中的应用》2018-08-17，林晓明、李聪"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接",
+     "url": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf"
+    }
+   ],
+   "added_at": "2026-12-22",
    "src_type": "券商研报",
    "is_new": true
   },
@@ -5267,6 +6044,181 @@
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/Interpretable_Systematic_Risk_around_the_Clock_v2_.pdf"
   },
   {
+   "factor_id": "HM:价量背离因子 Alpha13（收盘价与成交量秩协方差）",
+   "name_cn": "价量背离因子 Alpha13（收盘价与成交量秩协方差）",
+   "name_en": "",
+   "category": "技术",
+   "subcategory": "量价",
+   "data_source": "日频 OPEN/CLOSE/HIGH/LOW/VOLUME/VWAP，全A 股票池，T=20 交易日（月频）调仓",
+   "frequency": "",
+   "coverage": "A股全A（本库实测池：沪深300 成分 300 只）",
+   "history_start": "2020-01-02",
+   "definition": "",
+   "formula_expr": "-1 * rank(covariance(rank(CLOSE), rank(VOLUME), 5))",
+   "formula_latex": "",
+   "formula_impl": "-1 * rank(covariance(rank(CLOSE), rank(VOLUME), 5))",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
+  },
+  {
+   "factor_id": "HM:价量背离因子 Alpha3（开盘价与成交量秩相关）",
+   "name_cn": "价量背离因子 Alpha3（开盘价与成交量秩相关）",
+   "name_en": "",
+   "category": "技术",
+   "subcategory": "量价",
+   "data_source": "日频 OPEN/CLOSE/HIGH/LOW/VOLUME/VWAP，全A 股票池，T=20 交易日（月频）调仓",
+   "frequency": "",
+   "coverage": "A股全A（本库实测池：沪深300 成分 300 只）",
+   "history_start": "2020-01-02",
+   "definition": "",
+   "formula_expr": "-1 * correlation(rank(OPEN), rank(VOLUME), 10)",
+   "formula_latex": "",
+   "formula_impl": "-1 * correlation(rank(OPEN), rank(VOLUME), 10)",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
+  },
+  {
+   "factor_id": "HM:价量背离因子 Alpha16（最高价与成交量秩协方差）",
+   "name_cn": "价量背离因子 Alpha16（最高价与成交量秩协方差）",
+   "name_en": "",
+   "category": "技术",
+   "subcategory": "量价",
+   "data_source": "日频 OPEN/CLOSE/HIGH/LOW/VOLUME/VWAP，全A 股票池，T=20 交易日（月频）调仓",
+   "frequency": "",
+   "coverage": "A股全A（本库实测池：沪深300 成分 300 只）",
+   "history_start": "2020-01-02",
+   "definition": "",
+   "formula_expr": "-1 * rank(covariance(rank(HIGH), rank(VOLUME), 5))",
+   "formula_latex": "",
+   "formula_impl": "-1 * rank(covariance(rank(HIGH), rank(VOLUME), 5))",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
+  },
+  {
+   "factor_id": "HM:价量背离因子 Alpha55（收盘价区间位置与成交量秩相关）",
+   "name_cn": "价量背离因子 Alpha55（收盘价区间位置与成交量秩相关）",
+   "name_en": "",
+   "category": "技术",
+   "subcategory": "量价",
+   "data_source": "日频 OPEN/CLOSE/HIGH/LOW/VOLUME/VWAP，全A 股票池，T=20 交易日（月频）调仓",
+   "frequency": "",
+   "coverage": "A股全A（本库实测池：沪深300 成分 300 只）",
+   "history_start": "2020-01-02",
+   "definition": "",
+   "formula_expr": "-1 * correlation(rank((CLOSE - ts_min(LOW, 12)) / (ts_max(HIGH, 12) - ts_min(LOW, 12))), rank(VOLUME), 6)",
+   "formula_latex": "",
+   "formula_impl": "-1 * correlation(rank((CLOSE - ts_min(LOW, 12)) / (ts_max(HIGH, 12) - ts_min(LOW, 12))), rank(VOLUME), 6)",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
+  },
+  {
+   "factor_id": "HM:价量背离因子 Alpha44（最高价与成交量秩相关）",
+   "name_cn": "价量背离因子 Alpha44（最高价与成交量秩相关）",
+   "name_en": "",
+   "category": "技术",
+   "subcategory": "量价",
+   "data_source": "日频 OPEN/CLOSE/HIGH/LOW/VOLUME/VWAP，全A 股票池，T=20 交易日（月频）调仓",
+   "frequency": "",
+   "coverage": "A股全A（本库实测池：沪深300 成分 300 只）",
+   "history_start": "2020-01-02",
+   "definition": "",
+   "formula_expr": "-1 * correlation(HIGH, rank(VOLUME), 5)",
+   "formula_latex": "",
+   "formula_impl": "-1 * correlation(HIGH, rank(VOLUME), 5)",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
+  },
+  {
+   "factor_id": "HM:价量背离因子 Alpha50（成交量与均价秩相关的时序最大值）",
+   "name_cn": "价量背离因子 Alpha50（成交量与均价秩相关的时序最大值）",
+   "name_en": "",
+   "category": "技术",
+   "subcategory": "量价",
+   "data_source": "日频 OPEN/CLOSE/HIGH/LOW/VOLUME/VWAP，全A 股票池，T=20 交易日（月频）调仓",
+   "frequency": "",
+   "coverage": "A股全A（本库实测池：沪深300 成分 300 只）",
+   "history_start": "2020-01-02",
+   "definition": "",
+   "formula_expr": "-1 * ts_max(rank(correlation(rank(VOLUME), rank(VWAP), 5)), 5)",
+   "formula_latex": "",
+   "formula_impl": "-1 * ts_max(rank(correlation(rank(VOLUME), rank(VWAP), 5)), 5)",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
+  },
+  {
+   "factor_id": "HM:价量背离因子 Alpha15（最高价与成交量秩相关 3 日求和）",
+   "name_cn": "价量背离因子 Alpha15（最高价与成交量秩相关 3 日求和）",
+   "name_en": "",
+   "category": "技术",
+   "subcategory": "量价",
+   "data_source": "日频 OPEN/CLOSE/HIGH/LOW/VOLUME/VWAP，全A 股票池，T=20 交易日（月频）调仓",
+   "frequency": "",
+   "coverage": "A股全A（本库实测池：沪深300 成分 300 只）",
+   "history_start": "2020-01-02",
+   "definition": "",
+   "formula_expr": "-1 * sum(rank(correlation(rank(HIGH), rank(VOLUME), 3)), 3)",
+   "formula_latex": "",
+   "formula_impl": "-1 * sum(rank(correlation(rank(HIGH), rank(VOLUME), 3)), 3)",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
+  },
+  {
    "factor_id": "HM:产能周期文本因子",
    "name_cn": "产能周期文本因子",
    "name_en": "",
@@ -6189,6 +7141,206 @@
    "trust_tier": "未评级",
    "priority": "中",
    "link_original": "https://www.fxbaogao.com/detail/5962929",
+   "link_archive": ""
+  },
+  {
+   "factor_id": "HM:行业盈利质量因子 ROE_TTM 环比增量",
+   "name_cn": "行业盈利质量因子 ROE_TTM 环比增量",
+   "name_en": "",
+   "category": "盈利质量",
+   "subcategory": "行业",
+   "data_source": "Wind 财务季度数据 + 行业分类（27 个行业）",
+   "frequency": "",
+   "coverage": "A股行业层面（非个股）（未实测）",
+   "history_start": "",
+   "definition": "",
+   "formula_expr": "净资产收益率（TTM）环比增量，行业层面市值加权（原文因子代码 roe_ttm_qoq），行业层面聚合后做截面排序",
+   "formula_latex": "",
+   "formula_impl": "净资产收益率（TTM）环比增量，行业层面市值加权（原文因子代码 roe_ttm_qoq），行业层面聚合后做截面排序",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+   "link_archive": ""
+  },
+  {
+   "factor_id": "HM:行业盈利质量因子 单季度ROA 同比增量",
+   "name_cn": "行业盈利质量因子 单季度ROA 同比增量",
+   "name_en": "",
+   "category": "盈利质量",
+   "subcategory": "行业",
+   "data_source": "Wind 财务季度数据 + 行业分类（27 个行业）",
+   "frequency": "",
+   "coverage": "A股行业层面（非个股）（未实测）",
+   "history_start": "",
+   "definition": "",
+   "formula_expr": "单季度总资产净利率（ROA）同比增量（原文因子代码 qfa_roa_yoy），行业层面聚合后做截面排序",
+   "formula_latex": "",
+   "formula_impl": "单季度总资产净利率（ROA）同比增量（原文因子代码 qfa_roa_yoy），行业层面聚合后做截面排序",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+   "link_archive": ""
+  },
+  {
+   "factor_id": "HM:行业盈利质量因子 销售净利率 TTM 环比增量",
+   "name_cn": "行业盈利质量因子 销售净利率 TTM 环比增量",
+   "name_en": "",
+   "category": "盈利质量",
+   "subcategory": "行业",
+   "data_source": "Wind 财务季度数据 + 行业分类（27 个行业）",
+   "frequency": "",
+   "coverage": "A股行业层面（非个股）（未实测）",
+   "history_start": "",
+   "definition": "",
+   "formula_expr": "销售净利率（TTM）环比增量（原文因子代码 netprofitmargin_ttm_qoq），行业层面聚合后做截面排序",
+   "formula_latex": "",
+   "formula_impl": "销售净利率（TTM）环比增量（原文因子代码 netprofitmargin_ttm_qoq），行业层面聚合后做截面排序",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+   "link_archive": ""
+  },
+  {
+   "factor_id": "HM:行业盈利质量因子 销售毛利率累计值同比增量",
+   "name_cn": "行业盈利质量因子 销售毛利率累计值同比增量",
+   "name_en": "",
+   "category": "盈利质量",
+   "subcategory": "行业",
+   "data_source": "Wind 财务季度数据 + 行业分类（27 个行业）",
+   "frequency": "",
+   "coverage": "A股行业层面（非个股）（未实测）",
+   "history_start": "",
+   "definition": "",
+   "formula_expr": "销售毛利率（累计值）同比增量（原文因子代码 grossprofitmargin_yoy），行业层面聚合后做截面排序",
+   "formula_latex": "",
+   "formula_impl": "销售毛利率（累计值）同比增量（原文因子代码 grossprofitmargin_yoy），行业层面聚合后做截面排序",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+   "link_archive": ""
+  },
+  {
+   "factor_id": "HM:行业成长因子 营业收入 TTM 同比增长率增速",
+   "name_cn": "行业成长因子 营业收入 TTM 同比增长率增速",
+   "name_en": "",
+   "category": "基本面",
+   "subcategory": "成长（行业）",
+   "data_source": "Wind 财务季度数据 + 行业分类（27 个行业）",
+   "frequency": "",
+   "coverage": "A股行业层面（非个股）（未实测）",
+   "history_start": "",
+   "definition": "",
+   "formula_expr": "营业收入（TTM）同比增长率的增速（二阶变化）（原文因子代码 or_ttm2_yoygr_qoq），行业层面聚合后做截面排序",
+   "formula_latex": "",
+   "formula_impl": "营业收入（TTM）同比增长率的增速（二阶变化）（原文因子代码 or_ttm2_yoygr_qoq），行业层面聚合后做截面排序",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+   "link_archive": ""
+  },
+  {
+   "factor_id": "HM:行业成长因子 归母净利润累计值同比增长率增速",
+   "name_cn": "行业成长因子 归母净利润累计值同比增长率增速",
+   "name_en": "",
+   "category": "基本面",
+   "subcategory": "成长（行业）",
+   "data_source": "Wind 财务季度数据 + 行业分类（27 个行业）",
+   "frequency": "",
+   "coverage": "A股行业层面（非个股）（未实测）",
+   "history_start": "",
+   "definition": "",
+   "formula_expr": "归母净利润（累计值）同比增长率的增速（原文因子代码 np_belongto_parcomsh_yoygr_qoq），行业层面聚合后做截面排序",
+   "formula_latex": "",
+   "formula_impl": "归母净利润（累计值）同比增长率的增速（原文因子代码 np_belongto_parcomsh_yoygr_qoq），行业层面聚合后做截面排序",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+   "link_archive": ""
+  },
+  {
+   "factor_id": "HM:行业财务杠杆因子 资产负债率同比增量",
+   "name_cn": "行业财务杠杆因子 资产负债率同比增量",
+   "name_en": "",
+   "category": "基本面",
+   "subcategory": "杠杆（行业）",
+   "data_source": "Wind 财务季度数据 + 行业分类（27 个行业）",
+   "frequency": "",
+   "coverage": "A股行业层面（非个股）（未实测）",
+   "history_start": "",
+   "definition": "",
+   "formula_expr": "资产负债率同比增量（负向，取反后使用）（原文因子代码 debttoassets_yoy），行业层面聚合后做截面排序",
+   "formula_latex": "",
+   "formula_impl": "资产负债率同比增量（负向，取反后使用）（原文因子代码 debttoassets_yoy），行业层面聚合后做截面排序",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+   "link_archive": ""
+  },
+  {
+   "factor_id": "HM:行业营运效率因子 总资产周转率同比增量",
+   "name_cn": "行业营运效率因子 总资产周转率同比增量",
+   "name_en": "",
+   "category": "基本面",
+   "subcategory": "营运（行业）",
+   "data_source": "Wind 财务季度数据 + 行业分类（27 个行业）",
+   "frequency": "",
+   "coverage": "A股行业层面（非个股）（未实测）",
+   "history_start": "",
+   "definition": "",
+   "formula_expr": "总资产周转率同比增量（原文因子代码 assetsturn_yoy），行业层面聚合后做截面排序",
+   "formula_latex": "",
+   "formula_impl": "总资产周转率同比增量（原文因子代码 assetsturn_yoy），行业层面聚合后做截面排序",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "未标注",
+   "cycle_bucket": "未标注",
+   "frequency_raw": "",
+   "trust_tier": "未评级",
+   "priority": "中",
+   "link_original": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
    "link_archive": ""
   },
   {
