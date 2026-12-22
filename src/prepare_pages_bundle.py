@@ -126,8 +126,19 @@ def main() -> None:
         "digests": ([[n, f"digests/{n}"] for n in names if n.endswith(".md")] +
                     [[n, f"digests/{n}"] for n in names if n.endswith(".pdf")]),
     }
+    # 相关站点：条目数/PDF 数从来源库的 literature.json 实时读取，避免写死后过期
+    lit_candidates = [Path(os.path.expanduser("~/Desktop/factor-lit/data/literature.json")),
+                      Path(os.path.expanduser("~/Desktop/factor-lit/literature.json"))]
+    lit_path = next((p for p in lit_candidates if p.exists()), lit_candidates[-1])
+    lit_n = lit_pdf = 0
+    try:
+        lit_entries = json.loads(lit_path.read_text(encoding="utf-8")).get("entries", [])
+        lit_n = len(lit_entries)
+        lit_pdf = sum(1 for e in lit_entries if e.get("file_published"))
+    except Exception:
+        pass
     data["ext_links"] = [
-        ["因子文献库（69 篇 · 61 份 PDF）", "https://hanming-c.github.io/factor-lit/"],
+        [f"A股因子来源库（{lit_n} 条来源 · {lit_pdf} 份原文）", "https://hanming-c.github.io/factor-lit/"],
     ]
     html = html[:m.start(2)] + json.dumps(data, ensure_ascii=False) + html[m.end(2):]
     (PUB / "index.html").write_text(html, encoding="utf-8")
