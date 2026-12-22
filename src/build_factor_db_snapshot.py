@@ -192,7 +192,9 @@ def main() -> None:
     calc = json.loads(CALC.read_text(encoding="utf-8")) if CALC.exists() else {}
     dic = load(LIB / "因子字典.csv")
     lib = {r["因子ID"]: r for r in load(LIB / "A股中低频因子库.csv")}
-    val = {r["因子ID"]: r for r in load(LIB / "validation_summary.csv")}
+    _vp = LIB / "validation_summary.csv"
+    val = {r["ID"] if "ID" in r else r.get("因子ID", ""): r for r in load(_vp)} if _vp.exists() else {}
+    val.pop("", None)
     lit_entries = load_lit_entries()
     added_map = load_added_at()
     sample_map = load_sample()

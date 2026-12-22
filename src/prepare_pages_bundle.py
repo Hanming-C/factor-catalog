@@ -34,11 +34,10 @@ CORE = [
     ("因子库 Excel", "factor-library/A股中低频因子库.xlsx"),
     ("因子字典 PDF", "factor-library/因子字典.pdf"),
     ("因子字典 CSV", "factor-library/因子字典.csv"),
-    ("验证汇总 MD", "factor-library/validation_summary.md"),
-    ("验证汇总 CSV", "factor-library/validation_summary.csv"),
-    ("因子分类表 CSV", "factor-library/factor_library_classification.csv"),
-    ("MOM_12_1 公式说明 PDF", "factor-library/MOM_12_1_公式与验证说明.pdf"),
-    ("三色方案 A/B 对照 PDF", "docs/因子库三色方案AB对照.pdf"),
+    ("因子分类映射 CSV", "factor-library/因子字典_分类映射.csv"),
+    ("中低频频率审计 CSV", "factor-library/因子字典_频率审计.csv"),
+    ("因子来源地图 MD", "docs/因子来源地图.md"),
+    ("因子来源地图 PDF", "docs/因子来源地图.pdf"),
     ("Skill 正文：高校论文发现", "skills/university-paper-discovery_SKILL.md"),
     ("Skill 正文：券商因子方向", "skills/securities-factor-direction_SKILL.md"),
     ("Skill 正文：文献筛选与可信度加权", "skills/因子文献筛选与可信度加权_独立skill.md"),
@@ -55,7 +54,7 @@ SITE_DIRS = {"site/factor-db/data": "factor-db/data", "site/src": "src"}
 # 一并入包的生成脚本（GitHub 上备份源码，桌面丢了也能重建页面）
 SRC_SCRIPTS = ("build_factor_db_snapshot.py", "build_factor_dict_page.py",
                "build_factor_distributions.py", "qa_formula_overview.py",
-               "prepare_pages_bundle.py")
+               "prepare_pages_bundle.py", "factor_taxonomy.py", "README.md")
 # 发布的目录（保留在仓库根的文件）
 ROOT_FILES = ("README.md",)
 

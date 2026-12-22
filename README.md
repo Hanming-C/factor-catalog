@@ -1,82 +1,211 @@
-# A股中低频因子库 — 交付目录
+# 因子字典 — A 股中低频因子库
 
-> **约定：一份文档持续更新。** 更新只改原文件本身，不新建 v1/v2/日期副本；历史由 git 保存（`git log` / `git diff`），旧文件统一放 `_archive/`。
+> **定位**：只做收录、不做事先淘汰的 A 股因子概念库。把能找到的、有原文、有具体构造的中低频因子，按统一字段记下来，能追溯、能检索、能核对。
 >
-> 本目录同时是 **GitHub Pages 站点 `factor-catalog` 的源**：站点入口 `index.html` 在发布根目录，其余文件按下面四个目录归类。
+> **线上站点**：<https://hanming-c.github.io/factor-catalog/>（根 `index.html` 即「因子字典」单页，可按大类 / 子类 / 因子集 / 来源筛选）
 
-## 目录结构
+---
 
-| 目录 | 放什么 |
+## 一、当前规模（2026-12-22）
+
+| 指标 | 数值 | 说明 |
+|---|---:|---|
+| 因子总数 | **1,125** | 主表 48 条 + 候选表 1,077 条 |
+| 大类 / 子类 | **8 / 40** | 见第四节 |
+| 因子集 | **13** | 按原始出处成套收录，页面可按名点选 |
+| 中低频 | **1,122** | 需分钟/逐笔数据的 3 条单独标注 |
+| 有原文链接 | 965 | 原报告 / 论文可点开核对 |
+| 带 IC 或 ICIR 数值 | 96 | 只写原文披露或我们实测，不估算 |
+| 历史起始可考 | 134 | 最早 2008-04-30；我们的验证面板起点 2020-01-02 |
+
+来源构成：因子集 694、券商研报 221、高校论文 110、库内既有 80、自有复现 20。
+
+---
+
+## 二、收录标准（谁进、谁不进）
+
+### 2.1 三条硬门槛，缺一不收
+
+1. **能看到原文**：研报 / 论文必须有可点开的链接（券商官网 PDF、arXiv、DOI），页面同时给外链与存档副本；
+2. **有具体构造**：给出可复算的公式或明确计算口径，不接受"某类因子效果好"这类描述；
+3. **不是方法论**：因子轮动、筛选框架、组合优化方法本身不算因子，除非给出可核对的 IC/ICIR。
+
+### 2.2 以下照收，只是标注证据强度
+
+| 情况 | 处理 |
 |---|---|
-| `factor-library/` | **因子库主表与验证产物**：`A股中低频因子库.csv`（唯一主文档）、`.xlsx` 彩色视图、`因子字典.{csv,md,pdf}`、`因子字典_打印版.md`、`validation_summary.{csv,md,json}`、`factor_library_classification.csv`、`MOM_12_1_公式与验证说明.{md,pdf}` |
-| `digests/` | 每日/每周扫描日报（券商研报、高校论文、因子库更新），按日期归档，md + 同名 pdf |
-| `skills/` | 三个 skill 的正文（`university-paper-discovery_SKILL.md`、`securities-factor-direction_SKILL.md`、`因子文献筛选与可信度加权_独立skill.md`）与两份使用说明 PDF |
-| `docs/` | 工作说明、规范与报告：`2026-12-11-工作说明_因子目录与文献库.{md,pdf}`、`因子文献筛选与可信度加权规范.md`、`Notion可直接复制_表格模板.md`、`因子库三色方案AB对照.pdf`、`2026-12-14-实习生培训_因子库与目录站.md`（讲稿）、`实习生培训_流程报告_框架.md`（可填框架） |
-| `site/` | 站点构建：`因子目录.html`（模板源，含内嵌数据）、`pages_site/`（同名副本） |
-| `_archive/` | 历史版本与旧报告。**只读，不再更新。** |
+| 只有定义、没有 IC 表（如 Qlib Alpha360 的原始特征） | 收录，`metrics` 留空，`status` 标"公开定义（无原文 IC）" |
+| 海外论文的因子 | 收录，`market` 写明样本市场，**不当 A 股证据** |
+| 同一构造多个出处 | 只留一条，其余并入 `source_refs` |
+| 同一套因子多篇原文 | 归入同一 `factor_set`，不重复计数 |
 
-发布包由 `~/Desktop/agentmatrix-research/scripts/prepare_pages_bundle.py` 生成：
-它把上面的目录整树复制到 `~/Desktop/factor-catalog/`，把 `index.html` 里内嵌的文档清单改写成
-带目录前缀的路径（`factor-library/…`、`digests/…`、`skills/…`、`docs/…`），并自检**清单里每个路径都存在**才结束。
+### 2.3 去重
 
-## 主文档（原地更新，文件名不变）
+按**公式指纹**判重（归一化表达式），不只看名字；同名异构用来源后缀区分；跨批与本库双查。
 
-| 文件 | 内容 | 谁生成 |
-|---|---|---|
-| **`factor-library/A股中低频因子库.csv`** | **因子库主表**（因子ID、类别、定义、来源、优先级、ICIR_实测_日频、复现状态、状态色…） | 人工/脚本维护，**唯一主文档** |
-| `factor-library/A股中低频因子库.xlsx` | 主表的彩色视图（真实单元格底色），供阅读/打印 | `scripts/apply_status_colors.py` 原地重生成 |
-| `factor-library/因子字典.csv` / `.md` / `.pdf` | 全部因子概念按 ICIR 三层排名（A 实测 / B 原文披露 / C 无 ICIR） | `scripts/build_factor_dictionary.py` + `render_factor_dictionary_print.py` |
-| `factor-library/因子字典_打印版.md` | 窄栏打印版（供渲染 PDF） | `scripts/render_factor_dictionary_print.py` |
-| `factor-library/validation_summary.csv` / `.md` / `.json` | 验证器 8 门逐因子结果汇总 | `scripts/generate_validation_summary.py` |
-| `factor-library/factor_library_classification.csv` | 因子分类表（类别/用途/调仓频率/验证状态） | `scripts/sync_validation_to_lifecycle.py` |
-| `factor-library/MOM_12_1_公式与验证说明.md` / `.pdf` | 唯一通过因子的公式、方向、8 门证据、分年度 IC、目录字段映射 | 手工整理（数据取自 validation_result.json） |
-| `docs/因子库三色方案AB对照.pdf` | 三色方案 A/B 两版对照说明（含 48 因子 A/B 全量对照） | `scripts/render_ab_scheme_pdf.py` |
-| `site/因子目录.html` | **可按因子/来源检索的目录页**（63 条、含原文出处链接、支持搜索筛选）；发布时复制为根目录 `index.html` | `scripts/build_factor_catalog_html.py` |
+### 2.4 明确不做
 
-## 三色状态灯（统一口径）
+**不走验证器、不打通过 / 拒绝灯号、不按回测结果淘汰因子。** 字典的用途是"存一切可能的因子"；用不用、跑不跑验证，是下一步单独决定的事。
 
-| 颜色 | 含义 | 判定规则 |
-|---|---|---|
-| 🟢 绿 | **通过** | 验证器 8 门全部通过，可进入组合/跟踪 |
-| 🟡 黄 | **需要复查** | 待开发复现：缺数据源或概念未实现；补齐数据后必须重跑 8 门验证 |
-| 🔴 红 | **拒绝** | 已复现未通过：验证器明确判定未通过（IC 不显著／成本后为负／风格暴露过高等） |
+---
 
-- **A 版（严格）**：任何一门未过即判红。数量 绿1 / 黄28 / 红19。
-- **B 版（当前采用）**：唯一未过的门是成本门的因子改判黄（可改造）。数量 绿1 / 黄31 / 红16。
+## 三、中低频的判定口径
 
-刷新：`python3 scripts/apply_status_colors.py`（CSV+XLSX，`--mode A|B`）、`python3 scripts/build_factor_dictionary.py`（字典）、`python3 scripts/render_ab_scheme_pdf.py`（A/B 对照）。
+| 判定 | 条件 | 本库数量 |
+|---|---|---:|
+| 中低频 | 输入为日频或更低频（日线 / 财务 / 事件），调仓为日、周、月、季 | 1,122 |
+| 高频（标注保留） | 必须用分钟、逐笔、盘口、Level-2 数据，或构造依赖日内事件 | 3 |
 
-## 每日更新流程（原地更新，不产生新文件）
+被标注的 3 条：综合量价因子（16 个高频量价合成）、深度学习全频段融合因子、宏观新闻跳跃风险因子。
+
+字段：`freq_class`（判定）、`freq_reason`（依据）；逐条明细 `factor-library/因子字典_频率审计.csv`。
+
+---
+
+## 四、分类体系：8 大类 / 40 子类 + 13 个因子集
+
+### 4.1 大类（语义维度：这是什么因子）
+
+| 大类 | 条数 | 主要子类 |
+|---|---:|---|
+| 量价 | 872 | 滞后与滚动统计、量能与成交、价格水平回溯、动量、价量关系、均线与趋势、超买超卖、形态与区间、排序与分位、反转、关联与网络 |
+| 风险与风格 | 144 | 波动与特质风险、流动性、规模、尾部与偏度、Beta 与系统性风险 |
+| 情绪与文本 | 43 | 情绪与关注度、交易行为偏差、舆情与文本 |
+| 基本面 | 34 | 盈利质量、成长、价值、杠杆与偿债、营运效率 |
+| 机器学习 | 17 | 因子合成、深度学习预测、树模型、符号回归、时序预测 |
+| 预期与分析师 | 7 | 一致预期、覆盖与分歧、盈余惊喜 |
+| 机构与持仓 | 6 | 资金流向、公募持仓、股东行为 |
+| 事件驱动 | 2 | 指数调整、股东与治理事件 |
+
+判定顺序：**公式语义优先**（算子与输入字段）→ 名称关键词兜底。规则文件 `scripts/factor_taxonomy.py`，改规则即可重跑，不动数据。
+
+### 4.2 因子集（来源维度：这是哪一套）
+
+| 因子集 | 条数 | 原文入口 |
+|---|---:|---|
+| Qlib Alpha360 | 352 | github.com/microsoft/qlib |
+| 国泰君安 191（数量化专题之九十三） | 180 | 研报 PDF |
+| Qlib Alpha158 | 157 | github.com/microsoft/qlib |
+| WorldQuant 101（华泰多因子 11 的 A 股测试） | 101 | arXiv:1601.00991 + 华泰 crm PDF |
+| 聚宽 110 | 97 | 聚宽因子库文档 |
+| 通达信 88 | 88 | 客户端公式 |
+| 单篇研报 / 论文 | 66 | 各篇原文 |
+| Quant API 月频 | 33 | 平台字段表 |
+| 本库自有复现 | 20 | 本库 |
+| Barra CNE5 | 11 | MSCI Barra 定义 |
+| 华泰 行业财务质量（2018） | 8 | 华泰 crm PDF |
+| JQ / GM 风格族 | 8 | 聚宽 / 掘金定义 |
+| 西南证券 因子选股系列 | 4 | 研报原文 |
+
+合计 1,125 条，页面左侧「因子集」分组可逐一点选。
+
+---
+
+## 五、数据结构
+
+### 5.1 主表 `factor-library/A股中低频因子库.csv`（48 条，自有复现条目）
+
+列：`因子ID`、`一级类别`、`二级类别`、`中文名称`、`标准计算定义`、`方向 / 用途假设`、`推荐调仓频率`、`原始数据字段`、`点时可用规则`、`A 股实施注意事项`、`文献 / 报告来源`、`优先级`、`用途定位`、`ICIR_实测_日频`、`ICIR 口径`、`复现状态`。
+
+> 这 48 条是自有复现条目；其余 1,077 条在候选表。早期基于回测结果的分级文件已移入 `_archive/`，不参与字典收录判定，也不在站点导航中展示。
+
+### 5.2 候选表 `factor-library/因子字典_候选.csv`（1,077 条）
+
+`name`、`category`、`src_type`、`source`、`formula`、`data`、`market`、`ic`、`icir`、`icir_basis`、`evidence`、`status`、`prio`、`link`、`article_ok`、`sample_start`、`sample_end`、`factor_set`。
+
+### 5.3 站点数据 `factor-db/data/`
+
+| 文件 | 内容 |
+|---|---|
+| `factors.json`（约 3.1 MB） | 全量因子，35 个字段 |
+| `dictionary.csv` / `.json` | 扁平字典视图 |
+| `formulas.json` / `calc_exprs.json` | 公式 LaTeX 与实现表达式 |
+| `definitions.json` / `distributions.json` | 定义索引与分布统计 |
+
+关键字段：`factor_id`（`HM:` 命名空间）、`name_cn`、`category` / `subcategory`、`factor_set`、`freq_class`、`definition`、`formula_expr`、`calc_logic`、`data_source`、`history_start`、`source_refs` / `source_links`、`metrics`、`trust_evidence`。
+
+---
+
+## 六、仓库结构
+
+```
+factor-catalog/
+├── index.html            # 「因子字典」单页（数据内嵌，可直接打开）
+├── factor-db/            # 同页分离资源 + data/（factors.json 等，供程序读取）
+├── factor-library/       # 主表、候选表、字典 csv/md/pdf、分类映射、频率审计、移出记录
+├── digests/              # 每日 / 每周扫描日报（md + 同名 pdf）
+├── docs/                 # 规范、来源地图、培训讲稿、工作说明
+├── skills/               # 抓取与筛选 skill 正文
+└── src/                  # 站点构建源码（数据快照、页面生成、打包）
+```
+
+---
+
+## 七、更新与自动化
+
+### 7.1 日常流程（原地更新，不产生 v2 / 日期副本）
 
 ```bash
 cd ~/Desktop/agentmatrix-research
 
-# 1) 新因子写入主表（自动去重、原子写入）
-python3 scripts/append_digest_factors_to_library.py
+# 1) 新因子入候选表（校验：名称 / 公式 / 来源 / 原文链接 / 非因子拦截 / 同名去重）
+python3 scripts/add_dict_factors.py <payload.json>
 
-# 2) 跑验证器（新因子）
-bash scripts/run_digest_validations.sh
-
-# 3) 重生成汇总 / 字典 / 分类（覆盖同名文件）
-python3 scripts/generate_validation_summary.py
+# 2) 重建字典 → 数据快照 → 单页
 python3 scripts/build_factor_dictionary.py
-python3 scripts/render_factor_dictionary_print.py
-python3 scripts/sync_validation_to_lifecycle.py
+python3 scripts/build_factor_db_snapshot.py   # 分类、频率判定、因子集在此统一计算
+python3 scripts/build_factor_dict_page.py     # 公式渲染为 SVG
 
-# 4) 重建发布包（因子目录.html → index.html，带目录前缀 + 自检）
+# 3) 打包 + 发布（脚本自检清单里每个路径都存在）
 python3 scripts/prepare_pages_bundle.py
-
-# 5) 提交历史（代替 v2/bak 副本）
-cd ~/Desktop/quant_research && git add -A && git commit -m "因子库更新 $(date +%F)"
 ```
 
-## 扫描频率
+### 7.2 定时任务（北京时间）
 
-两个定时任务已由**每日**改为**每周一**执行（北京时间 09:00 高校论文 / 09:30 券商研报），日报按日期归档在 `digests/`。
+| 任务 | 频率 | 产出 |
+|---|---|---|
+| 高校因子论文扫描 | 每周一 09:00 | `digests/YYYY-MM-DD-高校论文.{md,pdf}` |
+| 券商研报因子方向 | 每周一 09:30 | `digests/YYYY-MM-DD-券商研报.{md,pdf}` |
+| 四处一致性检查 | 每日 09:00 | 本机 / 桌面 / GitHub / wolai 差异 |
 
-## 数据来源与口径
+### 7.3 抓取来源（都可点开核对）
 
-- **真实 A 股数据**：新浪财经（akshare），沪深300 成分股 300 只，2020-01-02 ~ 2026-08-31，qfq 复权。
-- **验证器**：`research_core.factor_lab.cli validate`，8 门（coverage/rank_ic/oos_seal/style_r2/residual_ic/cost_adjusted_return/dd_vol_ratio/parameter_perturbation）。
-- **⚠️ 口径提醒**：合成面板的 `turnover_20d`（ICIR 3.19）是注入信号，**已排除**，不参与任何排名。
-- **⚠️ 范围提醒**：A 层 ICIR 只代表沪深300 大盘池，小盘 alpha（如 KPLUS）在此池天然测不到。
+- 券商：华泰 `crm.htsc.com.cn`、海通 `htsec.com`、国泰君安（guorn 报告 PDF）、东方财富研报检索 API；
+- 论文：arXiv `q-fin.PM / q-fin.ST`、Crossref API、Open Source Asset Pricing（美股样本，仅作假设来源）；
+- 因子集：Qlib、聚宽、通达信公式、Barra 文档。
+
+入口与优先级详见 `docs/因子来源地图.md`。
+
+---
+
+## 八、数值口径（重要）
+
+1. **原文披露值与我们的复现值分列**，互不覆盖；`metrics` 里带口径字段，不混写。
+2. **Rank IC ≠ ICIR**：前者是秩相关系数，后者是 IC 的均值 / 标准差；两者分字段，不互相折算。
+3. **不编数**：没有原文 IC 的条目 `metrics` 留空并标"公开定义（无原文 IC）"，绝不填估值。
+4. **市场标注**：非 A 股样本必须写 `market`，不得混入 A 股结论。
+
+---
+
+## 九、边界
+
+- 只做**中国 A 股**；海外研究只作方法与假设来源，制度差异（T+1、涨跌幅、做空受限）需另行核对。
+- 只发布到个人仓库 `Hanming-C/factor-catalog`，不向组织仓库或他人仓库提交数据。
+- 来源一律写**原始出处**（研报标题 + 机构 + 日期 / 论文 + arXiv 号 / 因子集名），不写聚合平台名。
+
+---
+
+## 十、已知缺口（下一步）
+
+| 缺口 | 现状 | 计划 |
+|---|---|---|
+| 变化周期字段 | `cycle_bucket` 未标注 1,077 条 | 按公式窗口长度批量推断（日 / 周 / 月 / 季） |
+| 无 IC 证据条目 | 约 1,000 条只有定义 | 按来源地图 P0 补海通 / 华泰分册，把研报占比提到 35% 以上 |
+| 站点体量 | 单页 3.9 MB、数据内联 | 上万条前改为外部 JSON 按需加载 + 列表虚拟滚动 |
+| 分类均衡 | 量价占 78%（来源结构决定） | 补基本面 / 预期 / 事件类后再看是否拆子类 |
+
+---
+
+## 十一、归档与历史
+
+`_archive/` 存放 2026-12 上旬的早期评估产物（按回测结果给因子分级的那一套），只读、不再更新，也不出现在站点导航里；现行标准以本 README 为准。
