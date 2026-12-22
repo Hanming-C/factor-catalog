@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T14:33:30+08:00",
+ "generated_at": "2026-12-22T14:42:04+08:00",
  "mode": "static-snapshot",
  "note": "自有因子字典快照：收录口径为「多多益善」，只要文献/研报给出因子定义与 IC / IR 值即可入库，不走验证器，因此不输出三色/门禁/分级字段；字段为自有一套（因子 ID / 名称 / 大类·子类 / 数据来源 / 频率·覆盖 / 样本起始 / 定义 / 公式 / 逻辑 / 应用 / 注意 / 来源与原文链接），分类按因子变化周期。",
  "stats": {
@@ -71,12 +71,18 @@
     "[Detzel 2026-11-30 SSRN 7731819；库内 IVOL_60 补全]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献（Detzel） · 可打开（文献库存档）",
+     "url": "https://doi.org/10.2139/ssrn.7731819"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -122,12 +128,23 @@
     "[方正证券 2026-11-29 综合量价；东吴 2026-12-03 影线讨论]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献（东吴） · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献（方正）",
+     "url": "https://finance.sina.com.cn/roll/2026-12-01/doc-inkarnqf2924307.shtml"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -173,12 +190,18 @@
     "[8]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献 [8] · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -224,12 +247,23 @@
     "[8][9]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献 [8] · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9]",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -275,12 +309,28 @@
     "[5][8][9][10]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献 [5] · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [8]",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9]",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -326,12 +376,28 @@
     "[5][8][9][10]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献 [5] · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [8]",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9]",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -377,12 +443,23 @@
     "[5][8][10]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献 [5] · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [8]",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -428,12 +505,18 @@
     "[8]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献 [8] · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -479,12 +562,18 @@
     "[8][10]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献 [8] · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -530,12 +619,23 @@
     "[5][8][10]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献 [5] · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [8]",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -581,12 +681,28 @@
     "[5][7][8]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献 [5] · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [7]",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [8]",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -632,12 +748,23 @@
     "[8][9]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献 [8] · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9]",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -683,12 +810,23 @@
     "[5][8][10]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献 [5] · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [8]",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -737,9 +875,9 @@
    "source_links": [],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "来源未存档（有引用无原件）",
+   "link_note": "已登记原文出处，但文献库暂无对应 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -785,12 +923,18 @@
     "[东吴证券 2026-12-03 《PLUS的新K线》]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献（东吴） · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -836,12 +980,23 @@
     "[8][9]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献 [8] · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9]",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -887,12 +1042,18 @@
     "[东吴证券 2026-12-03 《PLUS的新K线》]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献（东吴） · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -938,12 +1099,18 @@
     "[东吴证券 2026-12-03 《技术分析拥抱选股因子(十七)：PLUS的新K线》]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献（东吴） · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -989,12 +1156,28 @@
     "[5][8][9]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献 [5] · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [8]",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+    },
+    {
+     "kind": "原文",
+     "label": "原始文献 [9]",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -1040,12 +1223,18 @@
     "[东吴证券 2026-12-03 《PLUS的新K线》]",
     "deterministic_validation on CSI300 real data 2020-2026"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原始文献（东吴） · 可打开（文献库存档）",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf"
+    }
+   ],
    "added_at": "",
    "src_type": "自有复现（真实A股）",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "本库自有复现",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -4609,6 +4798,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://www.atlantis-press.com/article/126028794.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · Investor Factors in the Chinese A-Share Market",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/ICIFDE2026_Investor_Factors_China_A_Share_PCA_Institutional_Holdings.pdf"
     }
    ],
    "added_at": "2026-12-14",
@@ -11251,6 +11445,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -11304,6 +11503,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -11357,6 +11561,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -11410,6 +11619,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -11463,6 +11677,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -11516,6 +11735,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -11569,6 +11793,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -11622,6 +11851,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -11675,6 +11909,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -11728,6 +11967,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -11781,6 +12025,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -11834,6 +12083,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -11887,6 +12141,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -11940,6 +12199,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -11993,6 +12257,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12046,6 +12315,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12099,6 +12373,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12152,6 +12431,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12205,6 +12489,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12258,6 +12547,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12311,6 +12605,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12364,6 +12663,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12417,6 +12721,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12470,6 +12779,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12523,6 +12837,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12576,6 +12895,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12629,6 +12953,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12682,6 +13011,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12735,6 +13069,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12788,6 +13127,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12841,6 +13185,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12894,6 +13243,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -12947,6 +13301,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13000,6 +13359,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13053,6 +13417,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13106,6 +13475,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13159,6 +13533,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13212,6 +13591,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13265,6 +13649,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13318,6 +13707,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13371,6 +13765,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13424,6 +13823,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13477,6 +13881,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13530,6 +13939,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13583,6 +13997,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13636,6 +14055,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13689,6 +14113,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13742,6 +14171,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13795,6 +14229,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13848,6 +14287,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13901,6 +14345,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -13954,6 +14403,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14007,6 +14461,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14060,6 +14519,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14113,6 +14577,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14166,6 +14635,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14219,6 +14693,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14272,6 +14751,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14325,6 +14809,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14378,6 +14867,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14431,6 +14925,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14484,6 +14983,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14537,6 +15041,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14590,6 +15099,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14643,6 +15157,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14696,6 +15215,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14749,6 +15273,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14802,6 +15331,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14855,6 +15389,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14908,6 +15447,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -14961,6 +15505,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15014,6 +15563,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15067,6 +15621,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15120,6 +15679,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15173,6 +15737,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15226,6 +15795,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15279,6 +15853,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15332,6 +15911,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15385,6 +15969,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15438,6 +16027,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15491,6 +16085,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15544,6 +16143,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15597,6 +16201,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15650,6 +16259,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15703,6 +16317,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15756,6 +16375,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15809,6 +16433,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15862,6 +16491,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15915,6 +16549,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -15968,6 +16607,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16021,6 +16665,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16074,6 +16723,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16127,6 +16781,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16180,6 +16839,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16233,6 +16897,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16286,6 +16955,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16339,6 +17013,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16392,6 +17071,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16445,6 +17129,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16498,6 +17187,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16551,6 +17245,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16604,6 +17303,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16657,6 +17361,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16710,6 +17419,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16763,6 +17477,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16816,6 +17535,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16869,6 +17593,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16922,6 +17651,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -16975,6 +17709,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17028,6 +17767,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17081,6 +17825,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17134,6 +17883,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17187,6 +17941,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17240,6 +17999,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17293,6 +18057,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17346,6 +18115,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17399,6 +18173,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17452,6 +18231,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17505,6 +18289,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17558,6 +18347,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17611,6 +18405,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17664,6 +18463,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17717,6 +18521,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17770,6 +18579,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17823,6 +18637,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17876,6 +18695,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17929,6 +18753,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -17982,6 +18811,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18035,6 +18869,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18088,6 +18927,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18141,6 +18985,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18194,6 +19043,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18247,6 +19101,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18300,6 +19159,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18353,6 +19217,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18406,6 +19275,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18459,6 +19333,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18512,6 +19391,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18565,6 +19449,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18618,6 +19507,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18671,6 +19565,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18724,6 +19623,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18777,6 +19681,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18830,6 +19739,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18883,6 +19797,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18936,6 +19855,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -18989,6 +19913,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19042,6 +19971,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19095,6 +20029,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19148,6 +20087,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19201,6 +20145,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19254,6 +20203,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19307,6 +20261,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19360,6 +20319,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19413,6 +20377,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19466,6 +20435,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19519,6 +20493,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19572,6 +20551,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19625,6 +20609,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19678,6 +20667,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19731,6 +20725,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19784,6 +20783,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19837,6 +20841,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19890,6 +20899,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19943,6 +20957,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -19996,6 +21015,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -20049,6 +21073,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -20102,6 +21131,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -20155,6 +21189,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -20208,6 +21247,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -20261,6 +21305,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -20314,6 +21363,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -20367,6 +21421,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -20420,6 +21479,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -20473,6 +21537,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -20526,6 +21595,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -20579,6 +21653,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -20632,6 +21711,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -20685,6 +21769,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -20738,6 +21827,11 @@
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
      "url": "https://guorn.com/static/upload/file/3/134065454575605.pdf"
+    },
+    {
+     "kind": "存档",
+     "label": "文献库存档 PDF · 数量化专题93",
+     "url": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
     }
    ],
    "added_at": "2026-12-22",
@@ -57829,7 +58923,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [5] · 申万宏源-中美股市风格共振 · 自有因子（无外部原文）",
+     "label": "原始文献 [5] · 申万宏源-中美股市风格共振 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
     },
     {
@@ -57845,9 +58939,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -57892,7 +58986,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [5] · 申万宏源-中美股市风格共振 · 自有因子（无外部原文）",
+     "label": "原始文献 [5] · 申万宏源-中美股市风格共振 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
     },
     {
@@ -57908,9 +59002,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -57955,7 +59049,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     },
     {
@@ -57966,9 +59060,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -58013,7 +59107,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [6] · FamaFrench2015-FiveFactor · 自有因子（无外部原文）",
+     "label": "原始文献 [6] · FamaFrench2015-FiveFactor · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf"
     },
     {
@@ -58029,9 +59123,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -58076,7 +59170,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [5] · 申万宏源-中美股市风格共振 · 自有因子（无外部原文）",
+     "label": "原始文献 [5] · 申万宏源-中美股市风格共振 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
     },
     {
@@ -58092,9 +59186,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -58139,7 +59233,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [2] · 王熙-A股市场的时变多因子模型 · 自有因子（无外部原文）",
+     "label": "原始文献 [2] · 王熙-A股市场的时变多因子模型 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[2]王熙-A股市场的时变多因子模型.pdf"
     },
     {
@@ -58165,9 +59259,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -58212,7 +59306,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [6] · FamaFrench2015-FiveFactor · 自有因子（无外部原文）",
+     "label": "原始文献 [6] · FamaFrench2015-FiveFactor · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf"
     },
     {
@@ -58228,9 +59322,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -58275,7 +59369,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [6] · FamaFrench2015-FiveFactor · 自有因子（无外部原文）",
+     "label": "原始文献 [6] · FamaFrench2015-FiveFactor · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf"
     },
     {
@@ -58291,9 +59385,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -58338,7 +59432,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     },
     {
@@ -58349,9 +59443,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -58396,7 +59490,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [7] · HouXueZhang-NBERw18435 · 自有因子（无外部原文）",
+     "label": "原始文献 [7] · HouXueZhang-NBERw18435 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf"
     },
     {
@@ -58407,9 +59501,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -58454,7 +59548,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     },
     {
@@ -58465,9 +59559,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -58512,7 +59606,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     },
     {
@@ -58528,9 +59622,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -58575,7 +59669,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     },
     {
@@ -58591,9 +59685,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -58638,7 +59732,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     },
     {
@@ -58649,9 +59743,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -58696,7 +59790,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     },
     {
@@ -58707,9 +59801,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -58754,7 +59848,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     },
     {
@@ -58765,9 +59859,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -58812,7 +59906,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [7] · HouXueZhang-NBERw18435 · 自有因子（无外部原文）",
+     "label": "原始文献 [7] · HouXueZhang-NBERw18435 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf"
     },
     {
@@ -58828,9 +59922,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -58875,7 +59969,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     },
     {
@@ -58886,9 +59980,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -58933,7 +60027,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     },
     {
@@ -58944,9 +60038,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -58991,15 +60085,15 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -59044,7 +60138,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     },
     {
@@ -59055,9 +60149,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -59102,7 +60196,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     },
     {
@@ -59113,9 +60207,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -59160,7 +60254,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     },
     {
@@ -59176,9 +60270,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -59223,7 +60317,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [5] · 申万宏源-中美股市风格共振 · 自有因子（无外部原文）",
+     "label": "原始文献 [5] · 申万宏源-中美股市风格共振 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
     },
     {
@@ -59244,9 +60338,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -59291,15 +60385,15 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -59344,15 +60438,15 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -59397,7 +60491,7 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     },
     {
@@ -59408,9 +60502,9 @@
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
   {
@@ -59455,15 +60549,15 @@
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 自有因子（无外部原文）",
+     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
      "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
     }
    ],
    "added_at": "",
    "src_type": "库内既有",
-   "link_status": "自有因子（无外部原文）",
-   "link_note": "",
-   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
+   "factor_set": "本库复现（按文献口径）",
    "is_new": false
   }
  ],
@@ -59492,9 +60586,9 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://doi.org/10.2139/ssrn.7731819",
    "link_archive": ""
   },
   {
@@ -59521,9 +60615,9 @@
    "priority": "B",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf ; https://finance.sina.com.cn/roll/2026-12-01/doc-inkarnqf2924307.shtml",
    "link_archive": ""
   },
   {
@@ -59550,9 +60644,9 @@
    "priority": "B",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
   {
@@ -59579,9 +60673,9 @@
    "priority": "B",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
   {
@@ -59608,9 +60702,9 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
   {
@@ -59637,9 +60731,9 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
   {
@@ -59666,9 +60760,9 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
   {
@@ -59695,9 +60789,9 @@
    "priority": "C",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
   {
@@ -59724,9 +60818,9 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
   {
@@ -59753,9 +60847,9 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
   {
@@ -59782,9 +60876,9 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
   {
@@ -59811,9 +60905,9 @@
    "priority": "B",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
   {
@@ -59840,9 +60934,9 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
   {
@@ -59869,8 +60963,8 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "来源未存档（有引用无原件）",
    "link_original": "",
    "link_archive": ""
   },
@@ -59898,9 +60992,9 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf",
    "link_archive": ""
   },
   {
@@ -59927,9 +61021,9 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
   {
@@ -59956,9 +61050,9 @@
    "priority": "B",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf",
    "link_archive": ""
   },
   {
@@ -59985,9 +61079,9 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf",
    "link_archive": ""
   },
   {
@@ -60014,9 +61108,9 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
   {
@@ -60043,9 +61137,9 @@
    "priority": "B",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "本库自有复现",
-   "link_status": "自有因子（无外部原文）",
-   "link_original": "",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf",
    "link_archive": ""
   },
   {
@@ -61844,7 +62938,7 @@
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://www.atlantis-press.com/article/126028794.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/ICIFDE2026_Investor_Factors_China_A_Share_PCA_Institutional_Holdings.pdf"
   },
   {
    "factor_id": "HM:Auto-Alpha 自动因子库（框架型）",
@@ -65411,7 +66505,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#002",
@@ -65440,7 +66534,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#003",
@@ -65469,7 +66563,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#004",
@@ -65498,7 +66592,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#005",
@@ -65527,7 +66621,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#006",
@@ -65556,7 +66650,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#007",
@@ -65585,7 +66679,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#008",
@@ -65614,7 +66708,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#009",
@@ -65643,7 +66737,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#010",
@@ -65672,7 +66766,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#011",
@@ -65701,7 +66795,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#012",
@@ -65730,7 +66824,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#013",
@@ -65759,7 +66853,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#014",
@@ -65788,7 +66882,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#015",
@@ -65817,7 +66911,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#016",
@@ -65846,7 +66940,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#017",
@@ -65875,7 +66969,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#018",
@@ -65904,7 +66998,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#019",
@@ -65933,7 +67027,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#020",
@@ -65962,7 +67056,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#021",
@@ -65991,7 +67085,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#022",
@@ -66020,7 +67114,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#023",
@@ -66049,7 +67143,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#024",
@@ -66078,7 +67172,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#025",
@@ -66107,7 +67201,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#026",
@@ -66136,7 +67230,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#027",
@@ -66165,7 +67259,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#028",
@@ -66194,7 +67288,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#029",
@@ -66223,7 +67317,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#030",
@@ -66252,7 +67346,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#031",
@@ -66281,7 +67375,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#032",
@@ -66310,7 +67404,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#033",
@@ -66339,7 +67433,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#034",
@@ -66368,7 +67462,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#035",
@@ -66397,7 +67491,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#036",
@@ -66426,7 +67520,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#037",
@@ -66455,7 +67549,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#038",
@@ -66484,7 +67578,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#039",
@@ -66513,7 +67607,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#040",
@@ -66542,7 +67636,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#041",
@@ -66571,7 +67665,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#042",
@@ -66600,7 +67694,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#043",
@@ -66629,7 +67723,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#044",
@@ -66658,7 +67752,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#045",
@@ -66687,7 +67781,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#046",
@@ -66716,7 +67810,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#047",
@@ -66745,7 +67839,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#048",
@@ -66774,7 +67868,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#049",
@@ -66803,7 +67897,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#052",
@@ -66832,7 +67926,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#053",
@@ -66861,7 +67955,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#054",
@@ -66890,7 +67984,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#055",
@@ -66919,7 +68013,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#056",
@@ -66948,7 +68042,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#057",
@@ -66977,7 +68071,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#058",
@@ -67006,7 +68100,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#059",
@@ -67035,7 +68129,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#060",
@@ -67064,7 +68158,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#061",
@@ -67093,7 +68187,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#063",
@@ -67122,7 +68216,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#064",
@@ -67151,7 +68245,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#065",
@@ -67180,7 +68274,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#066",
@@ -67209,7 +68303,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#067",
@@ -67238,7 +68332,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#068",
@@ -67267,7 +68361,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#069",
@@ -67296,7 +68390,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#070",
@@ -67325,7 +68419,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#071",
@@ -67354,7 +68448,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#072",
@@ -67383,7 +68477,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#073",
@@ -67412,7 +68506,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#074",
@@ -67441,7 +68535,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#075",
@@ -67470,7 +68564,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#076",
@@ -67499,7 +68593,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#077",
@@ -67528,7 +68622,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#078",
@@ -67557,7 +68651,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#080",
@@ -67586,7 +68680,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#081",
@@ -67615,7 +68709,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#082",
@@ -67644,7 +68738,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#083",
@@ -67673,7 +68767,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#085",
@@ -67702,7 +68796,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#086",
@@ -67731,7 +68825,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#087",
@@ -67760,7 +68854,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#088",
@@ -67789,7 +68883,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#089",
@@ -67818,7 +68912,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#090",
@@ -67847,7 +68941,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#091",
@@ -67876,7 +68970,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#092",
@@ -67905,7 +68999,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#093",
@@ -67934,7 +69028,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#094",
@@ -67963,7 +69057,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#095",
@@ -67992,7 +69086,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#096",
@@ -68021,7 +69115,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#097",
@@ -68050,7 +69144,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#098",
@@ -68079,7 +69173,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#099",
@@ -68108,7 +69202,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#100",
@@ -68137,7 +69231,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#101",
@@ -68166,7 +69260,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#103",
@@ -68195,7 +69289,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#104",
@@ -68224,7 +69318,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#105",
@@ -68253,7 +69347,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#106",
@@ -68282,7 +69376,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#107",
@@ -68311,7 +69405,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#108",
@@ -68340,7 +69434,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#109",
@@ -68369,7 +69463,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#110",
@@ -68398,7 +69492,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#111",
@@ -68427,7 +69521,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#112",
@@ -68456,7 +69550,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#113",
@@ -68485,7 +69579,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#114",
@@ -68514,7 +69608,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#115",
@@ -68543,7 +69637,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#116",
@@ -68572,7 +69666,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#117",
@@ -68601,7 +69695,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#118",
@@ -68630,7 +69724,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#119",
@@ -68659,7 +69753,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#120",
@@ -68688,7 +69782,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#121",
@@ -68717,7 +69811,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#122",
@@ -68746,7 +69840,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#123",
@@ -68775,7 +69869,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#124",
@@ -68804,7 +69898,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#125",
@@ -68833,7 +69927,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#126",
@@ -68862,7 +69956,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#127",
@@ -68891,7 +69985,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#128",
@@ -68920,7 +70014,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#129",
@@ -68949,7 +70043,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#130",
@@ -68978,7 +70072,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#131",
@@ -69007,7 +70101,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#132",
@@ -69036,7 +70130,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#134",
@@ -69065,7 +70159,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#135",
@@ -69094,7 +70188,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#136",
@@ -69123,7 +70217,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#137",
@@ -69152,7 +70246,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#138",
@@ -69181,7 +70275,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#139",
@@ -69210,7 +70304,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#140",
@@ -69239,7 +70333,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#141",
@@ -69268,7 +70362,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#142",
@@ -69297,7 +70391,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#143",
@@ -69326,7 +70420,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#144",
@@ -69355,7 +70449,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#145",
@@ -69384,7 +70478,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#146",
@@ -69413,7 +70507,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#147",
@@ -69442,7 +70536,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#148",
@@ -69471,7 +70565,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#149",
@@ -69500,7 +70594,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#150",
@@ -69529,7 +70623,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#151",
@@ -69558,7 +70652,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#152",
@@ -69587,7 +70681,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#154",
@@ -69616,7 +70710,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#155",
@@ -69645,7 +70739,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#156",
@@ -69674,7 +70768,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#157",
@@ -69703,7 +70797,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#158",
@@ -69732,7 +70826,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#159",
@@ -69761,7 +70855,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#160",
@@ -69790,7 +70884,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#161",
@@ -69819,7 +70913,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#162",
@@ -69848,7 +70942,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#163",
@@ -69877,7 +70971,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#164",
@@ -69906,7 +71000,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#165",
@@ -69935,7 +71029,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#166",
@@ -69964,7 +71058,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#167",
@@ -69993,7 +71087,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#168",
@@ -70022,7 +71116,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#169",
@@ -70051,7 +71145,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#170",
@@ -70080,7 +71174,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#171",
@@ -70109,7 +71203,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#172",
@@ -70138,7 +71232,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#173",
@@ -70167,7 +71261,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#174",
@@ -70196,7 +71290,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#175",
@@ -70225,7 +71319,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#176",
@@ -70254,7 +71348,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#178",
@@ -70283,7 +71377,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#179",
@@ -70312,7 +71406,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#180",
@@ -70341,7 +71435,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#181",
@@ -70370,7 +71464,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#184",
@@ -70399,7 +71493,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#185",
@@ -70428,7 +71522,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#186",
@@ -70457,7 +71551,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#187",
@@ -70486,7 +71580,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#188",
@@ -70515,7 +71609,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#189",
@@ -70544,7 +71638,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#190",
@@ -70573,7 +71667,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:国泰君安191 Alpha#191",
@@ -70602,7 +71696,7 @@
    "factor_set": "国泰君安 191（数量化专题93）",
    "link_status": "可打开（PDF 实测）",
    "link_original": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
-   "link_archive": ""
+   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/国泰君安_数量化专题93_短周期价量特征多因子选股体系_20170601.pdf"
   },
   {
    "factor_id": "HM:5日指数移动平均（EMA）",
@@ -91305,8 +92399,8 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
@@ -91334,8 +92428,8 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
@@ -91363,8 +92457,8 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
@@ -91392,8 +92486,8 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
@@ -91421,8 +92515,8 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
@@ -91450,8 +92544,8 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[2]王熙-A股市场的时变多因子模型.pdf ; https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
@@ -91479,8 +92573,8 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
@@ -91508,8 +92602,8 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf ; https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
@@ -91537,8 +92631,8 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
@@ -91566,8 +92660,8 @@
    "priority": "B",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
@@ -91595,8 +92689,8 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
@@ -91624,8 +92718,8 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
@@ -91653,8 +92747,8 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
@@ -91682,8 +92776,8 @@
    "priority": "A",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
@@ -91711,8 +92805,8 @@
    "priority": "B",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
@@ -91740,8 +92834,8 @@
    "priority": "B",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
@@ -91769,8 +92863,8 @@
    "priority": "B",
    "freq_class": "中低频",
    "freq_reason": "财报/事件/季频口径",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
@@ -91798,8 +92892,8 @@
    "priority": "B",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
@@ -91827,8 +92921,8 @@
    "priority": "B",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
@@ -91856,8 +92950,8 @@
    "priority": "C",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
@@ -91885,8 +92979,8 @@
    "priority": "C",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
@@ -91914,8 +93008,8 @@
    "priority": "B",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
@@ -91943,8 +93037,8 @@
    "priority": "B",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
@@ -91972,8 +93066,8 @@
    "priority": "B",
    "freq_class": "中低频",
    "freq_reason": "财报/事件/季频口径",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
@@ -92001,8 +93095,8 @@
    "priority": "B",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
@@ -92030,8 +93124,8 @@
    "priority": "C",
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   },
@@ -92059,8 +93153,8 @@
    "priority": "B",
    "freq_class": "中低频",
    "freq_reason": "财报/事件/季频口径",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
    "link_archive": ""
   },
@@ -92088,8 +93182,8 @@
    "priority": "C",
    "freq_class": "中低频",
    "freq_reason": "财报/事件/季频口径",
-   "factor_set": "单篇研报/论文",
-   "link_status": "自有因子（无外部原文）",
+   "factor_set": "本库复现（按文献口径）",
+   "link_status": "可打开（文献库存档）",
    "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
    "link_archive": ""
   }

@@ -93,6 +93,38 @@ def load_factor_set() -> dict:
     return out
 
 
+# 主表 48 条「本库复现」条目用编号引用文献；编号→文献库存档 PDF
+REF_URL = {
+    "2": "https://hanming-c.github.io/factor-lit/pdf/[2]王熙-A股市场的时变多因子模型.pdf",
+    "5": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf",
+    "6": "https://hanming-c.github.io/factor-lit/pdf/[6]FamaFrench2015-FiveFactor.pdf",
+    "7": "https://hanming-c.github.io/factor-lit/pdf/[7]HouXueZhang-NBERw18435.pdf",
+    "8": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+    "9": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+}
+# 文本引用里能定位到原文的几类
+TEXT_URL = (
+    ("东吴", "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf"),
+    ("方正", "https://finance.sina.com.cn/roll/2026-12-01/doc-inkarnqf2924307.shtml"),
+    ("Detzel", "https://doi.org/10.2139/ssrn.7731819"),
+)
+
+
+def ref_links(text: str) -> list[dict]:
+    """从「文献/报告来源」里把编号 [n] 与可定位的文本引用展开成可点链接。"""
+    out, seen = [], set()
+    for n in re.findall(r"\[(\d+)\]", text or ""):
+        u = REF_URL.get(n)
+        if u and u not in seen:
+            seen.add(u)
+            out.append({"kind": "原文", "label": f"原始文献 [{n}]", "url": u})
+    for kw, u in TEXT_URL:
+        if kw in (text or "") and u not in seen:
+            seen.add(u)
+            out.append({"kind": "原文", "label": f"原始文献（{kw}）", "url": u})
+    return out
+
+
 def load_link_status() -> dict:
     """候选表里的链接校验结果（状态、说明），按名称归一化对齐。"""
     if not CAND.exists():
@@ -237,8 +269,22 @@ def main() -> None:
         src_text = (d.get("source") or "").strip()
         links = resolve_links(src_text, (d.get("link") or "").strip(), lit_entries, num_pdf)
         lstat, lnote = link_map.get(_norm((m.get("中文名称") or d.get("zh_name") or fid)), ("", ""))
+        if not any(l.get("url") for l in links):
+            extra = ref_links(f'{d.get("source") or ""} {m.get("文献/报告来源") or ""}')
+            if extra:
+                links = extra + links
+        if any(l.get("url") for l in links) and (not lstat or "无公开原文" in lstat or "本库自建" in lstat or "未存档" in lstat):
+            lstat, lnote = "可打开（文献库存档）", "来源编号已对应文献库 PDF"
         if not lstat:
-            lstat = "自有因子（无外部原文）"
+            src_refs = f'{d.get("source") or ""} {m.get("文献/报告来源") or ""}'
+            if any(l.get("url") for l in links):
+                lstat, lnote = "可打开（文献库存档）", "来源编号已对应文献库存档"
+            elif re.findall(r"\[(\d+)\]", src_refs):
+                lstat, lnote = "来源仅编号，未存档", "原文只有编号引用，文献库暂无对应 PDF"
+            elif re.search(r"证券|研报|报告|SSRN|NBER", src_refs):
+                lstat, lnote = "来源未存档（有引用无原件）", "已登记原文出处，但文献库暂无对应 PDF"
+            else:
+                lstat = "本库自建（无外部原文）"
         if lstat:
             for l in links:
                 if l.get("kind") == "原文" and l.get("url"):
@@ -296,7 +342,8 @@ def main() -> None:
             "src_type": (d.get("src_type") or "").strip(),
             "link_status": lstat,
             "link_note": lnote,
-            "factor_set": (set_map.get(_norm(fid)) or set_map.get(_norm((m.get("中文名称") or "")))
+            "factor_set": ("本库复现（按文献口径）" if (m and not set_map.get(_norm(fid)) and not set_map.get(_norm((m.get("中文名称") or ""))))
+                           else "") or (set_map.get(_norm(fid)) or set_map.get(_norm((m.get("中文名称") or "")))
                            or ("本库自有复现" if "自有复现" in (d.get("src_type") or "") else "单篇研报/论文")),
         }
         factors.append(rec)
