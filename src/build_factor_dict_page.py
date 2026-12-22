@@ -293,10 +293,11 @@ function initFilters(){
   const groups = [
     ['因子变化周期', 'cycle', CYCLE_ORDER.filter(c=>FACTORS.some(f=>f.cycle_bucket===c))],
     ['大类', 'cat', uniq(FACTORS.map(f=>f.category)).sort()],
+    ['因子集', 'set', uniq(FACTORS.map(f=>f.factor_set)).sort()],
     ['来源', 'src', uniq(FACTORS.map(f=>f.src_type)).sort()],
   ];
   groups.unshift(['入库时间', 'new', [RECENT,WEEK]]);
-  const valOf = {cycle:f=>f.cycle_bucket, cat:f=>f.category, src:f=>f.src_type};
+  const valOf = {cycle:f=>f.cycle_bucket, cat:f=>f.category, set:f=>f.factor_set, src:f=>f.src_type};
   let html = '';
   groups.forEach(([label, key, vals])=>{
     const open = expanded[key] || vals.length <= LIMIT;
@@ -322,10 +323,11 @@ function matches(f){
   const q = document.getElementById('q').value.trim().toLowerCase();
   if(state.cycle && f.cycle_bucket!==state.cycle) return false;
   if(state.cat && f.category!==state.cat) return false;
+  if(state.set && f.factor_set!==state.set) return false;
   if(state.src && f.src_type!==state.src) return false;
   if(state.new && !inPeriod(f,state.new)) return false;
   if(!q) return true;
-  return [f.factor_id,f.name_cn,f.definition,f.formula_expr,f.calc_expr,f.category,f.subcategory,
+  return [f.factor_id,f.name_cn,f.definition,f.formula_expr,f.calc_expr,f.category,f.subcategory,f.factor_set,
           f.application,f.data_source,(f.source_refs||[]).join(' '),(f.source_links||[]).map(l=>l.url+' '+l.label).join(' ')]
     .some(x=>(x||'').toLowerCase().includes(q));
 }
@@ -394,7 +396,7 @@ function show(id){
   const m = f.metrics||{};
   const math = MATH[fidOf(f)];
   const props = [
-    ['大类', f.category], ['子类', f.subcategory],
+    ['大类', f.category], ['子类', f.subcategory], ['因子集', f.factor_set||'—'],
     ['数据来源', f.data_source], ['数据频率（变化周期）', `${f.cycle||'未标注'}${f.frequency_raw?`　·　${f.frequency_raw}`:''}`],
     ['覆盖范围', f.coverage], ['历史起始', f.history_start||'—'],
     ['优先级', f.priority||'—'], ['来源类型', f.src_type||'—'],

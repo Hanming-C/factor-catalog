@@ -80,6 +80,19 @@ def load_sample() -> dict:
     return out
 
 
+def load_factor_set() -> dict:
+    """候选表里每条所属「因子集」（如 WorldQuant 101 / 国泰君安 191 / Qlib Alpha360），按名称归一化对齐。"""
+    if not CAND.exists():
+        return {}
+    out = {}
+    with CAND.open(encoding="utf-8-sig") as fh:
+        for r in csv.DictReader(fh):
+            n = (r.get("name") or "").strip()
+            if n:
+                out[_norm(n)] = (r.get("factor_set") or "").strip()
+    return out
+
+
 def load_lit_entries() -> list[dict]:
     if not LIT.exists():
         return []
@@ -183,6 +196,7 @@ def main() -> None:
     lit_entries = load_lit_entries()
     added_map = load_added_at()
     sample_map = load_sample()
+    set_map = load_factor_set()
     today = datetime.now(timezone(timedelta(hours=8))).date()
     num_pdf = num_pdf_map(lit_entries)
 
@@ -256,13 +270,15 @@ def main() -> None:
             "source_links": links,
             "added_at": added_map.get(_norm((m.get("中文名称") or d.get("zh_name") or fid)), ""),
             "src_type": (d.get("src_type") or "").strip(),
+            "factor_set": (set_map.get(_norm(fid)) or set_map.get(_norm((m.get("中文名称") or "")))
+                           or ("本库自有复现" if "自有复现" in (d.get("src_type") or "") else "单篇研报/论文")),
         }
         factors.append(rec)
         dictionary.append({k: rec[k] for k in (
             "factor_id", "name_cn", "name_en", "category", "subcategory", "data_source", "frequency",
             "coverage", "history_start",            "definition", "formula_expr", "formula_latex", "formula_impl", "calc_expr",
             "application", "cautions", "cycle", "cycle_bucket", "frequency_raw",
-            "trust_tier", "priority", "freq_class", "freq_reason")})
+            "trust_tier", "priority", "freq_class", "freq_reason", "factor_set")})
         by_kind: dict[str, list[str]] = {}
         for l in links:
             by_kind.setdefault(l["kind"], []).append(l["url"])
