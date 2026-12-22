@@ -236,6 +236,9 @@ def main() -> None:
     defs = json.loads(DEFINITIONS.read_text(encoding="utf-8")) if DEFINITIONS.exists() else {}
     calc = json.loads(CALC.read_text(encoding="utf-8")) if CALC.exists() else {}
     dic = load(LIB / "因子字典.csv")
+    # 证据口径以候选表 status 为准（复现进度写在生命周期看板里，两者是不同维度）
+    cand_status_map = {_norm(r.get("name")): (r.get("status") or "").strip()
+                       for r in load(LIB / "因子字典_候选.csv")}
     lib = {r["因子ID"]: r for r in load(LIB / "A股中低频因子库.csv")}
     _vp = LIB / "validation_summary.csv"
     val = {r["ID"] if "ID" in r else r.get("因子ID", ""): r for r in load(_vp)} if _vp.exists() else {}
@@ -265,10 +268,18 @@ def main() -> None:
                                               "方向假设：" + m["初始方向/用途假设"].strip())] if x)
         refs = [x for x in [(m.get("文献/报告来源") or "").strip(), (d.get("source") or "").strip(),
                             (d.get("link") or "").strip()] if x]
-        measured = bool(d.get("icir") or v.get("rank_ic_10d"))
+        # 只有"本库真的跑过"才算实测：原文披露的 ICIR 也会写在 icir 列里，不能用"字段非空"当实测
+        measured = bool("实测" in ((d.get("icir_basis") or "") + (d.get("evidence") or ""))
+                        or v.get("rank_ic_10d"))
         src_text = (d.get("source") or "").strip()
         links = resolve_links(src_text, (d.get("link") or "").strip(), lit_entries, num_pdf)
         lstat, lnote = link_map.get(_norm((m.get("中文名称") or d.get("zh_name") or fid)), ("", ""))
+        # 一个字段里混了两套口径：来源证据（原文披露/未登记/公开定义/待开发）与复现进度（已验证/未通过/待开发复现）。
+        # 下面按前缀把复现型状态挑出来，落到独立字段，避免页面把「复现状态」当成「证据强度」。
+        _raw_status = (d.get("status") or "").strip()
+        _cand_status = cand_status_map.get(_norm((m.get("中文名称") or d.get("zh_name") or fid)), "")
+        # 只有"复现进度"三态才算复现状态；「待观察（时间序列择时，不是选股因子）」是因子性质，留在证据栏
+        _is_repro = _raw_status.startswith(("已复现", "待开发复现", "已验证"))
         if not any(l.get("url") for l in links):
             extra = ref_links(f'{d.get("source") or ""} {m.get("文献/报告来源") or ""}')
             if extra:
@@ -306,9 +317,22 @@ def main() -> None:
                             else (src_data or "未登记")),
             "frequency": (m.get("推荐更新/调仓频率") or "").strip(),
             "coverage": market + ("（本库实测池：沪深300 成分 300 只）" if measured else "（未实测）"),
+            # 股票池 / 样本：原文口径（研报/论文写法各异，如「A股全市场」「美股 1963-2025」「中信一级行业」）
+            "market": market,
             # 原文样本起点优先；没有时才退回"我方验证面板起点"（2020-01-02），避免把两者混为一谈
             "history_start": (sample_map.get(_norm(fid), ("", ""))[0]
                               or ("2020-01-02" if measured else "")),
+            # 历史起始到底是哪来的：原文样本区间 / 本库面板起点，页面必须能分辨
+            "history_basis": ("原文样本区间" if sample_map.get(_norm(fid), ("", ""))[0]
+                              else ("本库面板起点（原文未给区间）" if measured else "")),
+            # 证据状态与复现状态是两个维度，不能混进一个字段：
+            #   证据状态 = 来源给了什么（原文披露 IC/ICIR / 原文未登记 / 公开定义 / 待开发-需数据）
+            #   复现状态 = 我们自己跑到哪一步（已验证通过 / 已复现未通过 / 待开发复现），只对跑过复现的条目有值
+            "evidence_status": (_cand_status
+                                or ("本库实测（按原文口径）" if measured
+                                    else ("原文披露 IC/ICIR" if (d.get("ic") or d.get("icir"))
+                                          else ("本库复现（原文口径，暂无实测数值）" if _is_repro else _raw_status)))),
+            "repro_status": (_raw_status if _is_repro else ""),
 
             # 定义栏只放简短文字定义（公式一律留给 formula_* 字段）
             "definition": (defs.get(fid) or "").strip(),
@@ -321,7 +345,7 @@ def main() -> None:
             "logic_notes": " · ".join(x for x in [pit, (f"ICIR 口径：{icir_basis}" if icir_basis else "")] if x),
             "application": application,
             "cautions": (m.get("A股实施注意事项") or "").strip(),
-            # 因子字典 = 多多益善收录，不走验证器：不再输出三色、门禁、复现状态
+            # 因子字典 = 多多益善收录，不走验证器：不输出灯号、门禁、复现状态
             "cycle": CYCLE_MAP.get((m.get("推荐更新/调仓频率") or "").strip(), "未标注"),
             "cycle_bucket": CYCLE_BUCKET.get(CYCLE_MAP.get((m.get("推荐更新/调仓频率") or "").strip(), "未标注"), "未标注"),
             "frequency_raw": (m.get("推荐更新/调仓频率") or "").strip(),
@@ -349,7 +373,9 @@ def main() -> None:
         factors.append(rec)
         dictionary.append({k: rec[k] for k in (
             "factor_id", "name_cn", "name_en", "category", "subcategory", "data_source", "frequency",
-            "coverage", "history_start",            "definition", "formula_expr", "formula_latex", "formula_impl", "calc_expr",
+            "coverage", "history_start", "history_basis", "market",
+            "evidence_status", "repro_status",
+            "definition", "formula_expr", "formula_latex", "formula_impl", "calc_expr",
             "application", "cautions", "cycle", "cycle_bucket", "frequency_raw",
             "trust_tier", "priority", "freq_class", "freq_reason", "factor_set", "link_status")})
         by_kind: dict[str, list[str]] = {}

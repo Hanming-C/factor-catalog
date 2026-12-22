@@ -328,7 +328,8 @@ function matches(f){
   if(state.new && !inPeriod(f,state.new)) return false;
   if(!q) return true;
   return [f.factor_id,f.name_cn,f.definition,f.formula_expr,f.calc_expr,f.category,f.subcategory,f.factor_set,
-          f.application,f.data_source,(f.source_refs||[]).join(' '),(f.source_links||[]).map(l=>l.url+' '+l.label).join(' ')]
+          f.application,f.data_source,f.market,f.evidence_status,f.repro_status,f.coverage,f.link_status,
+          (f.source_refs||[]).join(' '),(f.source_links||[]).map(l=>l.url+' '+l.label).join(' ')]
     .some(x=>(x||'').toLowerCase().includes(q));
 }
 
@@ -398,7 +399,8 @@ function show(id){
   const props = [
     ['大类', f.category], ['子类', f.subcategory], ['因子集', f.factor_set||'—'],
     ['数据来源', f.data_source], ['数据频率（变化周期）', `${f.cycle||'未标注'}${f.frequency_raw?`　·　${f.frequency_raw}`:''}`],
-    ['覆盖范围', f.coverage], ['历史起始', f.history_start||'—'],
+    ['覆盖范围', f.coverage], ['股票池 / 样本', f.market||'—'],
+    ['历史起始', `${f.history_start||'—'}${f.history_basis?`（${f.history_basis}）`:''}`],
     ['优先级', f.priority||'—'], ['来源类型', f.src_type||'—'],
   ];
   const d = DIST[fidOf(f)];
@@ -424,6 +426,7 @@ function show(id){
       <div>
         <div class="tierhead">${esc(f.trust_tier||'未评级')}　·　多多益善收录（未走验证器）</div>
         <div class="tiersub">本字典按"多多益善"收录：文献/研报给出因子定义与 IC / IR 值即可入库，<b>不以验证器结果作为入库门槛</b>；可信度评级留给下游按需进行。</div>
+        <div class="tiersub">证据状态：${f.evidence_status?esc(f.evidence_status):'未标注'}${f.repro_status?`　·　复现状态：${esc(f.repro_status)}`:''}${f.link_status?`　·　链接：${esc(f.link_status)}`:''}</div>
         <div class="tiersub">来源：${f.src_type?esc(f.src_type):'—'}${evTags.length?'　·　'+evTags.slice(0,3).map(esc).join('　·　'):''}</div>
       </div>
     </div>
