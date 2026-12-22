@@ -93,6 +93,19 @@ def load_factor_set() -> dict:
     return out
 
 
+def load_link_status() -> dict:
+    """候选表里的链接校验结果（状态、说明），按名称归一化对齐。"""
+    if not CAND.exists():
+        return {}
+    out = {}
+    with CAND.open(encoding="utf-8-sig") as fh:
+        for r in csv.DictReader(fh):
+            n = (r.get("name") or "").strip()
+            if n:
+                out[_norm(n)] = ((r.get("link_status") or "").strip(), (r.get("link_note") or "").strip())
+    return out
+
+
 def load_lit_entries() -> list[dict]:
     if not LIT.exists():
         return []
@@ -199,6 +212,7 @@ def main() -> None:
     added_map = load_added_at()
     sample_map = load_sample()
     set_map = load_factor_set()
+    link_map = load_link_status()
     today = datetime.now(timezone(timedelta(hours=8))).date()
     num_pdf = num_pdf_map(lit_entries)
 
@@ -222,6 +236,14 @@ def main() -> None:
         measured = bool(d.get("icir") or v.get("rank_ic_10d"))
         src_text = (d.get("source") or "").strip()
         links = resolve_links(src_text, (d.get("link") or "").strip(), lit_entries, num_pdf)
+        lstat, lnote = link_map.get(_norm((m.get("中文名称") or d.get("zh_name") or fid)), ("", ""))
+        if not lstat:
+            lstat = "自有因子（无外部原文）"
+        if lstat:
+            for l in links:
+                if l.get("kind") == "原文" and l.get("url"):
+                    l["label"] = f'{l["label"]} · {lstat}'
+                    break
         if not any(l["url"] for l in links) and (d.get("src_type") or "").strip() in ("券商研报", "高校论文"):
             links.append({"kind": "缺", "label": "尚未取到该报告的原文链接", "url": ""})
 
@@ -272,6 +294,8 @@ def main() -> None:
             "source_links": links,
             "added_at": added_map.get(_norm((m.get("中文名称") or d.get("zh_name") or fid)), ""),
             "src_type": (d.get("src_type") or "").strip(),
+            "link_status": lstat,
+            "link_note": lnote,
             "factor_set": (set_map.get(_norm(fid)) or set_map.get(_norm((m.get("中文名称") or "")))
                            or ("本库自有复现" if "自有复现" in (d.get("src_type") or "") else "单篇研报/论文")),
         }
@@ -280,7 +304,7 @@ def main() -> None:
             "factor_id", "name_cn", "name_en", "category", "subcategory", "data_source", "frequency",
             "coverage", "history_start",            "definition", "formula_expr", "formula_latex", "formula_impl", "calc_expr",
             "application", "cautions", "cycle", "cycle_bucket", "frequency_raw",
-            "trust_tier", "priority", "freq_class", "freq_reason", "factor_set")})
+            "trust_tier", "priority", "freq_class", "freq_reason", "factor_set", "link_status")})
         by_kind: dict[str, list[str]] = {}
         for l in links:
             by_kind.setdefault(l["kind"], []).append(l["url"])

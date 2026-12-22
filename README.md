@@ -197,7 +197,9 @@
 | `formulas.json` / `calc_exprs.json` | 公式 LaTeX 与实现表达式 |
 | `definitions.json` / `distributions.json` | 定义索引与分布统计 |
 
-关键字段：`factor_id`（`HM:` 命名空间）、`name_cn`、`category` / `subcategory`、`factor_set`、`freq_class`、`definition`、`formula_expr`、`calc_logic`、`data_source`、`history_start`、`source_refs` / `source_links`、`metrics`、`trust_evidence`。
+关键字段：`factor_id`（`HM:` 命名空间）、`name_cn`、`category` / `subcategory`、`factor_set`、`freq_class`、`link_status`、`definition`、`formula_expr`、`calc_logic`、`data_source`、`history_start`、`source_refs` / `source_links`、`metrics`、`trust_evidence`。
+
+**链接校验**：每条因子的外部链接都做过实测（HTTP 码、内容类型、体积），`link_status` 记录结论——可打开（PDF / 网页 / 源码定义）829 条、平台入口页 97 条、无公开原文 140 条、自有因子 48 条、出版社或 SSRN 反爬 11 条。明细见 `factor-library/因子字典_链接校验.csv`。
 
 ---
 
