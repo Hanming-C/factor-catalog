@@ -56,6 +56,19 @@ def load_added_at() -> dict:
     return out
 
 
+def load_sample() -> dict:
+    """候选表里每条原文的样本区间（按因子名归一化对齐）→ (sample_start, sample_end)。"""
+    if not CAND.exists():
+        return {}
+    out = {}
+    with CAND.open(encoding="utf-8-sig") as fh:
+        for r in csv.DictReader(fh):
+            n = (r.get("name") or "").strip()
+            if n:
+                out[_norm(n)] = ((r.get("sample_start") or "").strip(), (r.get("sample_end") or "").strip())
+    return out
+
+
 def load_lit_entries() -> list[dict]:
     if not LIT.exists():
         return []
@@ -158,6 +171,7 @@ def main() -> None:
     val = {r["因子ID"]: r for r in load(LIB / "validation_summary.csv")}
     lit_entries = load_lit_entries()
     added_map = load_added_at()
+    sample_map = load_sample()
     today = datetime.now(timezone(timedelta(hours=8))).date()
     num_pdf = num_pdf_map(lit_entries)
 
@@ -194,7 +208,10 @@ def main() -> None:
                             else (src_data or "未登记")),
             "frequency": (m.get("推荐更新/调仓频率") or "").strip(),
             "coverage": market + ("（本库实测池：沪深300 成分 300 只）" if measured else "（未实测）"),
-            "history_start": "2020-01-02" if measured else "",
+            # 原文样本起点优先；没有时才退回"我方验证面板起点"（2020-01-02），避免把两者混为一谈
+            "history_start": (sample_map.get(_norm(fid), ("", ""))[0]
+                              or ("2020-01-02" if measured else "")),
+            "history_end": sample_map.get(_norm(fid), ("", ""))[1],
             # 定义栏只放简短文字定义（公式一律留给 formula_* 字段）
             "definition": (defs.get(fid) or "").strip(),
             "calc_logic": formula,
