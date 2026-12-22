@@ -349,7 +349,7 @@ function show(id){
     ['大类', f.category], ['子类', f.subcategory], ['因子集', f.factor_set||'—'],
     ['数据来源', f.data_source], ['数据频率（变化周期）', `${f.cycle||'未标注'}${f.frequency_raw?`　·　${f.frequency_raw}`:''}`],
     ['覆盖范围', f.coverage], ['股票池 / 样本', f.market||'—'],
-    ['历史起始', `${f.history_start||'—'}${f.history_basis?`（${f.history_basis}）`:''}`],
+    ['历史起始', `${f.history_start||'—'}${f.history_basis?`　·　${f.history_basis}`:''}`],
     ['优先级', f.priority||'—'], ['来源类型', f.src_type||'—'],
   ];
   const d = DIST[fidOf(f)];
