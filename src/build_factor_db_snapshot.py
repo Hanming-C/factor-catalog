@@ -23,8 +23,19 @@ import csv
 import json
 import os
 import re
+import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from factor_taxonomy import classify as _classify, freq_class as _freq_class
+
+
+def _taxonomy(name_cn: str, formula: str, old_cat: str, old_sub: str, data_source: str) -> dict:
+    """统一分类（8 大类 / 子类）+ 中低频判定，供快照使用。"""
+    cat, sub = _classify(name_cn or "", formula or "", old_cat or "", old_sub or "")
+    fc, why = _freq_class(name_cn or "", formula or "", data_source or "")
+    return {"category": cat, "subcategory": sub, "freq_class": fc, "freq_reason": why}
 
 QR = Path(os.path.expanduser("~/Desktop/quant_research"))
 LIB = QR / "factor-library"
@@ -202,8 +213,11 @@ def main() -> None:
             "factor_id": f"{NS}:{fid}",
             "name_cn": (m.get("中文名称") or d.get("zh_name") or fid).strip(),
             "name_en": "",
-            "category": (m.get("一级类别") or (d.get("category") or "").split("/")[0]).strip(),
-            "subcategory": (m.get("二级类别") or (d.get("category") or "").split("/")[-1]).strip(),
+            **_taxonomy(name_cn=(m.get("中文名称") or d.get("zh_name") or fid),
+                        formula=formula,
+                        old_cat=(m.get("一级类别") or (d.get("category") or "").split("/")[0]),
+                        old_sub=(m.get("二级类别") or (d.get("category") or "").split("/")[-1]),
+                        data_source=(f"真实A股行情/财务（新浪财经 akshare）· 输入：{inputs}" if inputs else (src_data or ""))),
             "data_source": (f"真实A股行情/财务（新浪财经 akshare）· 输入：{inputs}" if inputs
                             else (src_data or "未登记")),
             "frequency": (m.get("推荐更新/调仓频率") or "").strip(),
@@ -248,7 +262,7 @@ def main() -> None:
             "factor_id", "name_cn", "name_en", "category", "subcategory", "data_source", "frequency",
             "coverage", "history_start",            "definition", "formula_expr", "formula_latex", "formula_impl", "calc_expr",
             "application", "cautions", "cycle", "cycle_bucket", "frequency_raw",
-            "trust_tier", "priority")})
+            "trust_tier", "priority", "freq_class", "freq_reason")})
         by_kind: dict[str, list[str]] = {}
         for l in links:
             by_kind.setdefault(l["kind"], []).append(l["url"])
