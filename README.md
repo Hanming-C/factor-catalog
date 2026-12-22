@@ -257,6 +257,8 @@ python3 scripts/prepare_pages_bundle.py
 - **线索清单**：Open Source Asset Pricing（OSAP，openassetpricing.com）——它把 200 多篇已发表异象的构造、代码、数据整理成一份目录，**样本是美股**。我们只用它回答「这个想法有没有人研究过、原论文是哪篇」，不用它的任何数字；要入库某个因子，必须回到那篇原论文核对构造，再在 A 股数据上另行计算，并按第二节标 `market`。
 - 因子集：Qlib、聚宽、通达信公式、Barra 文档。
 
+配套**「A股因子来源库」**（原文献库）：<https://hanming-c.github.io/factor-lit/> —— 收录因子库引用的全部来源（93 条：原文 PDF 64 份 + 仅链接/平台定义 29 条），由 `src/sync_sources.py` 从因子字典自动同步，页面标注每条的链接状态与被多少条因子引用。
+
 入口与优先级详见 `docs/因子来源地图.md`。
 
 ---
