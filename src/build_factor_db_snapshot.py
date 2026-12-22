@@ -211,7 +211,7 @@ def main() -> None:
             # 原文样本起点优先；没有时才退回"我方验证面板起点"（2020-01-02），避免把两者混为一谈
             "history_start": (sample_map.get(_norm(fid), ("", ""))[0]
                               or ("2020-01-02" if measured else "")),
-            "history_end": sample_map.get(_norm(fid), ("", ""))[1],
+
             # 定义栏只放简短文字定义（公式一律留给 formula_* 字段）
             "definition": (defs.get(fid) or "").strip(),
             "calc_logic": formula,
