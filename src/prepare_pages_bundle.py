@@ -141,6 +141,13 @@ def main() -> None:
         [f"A股因子来源库（{lit_n} 条来源 · {lit_pdf} 份原文）", "https://hanming-c.github.io/factor-lit/"],
     ]
     html = html[:m.start(2)] + json.dumps(data, ensure_ascii=False) + html[m.end(2):]
+    operator_page = QR / 'site' / 'operators' / 'index.html'
+    if operator_page.is_file():
+        (PUB / 'operators').mkdir(parents=True, exist_ok=True)
+        shutil.copy2(operator_page, PUB / 'operators' / 'index.html')
+        copied.append('operators/index.html')
+        if 'href="operators/"' not in html:
+            html = html.replace('<button class="btn" id="themeBtn">', '<a class="btn" href="operators/" style="text-decoration:none;white-space:nowrap">算子字典 ↗</a><button class="btn" id="themeBtn">', 1)
     (PUB / "index.html").write_text(html, encoding="utf-8")
     (PUB / ".nojekyll").write_text("", encoding="utf-8")
 
