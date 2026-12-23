@@ -146,8 +146,8 @@ def main() -> None:
         (PUB / 'operators').mkdir(parents=True, exist_ok=True)
         shutil.copy2(operator_page, PUB / 'operators' / 'index.html')
         copied.append('operators/index.html')
-        if 'href="operators/"' not in html:
-            html = html.replace('<button class="btn" id="themeBtn">', '<a class="btn" href="operators/" style="text-decoration:none;white-space:nowrap">算子字典 ↗</a><button class="btn" id="themeBtn">', 1)
+        if 'href="operators/index.html"' not in html:
+            html = html.replace('<button class="btn" id="themeBtn">', '<a class="btn" href="operators/index.html" style="text-decoration:none;white-space:nowrap">算子字典 ↗</a><button class="btn" id="themeBtn">', 1)
     (PUB / "index.html").write_text(html, encoding="utf-8")
     (PUB / ".nojekyll").write_text("", encoding="utf-8")
 
