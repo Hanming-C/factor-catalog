@@ -159,27 +159,59 @@ maturity: production
 
 ## 8. 实施与维护
 
-评分模型与规范必须同源，改动一处必须同步另一处并重算：
+**唯一实现**在来源库仓库（不是 agentmatrix-research）：
 
 ```bash
-cd ~/Desktop/agentmatrix-research
-/usr/local/bin/python3 scripts/lit/rerubric.py      # 按 v2 清单重算全库并重建站点
-/usr/local/bin/python3 scripts/lit/publish_library.py --git
+cd ~/Desktop/factor-lit
+python3 src/score_two_dims.py --dry-run   # 先看改前/改后与变化条数
+python3 src/score_two_dims.py             # 重算全库，自动备份到 data/_archive_literature_*.json
+python3 src/render_lit_site.py            # 重建站点与 README
 ```
 
-- 排名表（`BROKER_RANK` / `QS_RANK`）与可复现性关键词都在 `scripts/lit/rerubric.py` 里；新增机构或调整档位后**先跑「列出未匹配机构」检查再重算**——漏配等于把顶级来源判 0 分。
-- 改动权重就同时更新站点顶部说明（页面从 `WEIGHTS` 生成，不会漂移）和本 skill。
+- 权重/清单/封顶/等级线都在 `src/score_two_dims.py`；`build_literature.py` 必须用同一套（`WEIGHTS = {"reproducibilty": 0.6, "rank": 0.4}`），否则重建时会把两维分数覆盖回旧口径。
+- **排名表放 `~/Desktop/factor-lit/rank_table.json`（仓库根，随 git 提交）**。`factor-lit/data/` 在 `.gitignore` 里，放进去的表换台机器就丢，分数无法复现。表里每行带 `rank` + `rank_basis`（如「新财富第23届（2025）金融工程第4名」）。
+- 每条结果写进 `credibility.repro_items`（六项各自得分 + 证据片段）与 `credibility.rank_source`；没有证据片段的分数等于不可核对，不要交付。
+- 改口径后必须给出**改前/改后分布 + 逐条 diff**（脚本会打印变化条数与最大变动条目），用户会逐条核对。
+
+### 8.1 先核清「页面上的分数到底是哪套算法算的」
+
+数据的生成时间可能早于脚本，`literature.json` 里存的 `components` 会暴露真实算法：
+
+```bash
+python3 - <<'PY'
+import json, collections
+L=json.load(open("~/Desktop/factor-lit/literature.json"))["entries"]
+print(collections.Counter(tuple(sorted((e["credibility"].get("components") or {}).keys())) for e in L))
+PY
+```
+
+- 只出现 `(rank, reproducibilty)` → 数据早就是两维；出现 `institution/reputation/transparency/influence` → 还有五维残留，先清再谈改口径。
+- 反推校验：对任一条目用 `10×(0.6×repro+0.4×rank)` 复算，与存的 `score` 差 0.2 以内才算数据确实按两维算过；否则说明该条是别的生成路径写的。
+- 顶层 `weights` / `rubric`、页面说明文案、条目里的 `overrides` / `transparency_hits` 都是会漂移的第二现场，改口径时一起清（grep `influence|reputation|transparency` 应为 0）。
+
+### 8.2 可复现性六项怎么自动判（踩过的坑）
+
+- **表格解析不可全信**：`extract_tables.extract()` 在部分 PDF 上返回 0 张表（IC 表是图片、或版式特殊，例如国泰君安 191、101 Formulaic Alphas）。所以 IC 项要走两个通道：表格命中记 3 分，只有正文出现数值记 1.5 分，都没有记 0。
+- **文本层常被去空格**（`2010 年1 月`、`IC均值0.05`），日期与数值正则要容忍 `\s*`，不然样本期、IC 数值一律判不出。
+- **关键词必须中英双语**：英文论文用 formula / defined as / sample period / decile / long-short / transaction cost / CRSP / Compustat；只写中文关键词会把 30 多篇英文论文判成 0 分。
+- **缺 PDF 不等于 0 分**：规范是「无原文按上限 6 分计」，不是清零；清零会让 22 条只有链接的来源直接掉到 D。
+- **分数高但等级 B 是封顶生效**，不是 bug（无 IC/ICIR → 最高 B）；页面必须显示封顶原因，否则读者当成错误。
 
 ---
 
-## 9. 应用情况（截至 2026-12-10）
+## 9. 当前结果（勿在文档里写死数字）
 
-| 指标 | 数值 |
-|---|---|
-| 入库文献 | 69 篇（原文 PDF 61 份，136 MB） |
-| 提取 IC 类表 | 103 张，含 1,798 行因子测试数据 |
-| 可信度评分 | 16.0 – 98.0（均值 77.0） |
-| 分级分布 | A 20 ｜ B 36 ｜ C 3 ｜ D 10 |
-| 证据形态 | 符合 IC/ICIR 20 ｜ 学术·非 IC 14 ｜ 背景资料 15 ｜ 表为图片 7 ｜ 仅元数据 6 ｜ 有结果表·非 IC 4 ｜ 正文披露 IC/IR 3 |
+条数与分布**只从数据算**，不要抄进文档/页面（会漂移，用户会拿页面上的数字对）：
+
+```bash
+python3 - <<'PY'
+import json, collections
+L=json.load(open("~/Desktop/factor-lit/literature.json"))["entries"]
+print(len(L), dict(collections.Counter(e["credibility"]["grade"] for e in L)),
+      round(sum(e["credibility"]["score"] for e in L)/len(L),1))
+PY
+```
+
+两维重算后的典型形状（97 条）：A 20 ｜ B 43 ｜ C 19 ｜ D 15，均分 68.5。**A 级几乎全是给全六项的深度研报**（华泰多因子11 可复现 10.0 + 排名 9.5 = 98）；周报只给近期超额跟踪 → 可复现 7 左右 → B；arXiv 预印本/工业界论文/会议论文不在券商榜也不在 QS 榜 → 排名 0 → 落 C/D。这不是「判错了」，是「不猜测」的直接后果；若要救，只能补一张可核对的档位表，不能靠调权重。
 
 **v2 重算的效果**：A 级 20 篇全部是给出完整因子测试的深度报告（多因子11 = 98.0）；只给近期超额跟踪的周报、只登记元数据无原文的条目、机构无法核实的论文分别落到 B/C/D。Fama-French 与 Hou-Xue-Zhang 两篇学术论文排名项 10 分、可复现性 7 分，但因不给 IC/ICIR 口径按 2.4 节封顶 B——旧口径下它们是最高分，这就是「可复现性为主」带来的纠正。
