@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T14:39:42+08:00",
+ "generated_at": "2026-12-24T14:41:07+08:00",
  "mode": "static-snapshot",
  "note": "自有因子字典快照：收录口径为「多多益善」，只要文献/研报给出因子定义与 IC / IR 值即可入库，不走验证器，因此不输出三色/门禁/分级字段；字段为自有一套（因子 ID / 名称 / 大类·子类 / 数据来源 / 频率·覆盖 / 样本起始 / 定义 / 公式 / 逻辑 / 应用 / 注意 / 来源与原文链接），分类按因子变化周期。",
  "stats": {
@@ -1653,14 +1653,14 @@
     "evidence": "p13 图表7（原文披露）：Rank IC 均值 5.92%、IC_IR（非年化）0.95、IC>0 占比 83.30%；T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30"
    },
    "source_refs": [
-    "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
     "华泰证券《华泰单因子测试之海量技术因子》（华泰多因子11）2019-05-21，林晓明、陈烨、李子钰"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原文链接 · 可打开（PDF 实测）",
-     "url": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf"
     },
     {
      "kind": "存档",
@@ -1670,8 +1670,8 @@
    ],
    "added_at": "2026-12-22",
    "src_type": "券商研报",
-   "link_status": "可打开（PDF 实测）",
-   "link_note": "",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "华泰原 CRM 链接已 404，改指文献库已发布 PDF（同一份《多因子11》）",
    "factor_set": "WorldQuant 101（华泰多因子11 测试）",
    "is_new": true
   },
@@ -1717,14 +1717,14 @@
     "evidence": "p13 图表7（原文披露）：Rank IC 均值 4.96%、IC_IR（非年化）0.91、IC>0 占比 83.70%；T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30"
    },
    "source_refs": [
-    "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
     "华泰证券《华泰单因子测试之海量技术因子》（华泰多因子11）2019-05-21，林晓明、陈烨、李子钰"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原文链接 · 可打开（PDF 实测）",
-     "url": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf"
     },
     {
      "kind": "存档",
@@ -1734,8 +1734,8 @@
    ],
    "added_at": "2026-12-22",
    "src_type": "券商研报",
-   "link_status": "可打开（PDF 实测）",
-   "link_note": "",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "华泰原 CRM 链接已 404，改指文献库已发布 PDF（同一份《多因子11》）",
    "factor_set": "WorldQuant 101（华泰多因子11 测试）",
    "is_new": true
   },
@@ -1781,14 +1781,14 @@
     "evidence": "p13 图表7（原文披露）：Rank IC 均值 5.73%、IC_IR（非年化）0.91、IC>0 占比 82.37%；T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30"
    },
    "source_refs": [
-    "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
     "华泰证券《华泰单因子测试之海量技术因子》（华泰多因子11）2019-05-21，林晓明、陈烨、李子钰"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原文链接 · 可打开（PDF 实测）",
-     "url": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf"
     },
     {
      "kind": "存档",
@@ -1798,8 +1798,8 @@
    ],
    "added_at": "2026-12-22",
    "src_type": "券商研报",
-   "link_status": "可打开（PDF 实测）",
-   "link_note": "",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "华泰原 CRM 链接已 404，改指文献库已发布 PDF（同一份《多因子11》）",
    "factor_set": "WorldQuant 101（华泰多因子11 测试）",
    "is_new": true
   },
@@ -1845,14 +1845,14 @@
     "evidence": "p13 图表7（原文披露）：Rank IC 均值 4.77%、IC_IR（非年化）0.90、IC>0 占比 83.70%；T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30"
    },
    "source_refs": [
-    "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
     "华泰证券《华泰单因子测试之海量技术因子》（华泰多因子11）2019-05-21，林晓明、陈烨、李子钰"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原文链接 · 可打开（PDF 实测）",
-     "url": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf"
     },
     {
      "kind": "存档",
@@ -1862,8 +1862,8 @@
    ],
    "added_at": "2026-12-22",
    "src_type": "券商研报",
-   "link_status": "可打开（PDF 实测）",
-   "link_note": "",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "华泰原 CRM 链接已 404，改指文献库已发布 PDF（同一份《多因子11》）",
    "factor_set": "WorldQuant 101（华泰多因子11 测试）",
    "is_new": true
   },
@@ -1909,14 +1909,14 @@
     "evidence": "p13 图表7（原文披露）：Rank IC 均值 5.96%、IC_IR（非年化）0.89、IC>0 占比 83.04%；T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30"
    },
    "source_refs": [
-    "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
     "华泰证券《华泰单因子测试之海量技术因子》（华泰多因子11）2019-05-21，林晓明、陈烨、李子钰"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原文链接 · 可打开（PDF 实测）",
-     "url": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf"
     },
     {
      "kind": "存档",
@@ -1926,8 +1926,8 @@
    ],
    "added_at": "2026-12-22",
    "src_type": "券商研报",
-   "link_status": "可打开（PDF 实测）",
-   "link_note": "",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "华泰原 CRM 链接已 404，改指文献库已发布 PDF（同一份《多因子11》）",
    "factor_set": "WorldQuant 101（华泰多因子11 测试）",
    "is_new": true
   },
@@ -1973,14 +1973,14 @@
     "evidence": "p13 图表7（原文披露）：Rank IC 均值 5.41%、IC_IR（非年化）0.87、IC>0 占比 82.59%；T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30"
    },
    "source_refs": [
-    "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
     "华泰证券《华泰单因子测试之海量技术因子》（华泰多因子11）2019-05-21，林晓明、陈烨、李子钰"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原文链接 · 可打开（PDF 实测）",
-     "url": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf"
     },
     {
      "kind": "存档",
@@ -1990,8 +1990,8 @@
    ],
    "added_at": "2026-12-22",
    "src_type": "券商研报",
-   "link_status": "可打开（PDF 实测）",
-   "link_note": "",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "华泰原 CRM 链接已 404，改指文献库已发布 PDF（同一份《多因子11》）",
    "factor_set": "WorldQuant 101（华泰多因子11 测试）",
    "is_new": true
   },
@@ -2037,14 +2037,14 @@
     "evidence": "p13 图表7（原文披露）：Rank IC 均值 4.57%、IC_IR（非年化）0.85、IC>0 占比 82.77%；T=20 月频、因子未中性化；样本 2010/1/4–2019/4/30"
    },
    "source_refs": [
-    "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
     "华泰证券《华泰单因子测试之海量技术因子》（华泰多因子11）2019-05-21，林晓明、陈烨、李子钰"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原文链接 · 可打开（PDF 实测）",
-     "url": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf"
     },
     {
      "kind": "存档",
@@ -2054,8 +2054,8 @@
    ],
    "added_at": "2026-12-22",
    "src_type": "券商研报",
-   "link_status": "可打开（PDF 实测）",
-   "link_note": "",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "华泰原 CRM 链接已 404，改指文献库已发布 PDF（同一份《多因子11》）",
    "factor_set": "WorldQuant 101（华泰多因子11 测试）",
    "is_new": true
   },
@@ -5923,20 +5923,20 @@
     "evidence": "p12 图表8：RankIC 均值 11.59%、IC 均值 8.78%、T 值 3.21、胜率 77.42%；因子代码见 p16 图表14（sha256 1e366f2fab34628e…）"
    },
    "source_refs": [
-    "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
     "华泰证券《金工研究：财务质量因子在行业配置中的应用》2018-08-17，林晓明、李聪"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原文链接 · 可打开（PDF 实测）",
-     "url": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf"
     }
    ],
    "added_at": "2026-12-22",
    "src_type": "券商研报",
-   "link_status": "可打开（PDF 实测）",
-   "link_note": "",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "华泰原 CRM 链接已 404，改指文献库已发布 PDF（同一份《多因子11》）",
    "factor_set": "华泰 行业财务质量（2018）",
    "is_new": true
   },
@@ -5981,20 +5981,20 @@
     "evidence": "p12 图表8：RankIC 均值 10.53%、IC 均值 10.16%、T 值 2.46、胜率 64.52%；因子代码见 p16 图表14（sha256 1e366f2fab34628e…）"
    },
    "source_refs": [
-    "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
     "华泰证券《金工研究：财务质量因子在行业配置中的应用》2018-08-17，林晓明、李聪"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原文链接 · 可打开（PDF 实测）",
-     "url": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf"
     }
    ],
    "added_at": "2026-12-22",
    "src_type": "券商研报",
-   "link_status": "可打开（PDF 实测）",
-   "link_note": "",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "华泰原 CRM 链接已 404，改指文献库已发布 PDF（同一份《多因子11》）",
    "factor_set": "华泰 行业财务质量（2018）",
    "is_new": true
   },
@@ -6039,20 +6039,20 @@
     "evidence": "p12 图表8：RankIC 均值 9.18%、IC 均值 6.33%、T 值 2.31、胜率 74.19%；因子代码见 p16 图表14（sha256 1e366f2fab34628e…）"
    },
    "source_refs": [
-    "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
     "华泰证券《金工研究：财务质量因子在行业配置中的应用》2018-08-17，林晓明、李聪"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原文链接 · 可打开（PDF 实测）",
-     "url": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf"
     }
    ],
    "added_at": "2026-12-22",
    "src_type": "券商研报",
-   "link_status": "可打开（PDF 实测）",
-   "link_note": "",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "华泰原 CRM 链接已 404，改指文献库已发布 PDF（同一份《多因子11》）",
    "factor_set": "华泰 行业财务质量（2018）",
    "is_new": true
   },
@@ -6097,20 +6097,20 @@
     "evidence": "p12 图表8：RankIC 均值 7.38%、IC 均值 7.21%、T 值 2.20、胜率 64.52%；因子代码见 p16 图表14（sha256 1e366f2fab34628e…）"
    },
    "source_refs": [
-    "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
     "华泰证券《金工研究：财务质量因子在行业配置中的应用》2018-08-17，林晓明、李聪"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原文链接 · 可打开（PDF 实测）",
-     "url": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf"
     }
    ],
    "added_at": "2026-12-22",
    "src_type": "券商研报",
-   "link_status": "可打开（PDF 实测）",
-   "link_note": "",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "华泰原 CRM 链接已 404，改指文献库已发布 PDF（同一份《多因子11》）",
    "factor_set": "华泰 行业财务质量（2018）",
    "is_new": true
   },
@@ -6155,20 +6155,20 @@
     "evidence": "p13 图表10：RankIC 均值 11.28%、IC 均值 7.57%、T 值 3.16、胜率 64.52%；因子代码见 p16 图表14（sha256 1e366f2fab34628e…）"
    },
    "source_refs": [
-    "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
     "华泰证券《金工研究：财务质量因子在行业配置中的应用》2018-08-17，林晓明、李聪"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原文链接 · 可打开（PDF 实测）",
-     "url": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf"
     }
    ],
    "added_at": "2026-12-22",
    "src_type": "券商研报",
-   "link_status": "可打开（PDF 实测）",
-   "link_note": "",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "华泰原 CRM 链接已 404，改指文献库已发布 PDF（同一份《多因子11》）",
    "factor_set": "华泰 行业财务质量（2018）",
    "is_new": true
   },
@@ -6213,20 +6213,20 @@
     "evidence": "p13 图表10：RankIC 均值 11.12%、IC 均值 3.42%、T 值 3.71、胜率 77.42%；因子代码见 p16 图表14（sha256 1e366f2fab34628e…）"
    },
    "source_refs": [
-    "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
     "华泰证券《金工研究：财务质量因子在行业配置中的应用》2018-08-17，林晓明、李聪"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原文链接 · 可打开（PDF 实测）",
-     "url": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf"
     }
    ],
    "added_at": "2026-12-22",
    "src_type": "券商研报",
-   "link_status": "可打开（PDF 实测）",
-   "link_note": "",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "华泰原 CRM 链接已 404，改指文献库已发布 PDF（同一份《多因子11》）",
    "factor_set": "华泰 行业财务质量（2018）",
    "is_new": true
   },
@@ -6271,20 +6271,20 @@
     "evidence": "p14 图表11：RankIC 均值 7.22%、IC 均值 7.26%、T 值 1.73、胜率 64.52%；因子代码见 p16 图表14（sha256 1e366f2fab34628e…）"
    },
    "source_refs": [
-    "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
     "华泰证券《金工研究：财务质量因子在行业配置中的应用》2018-08-17，林晓明、李聪"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原文链接 · 可打开（PDF 实测）",
-     "url": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf"
     }
    ],
    "added_at": "2026-12-22",
    "src_type": "券商研报",
-   "link_status": "可打开（PDF 实测）",
-   "link_note": "",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "华泰原 CRM 链接已 404，改指文献库已发布 PDF（同一份《多因子11》）",
    "factor_set": "华泰 行业财务质量（2018）",
    "is_new": true
   },
@@ -6329,20 +6329,20 @@
     "evidence": "p14 图表11：RankIC 均值 5.65%、IC 均值 2.90%、T 值 1.36、胜率 58.06%；因子代码见 p16 图表14（sha256 1e366f2fab34628e…）"
    },
    "source_refs": [
-    "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
     "华泰证券《金工研究：财务质量因子在行业配置中的应用》2018-08-17，林晓明、李聪"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原文链接 · 可打开（PDF 实测）",
-     "url": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf"
     }
    ],
    "added_at": "2026-12-22",
    "src_type": "券商研报",
-   "link_status": "可打开（PDF 实测）",
-   "link_note": "",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "华泰原 CRM 链接已 404，改指文献库已发布 PDF（同一份《多因子11》）",
    "factor_set": "华泰 行业财务质量（2018）",
    "is_new": true
   },
@@ -21762,14 +21762,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -21819,14 +21819,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -21876,14 +21876,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -21933,14 +21933,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -21990,14 +21990,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -22047,14 +22047,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -22104,14 +22104,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -22161,14 +22161,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -22218,14 +22218,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -22275,14 +22275,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -22332,14 +22332,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -22389,14 +22389,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -22446,14 +22446,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -22503,14 +22503,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -22560,14 +22560,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -22617,14 +22617,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -22674,14 +22674,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -22731,14 +22731,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -22788,14 +22788,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -22845,14 +22845,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -22902,14 +22902,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -22959,14 +22959,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23016,14 +23016,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23073,14 +23073,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23130,14 +23130,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23187,14 +23187,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23244,14 +23244,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23301,14 +23301,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23358,14 +23358,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23415,14 +23415,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23472,14 +23472,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23529,14 +23529,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23586,14 +23586,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23643,14 +23643,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23700,14 +23700,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23757,14 +23757,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23814,14 +23814,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23871,14 +23871,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23928,14 +23928,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -23985,14 +23985,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -24042,14 +24042,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -24099,14 +24099,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -24156,14 +24156,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -24213,14 +24213,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -24270,14 +24270,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -24327,14 +24327,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -24384,14 +24384,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -24441,14 +24441,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -24498,14 +24498,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -24555,14 +24555,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -24612,14 +24612,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -24669,14 +24669,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -24726,14 +24726,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -24783,14 +24783,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -24840,14 +24840,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -24897,14 +24897,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -24954,14 +24954,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25011,14 +25011,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25068,14 +25068,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25125,14 +25125,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25182,14 +25182,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25239,14 +25239,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25296,14 +25296,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25353,14 +25353,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25410,14 +25410,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25467,14 +25467,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25524,14 +25524,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25581,14 +25581,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25638,14 +25638,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25695,14 +25695,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25752,14 +25752,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25809,14 +25809,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25866,14 +25866,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25923,14 +25923,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -25980,14 +25980,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -26037,14 +26037,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -26094,14 +26094,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -26151,14 +26151,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -26208,14 +26208,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -26265,14 +26265,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -26322,14 +26322,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -26379,14 +26379,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -26436,14 +26436,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -26493,14 +26493,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -26550,14 +26550,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -26607,14 +26607,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -26664,14 +26664,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -26721,14 +26721,14 @@
     "evidence": "公开定义级证据：公式可核对；无原文 IC 表"
    },
    "source_refs": [
-    "https://joinquant.com/data/dict/technicalanalysis",
+    "https://www.joinquant.com/data/dict/technicalanalysis",
     "通达信经典技术指标体系（公开公式）"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 平台入口页（需站内检索）",
-     "url": "https://joinquant.com/data/dict/technicalanalysis"
+     "url": "https://www.joinquant.com/data/dict/technicalanalysis"
     }
    ],
    "added_at": "2026-12-22",
@@ -68025,8 +68025,8 @@
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "WorldQuant 101（华泰多因子11 测试）",
-   "link_status": "可打开（PDF 实测）",
-   "link_original": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
   },
   {
@@ -68058,8 +68058,8 @@
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "WorldQuant 101（华泰多因子11 测试）",
-   "link_status": "可打开（PDF 实测）",
-   "link_original": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
   },
   {
@@ -68091,8 +68091,8 @@
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "WorldQuant 101（华泰多因子11 测试）",
-   "link_status": "可打开（PDF 实测）",
-   "link_original": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
   },
   {
@@ -68124,8 +68124,8 @@
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "WorldQuant 101（华泰多因子11 测试）",
-   "link_status": "可打开（PDF 实测）",
-   "link_original": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
   },
   {
@@ -68157,8 +68157,8 @@
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "WorldQuant 101（华泰多因子11 测试）",
-   "link_status": "可打开（PDF 实测）",
-   "link_original": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
   },
   {
@@ -68190,8 +68190,8 @@
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "WorldQuant 101（华泰多因子11 测试）",
-   "link_status": "可打开（PDF 实测）",
-   "link_original": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
   },
   {
@@ -68223,8 +68223,8 @@
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "WorldQuant 101（华泰多因子11 测试）",
-   "link_status": "可打开（PDF 实测）",
-   "link_original": "https://crm.htsc.com.cn/doc/2019/10750101/dae9cd9e-c2cd-4f05-bb6c-e5ac8d216d3d.pdf",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_多因子11-华泰单因子测试之海量技术因子20190521.pdf"
   },
   {
@@ -70335,8 +70335,8 @@
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "华泰 行业财务质量（2018）",
-   "link_status": "可打开（PDF 实测）",
-   "link_original": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
    "link_archive": ""
   },
   {
@@ -70368,8 +70368,8 @@
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "华泰 行业财务质量（2018）",
-   "link_status": "可打开（PDF 实测）",
-   "link_original": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
    "link_archive": ""
   },
   {
@@ -70401,8 +70401,8 @@
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "华泰 行业财务质量（2018）",
-   "link_status": "可打开（PDF 实测）",
-   "link_original": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
    "link_archive": ""
   },
   {
@@ -70434,8 +70434,8 @@
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "华泰 行业财务质量（2018）",
-   "link_status": "可打开（PDF 实测）",
-   "link_original": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
    "link_archive": ""
   },
   {
@@ -70467,8 +70467,8 @@
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "华泰 行业财务质量（2018）",
-   "link_status": "可打开（PDF 实测）",
-   "link_original": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
    "link_archive": ""
   },
   {
@@ -70500,8 +70500,8 @@
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "华泰 行业财务质量（2018）",
-   "link_status": "可打开（PDF 实测）",
-   "link_original": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
    "link_archive": ""
   },
   {
@@ -70533,8 +70533,8 @@
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "华泰 行业财务质量（2018）",
-   "link_status": "可打开（PDF 实测）",
-   "link_original": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
    "link_archive": ""
   },
   {
@@ -70566,8 +70566,8 @@
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "华泰 行业财务质量（2018）",
-   "link_status": "可打开（PDF 实测）",
-   "link_original": "https://crm.htsc.com.cn/doc/2018/10750101/d99df48b-847b-4522-b8a0-14ed9f6f2aef.pdf",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%9011-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%B5%B7%E9%87%8F%E6%8A%80%E6%9C%AF%E5%9B%A0%E5%AD%9020190521.pdf",
    "link_archive": ""
   },
   {
@@ -78784,7 +78784,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -78817,7 +78817,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -78850,7 +78850,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -78883,7 +78883,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -78916,7 +78916,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -78949,7 +78949,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -78982,7 +78982,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79015,7 +79015,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79048,7 +79048,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79081,7 +79081,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79114,7 +79114,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79147,7 +79147,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79180,7 +79180,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79213,7 +79213,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79246,7 +79246,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79279,7 +79279,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79312,7 +79312,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79345,7 +79345,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79378,7 +79378,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79411,7 +79411,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79444,7 +79444,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79477,7 +79477,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79510,7 +79510,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79543,7 +79543,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79576,7 +79576,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79609,7 +79609,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79642,7 +79642,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79675,7 +79675,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79708,7 +79708,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79741,7 +79741,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79774,7 +79774,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79807,7 +79807,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79840,7 +79840,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79873,7 +79873,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79906,7 +79906,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79939,7 +79939,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -79972,7 +79972,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80005,7 +80005,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80038,7 +80038,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80071,7 +80071,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80104,7 +80104,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80137,7 +80137,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80170,7 +80170,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80203,7 +80203,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80236,7 +80236,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80269,7 +80269,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80302,7 +80302,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80335,7 +80335,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80368,7 +80368,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80401,7 +80401,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80434,7 +80434,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80467,7 +80467,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80500,7 +80500,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80533,7 +80533,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80566,7 +80566,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80599,7 +80599,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80632,7 +80632,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80665,7 +80665,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80698,7 +80698,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80731,7 +80731,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80764,7 +80764,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80797,7 +80797,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80830,7 +80830,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80863,7 +80863,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80896,7 +80896,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80929,7 +80929,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80962,7 +80962,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -80995,7 +80995,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81028,7 +81028,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81061,7 +81061,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81094,7 +81094,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81127,7 +81127,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81160,7 +81160,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81193,7 +81193,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81226,7 +81226,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81259,7 +81259,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81292,7 +81292,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81325,7 +81325,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81358,7 +81358,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81391,7 +81391,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81424,7 +81424,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81457,7 +81457,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81490,7 +81490,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81523,7 +81523,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81556,7 +81556,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81589,7 +81589,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81622,7 +81622,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
@@ -81655,7 +81655,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "通达信 88",
    "link_status": "平台入口页（需站内检索）",
-   "link_original": "https://joinquant.com/data/dict/technicalanalysis",
+   "link_original": "https://www.joinquant.com/data/dict/technicalanalysis",
    "link_archive": ""
   },
   {
