@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T14:38:39+08:00",
+ "generated_at": "2026-12-24T14:39:42+08:00",
  "mode": "static-snapshot",
  "note": "自有因子字典快照：收录口径为「多多益善」，只要文献/研报给出因子定义与 IC / IR 值即可入库，不走验证器，因此不输出三色/门禁/分级字段；字段为自有一套（因子 ID / 名称 / 大类·子类 / 数据来源 / 频率·覆盖 / 样本起始 / 定义 / 公式 / 逻辑 / 应用 / 注意 / 来源与原文链接），分类按因子变化周期。",
  "stats": {
@@ -3945,14 +3945,14 @@
     "evidence": "摘要"
    },
    "source_refs": [
-    "https://hanming-c.github.io/factor-lit/pdf/券商研报_华源证券_深度学习因子周报_Score_v5_20261013.pdf",
+    "https://hanming-c.github.io/factor-lit/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E5%8D%8E%E6%BA%90%E8%AF%81%E5%88%B8_%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E5%9B%A0%E5%AD%90%E5%91%A8%E6%8A%A5_Score_v5_20261013.pdf",
     "华源证券 2026-12-06《深度学习因子周报》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（PDF 实测）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/券商研报_华源证券_深度学习因子周报_Score_v5_20261013.pdf"
+     "url": "https://hanming-c.github.io/factor-lit/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E5%8D%8E%E6%BA%90%E8%AF%81%E5%88%B8_%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E5%9B%A0%E5%AD%90%E5%91%A8%E6%8A%A5_Score_v5_20261013.pdf"
     },
     {
      "kind": "存档",
@@ -62464,14 +62464,14 @@
     "evidence": "图表8（第 12 页）：Alpha1 表达式 -ts_cov(delay(turn, 3), volume, 7)，RankIC -0.81%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -62482,7 +62482,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -62526,14 +62526,14 @@
     "evidence": "图表8（第 12 页）：Alpha2 表达式 -ts_cov(delay(volume, 5), vwap, 4)，RankIC -0.57%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -62544,7 +62544,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -62588,14 +62588,14 @@
     "evidence": "图表8（第 12 页）：Alpha3 表达式 -ts_cov(ts_cov(delay(low, 3), turn, 7), turn, 7)，RankIC 0.91%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -62606,7 +62606,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -62650,14 +62650,14 @@
     "evidence": "图表8（第 12 页）：Alpha4 表达式 -ts_cov(ts_cov(sub(vwap, close), high, 5), turn, 7)，RankIC -0.92%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -62668,7 +62668,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -62712,14 +62712,14 @@
     "evidence": "图表8（第 12 页）：Alpha5 表达式 -mul(ts_sum(vwap, 5), ts_cov(volume, vwap, 3))，RankIC 4.03%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -62730,7 +62730,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -62774,14 +62774,14 @@
     "evidence": "图表8（第 12 页）：Alpha6 表达式 -ts_cov(ts_max(turn, 7), free_turn, 9)，RankIC 4.03%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -62792,7 +62792,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -62836,14 +62836,14 @@
     "evidence": "图表8（第 12 页）：Alpha7 表达式 rank_div(rank_sub(rank_div(close, open), open), ts_min(sub(free_turn, close), 3))，RankIC 2.07%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -62854,7 +62854,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -62898,14 +62898,14 @@
     "evidence": "图表8（第 12 页）：Alpha8 表达式 ts_cov(ts_prod(low, 4), close, 6)，RankIC 0.52%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -62916,7 +62916,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -62960,14 +62960,14 @@
     "evidence": "图表8（第 12 页）：Alpha9 表达式 -mul(free_turn, mul(ts_cov(low, high, 5), delta(low, 5)))，RankIC 2.14%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -62978,7 +62978,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -63022,14 +63022,14 @@
     "evidence": "图表8（第 12 页）：Alpha10 表达式 -div(add(turn, volume), ts_zscore(close, 9))，RankIC 1.54%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -63040,7 +63040,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -63084,14 +63084,14 @@
     "evidence": "图表8（第 12 页）：Alpha11 表达式 -ts_cov(mul(close, return1), turn, 7)，RankIC 3.32%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -63102,7 +63102,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -63146,14 +63146,14 @@
     "evidence": "图表8（第 12 页）：Alpha12 表达式 -ts_cov(mul(close, return1), turn, 4)，RankIC 3.08%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -63164,7 +63164,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -63208,14 +63208,14 @@
     "evidence": "图表8（第 12 页）：Alpha13 表达式 -div(rank_div(vwap, volume), ts_prod(close, 10))，RankIC 0.75%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -63226,7 +63226,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -63270,14 +63270,14 @@
     "evidence": "图表8（第 12 页）：Alpha14 表达式 -ts_cov(ts_prod(turn, 5), turn, 7)，RankIC 2.73%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -63288,7 +63288,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -63332,14 +63332,14 @@
     "evidence": "图表8（第 12 页）：Alpha15 表达式 -mul(free_turn, mul(high, delta(low, 5)))，RankIC 2.06%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -63350,7 +63350,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -63394,14 +63394,14 @@
     "evidence": "图表8（第 12 页）：Alpha16 表达式 -mul(return1, mul(turn, decay_linear(turn, 5)))，RankIC 1.11%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -63412,7 +63412,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -63456,14 +63456,14 @@
     "evidence": "图表8（第 12 页）：Alpha17 表达式 ts_cov(mul(close, rank_div(close, return1)), high, 10)，RankIC 0.46%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -63474,7 +63474,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -63518,14 +63518,14 @@
     "evidence": "图表8（第 12 页）：Alpha18 表达式 -ts_min(ts_prod(delta(vwap, 10), 10), 10)，RankIC 1.19%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -63536,7 +63536,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -63580,14 +63580,14 @@
     "evidence": "图表8（第 12 页）：Alpha20 表达式 mul(free_turn, rank_sub(open, delta(volume, 9)))，RankIC 1.92%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -63598,7 +63598,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -63642,14 +63642,14 @@
     "evidence": "图表47（第 26 页）：Alpha21 表达式 -sigmoid(rank(ts_cov(turn, close, 10)))，RankIC 4.06%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -63660,7 +63660,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -63704,14 +63704,14 @@
     "evidence": "图表47（第 26 页）：Alpha22 表达式 rank_div(open, volume)，RankIC 2.61%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -63722,7 +63722,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -63766,14 +63766,14 @@
     "evidence": "图表47（第 26 页）：Alpha23 表达式 -sigmoid(rank_div(mul(volume, high), rank(high)))，RankIC 3.97%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -63784,7 +63784,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -63828,14 +63828,14 @@
     "evidence": "图表47（第 26 页）：Alpha24 表达式 sigmoid(ts_prod(rank_div(vwap, free_turn), 3))，RankIC 2.63%"
    },
    "source_refs": [
-    "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
     "华泰证券 金工·人工智能系列之二十三 2019-08-07《再探基于遗传规划的选股因子挖掘》"
    ],
    "source_links": [
     {
      "kind": "原文",
      "label": "原文链接 · 可打开（文献库存档）",
-     "url": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf"
     },
     {
      "kind": "存档",
@@ -63846,7 +63846,7 @@
    "added_at": "2026-12-24",
    "src_type": "券商研报",
    "link_status": "可打开（文献库存档）",
-   "link_note": "来源编号已对应文献库 PDF",
+   "link_note": "；原 file:// 路径改指文献库已发布 PDF",
    "factor_set": "单篇研报/论文",
    "is_new": true
   },
@@ -69214,7 +69214,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（PDF 实测）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/券商研报_华源证券_深度学习因子周报_Score_v5_20261013.pdf",
+   "link_original": "https://hanming-c.github.io/factor-lit/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E5%8D%8E%E6%BA%90%E8%AF%81%E5%88%B8_%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E5%9B%A0%E5%AD%90%E5%91%A8%E6%8A%A5_Score_v5_20261013.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/券商研报_华源证券_深度学习因子周报_Score_v5_20261013.pdf"
   },
   {
@@ -102346,7 +102346,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102379,7 +102379,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102412,7 +102412,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102445,7 +102445,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102478,7 +102478,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102511,7 +102511,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102544,7 +102544,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102577,7 +102577,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102610,7 +102610,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102643,7 +102643,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102676,7 +102676,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102709,7 +102709,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102742,7 +102742,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102775,7 +102775,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102808,7 +102808,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102841,7 +102841,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102874,7 +102874,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102907,7 +102907,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102940,7 +102940,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -102973,7 +102973,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -103006,7 +103006,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -103039,7 +103039,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
@@ -103072,7 +103072,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "单篇研报/论文",
    "link_status": "可打开（文献库存档）",
-   "link_original": "file:///Users/hanmingcui/Desktop/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD23-%E5%86%8D%E6%8E%A2%E5%9F%BA%E4%BA%8E%E9%81%97%E4%BC%A0%E8%A7%84%E5%88%92%E7%9A%84%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E6%8C%96%E6%8E%98.pdf",
    "link_archive": "https://hanming-c.github.io/factor-lit/pdf/华泰金工_人工智能23-再探基于遗传规划的选股因子挖掘.pdf"
   },
   {
