@@ -1,5 +1,8 @@
 # A股因子自动挖掘流水线（mining）
 
+> 发布位置：<https://github.com/Hanming-C/factor-catalog/tree/main/mining>（挖掘代码属于 factor-catalog 这个项目）。
+> 本地改完后跑 `python3 scripts/publish_mining.py` 同步，没变化不会产生提交。
+
 目标：把「发现文献 → 取原文 → 抽因子 → 核验 → 去重 → 入库」变成无人值守的流水线，
 **A 股口径固定、原文证据强制、去重不合并歧义项**。
 
