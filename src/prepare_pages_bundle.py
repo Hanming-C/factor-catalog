@@ -79,9 +79,13 @@ def main() -> None:
         dst_dir = PUB / d
         dst_dir.mkdir(parents=True, exist_ok=True)
         for f in sorted(src_dir.iterdir()):
-            if f.is_file() and f.name != ".DS_Store":
-                shutil.copy2(f, dst_dir / f.name)
-                copied.append(f"{d}/{f.name}")
+            if not f.is_file() or f.name == ".DS_Store":
+                continue
+            # 日报只发 PDF（用户 2026-12-24 口径：digests 不留 md；md 只是渲染 PDF 的中间件）
+            if d == "digests" and f.suffix.lower() == ".md":
+                continue   # 日报只发 PDF，md 是渲染中间件
+            shutil.copy2(f, dst_dir / f.name)
+            copied.append(f"{d}/{f.name}")
 
     for src_rel, dst_rel in SITE_DIRS.items():
         src_dir = QR / src_rel
@@ -123,8 +127,7 @@ def main() -> None:
     # 文档中心与相关站点（注入到单页的 JSON 里，由页面 footer 渲染）
     data["docs_center"] = {
         "core": CORE,
-        "digests": ([[n, f"digests/{n}"] for n in names if n.endswith(".md")] +
-                    [[n, f"digests/{n}"] for n in names if n.endswith(".pdf")]),
+        "digests": [[n, f"digests/{n}"] for n in names if n.endswith(".pdf")],
     }
     # 相关站点：条目数/PDF 数从来源库的 literature.json 实时读取，避免写死后过期
     lit_candidates = [Path(os.path.expanduser("~/Desktop/factor-lit/data/literature.json")),
