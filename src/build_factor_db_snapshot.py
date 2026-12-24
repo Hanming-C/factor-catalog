@@ -47,7 +47,7 @@ NS = "HM"                      # 因子 ID 命名空间：HM:<因子ID>
 LIT = Path(os.path.expanduser("~/Desktop/factor-lit/literature.json"))   # 文献库（取已存档原文 PDF）
 CAND = LIB / "因子字典_候选.csv"          # 入库候选表（带 added_at 入库日期 → 页面打「新增」标）
 LIT_SITE = "https://hanming-c.github.io/factor-lit"
-LIB_CSV_URL = "https://hanming-c.github.io/factor-catalog/factor-library/A股中低频因子库.csv"
+LIB_CSV_URL = "https://hanming-c.github.io/factor-catalog/factor-library/核心因子清单.csv"
 
 
 def _norm(s: str) -> str:
@@ -239,7 +239,7 @@ def main() -> None:
     # 证据口径以候选表 status 为准（复现进度写在生命周期看板里，两者是不同维度）
     cand_status_map = {_norm(r.get("name")): (r.get("status") or "").strip()
                        for r in load(LIB / "因子字典_候选.csv")}
-    lib = {r["因子ID"]: r for r in load(LIB / "A股中低频因子库.csv")}
+    lib = {r["因子ID"]: r for r in load(LIB / "核心因子清单.csv")}
     _vp = LIB / "validation_summary.csv"
     val = {r["ID"] if "ID" in r else r.get("因子ID", ""): r for r in load(_vp)} if _vp.exists() else {}
     val.pop("", None)

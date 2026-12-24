@@ -30,8 +30,8 @@ PUB = Path(os.path.expanduser("~/Desktop/factor-catalog"))
 
 # 站点"核心文档"导航：(显示名, 发布路径)
 CORE = [
-    ("因子库 CSV", "factor-library/A股中低频因子库.csv"),
-    ("因子库 Excel", "factor-library/A股中低频因子库.xlsx"),
+    ("因子库 CSV", "factor-library/核心因子清单.csv"),
+    ("因子库 Excel", "factor-library/核心因子清单.xlsx"),
     ("因子字典 PDF", "factor-library/因子字典.pdf"),
     ("因子字典 CSV", "factor-library/因子字典.csv"),
     ("因子分类映射 CSV", "factor-library/因子字典_分类映射.csv"),
