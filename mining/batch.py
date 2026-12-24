@@ -23,10 +23,14 @@ INSTRUCTIONS = (
 )
 
 
-def prepare(limit: int) -> dict:
+def prepare(limit: int, channel: str = "", status: str = "fetched,parsed") -> dict:
     db = pool.connect()
-    rows = db.execute("SELECT * FROM articles WHERE status='fetched' ORDER BY pages DESC LIMIT ?",
-                      (limit,)).fetchall()
+    sts = [s.strip() for s in status.split(",") if s.strip()]
+    chans = [c.strip() for c in channel.split(",") if c.strip()]
+    q = (f"SELECT * FROM articles WHERE status IN ({','.join('?' * len(sts))})"
+         + (f" AND channel IN ({','.join('?' * len(chans))})" if chans else "")
+         + " ORDER BY pages DESC LIMIT ?")
+    rows = db.execute(q, (*sts, *chans, limit)).fetchall()
     tasks = []
     full = sent = 0
     for r in rows:
@@ -44,7 +48,8 @@ def prepare(limit: int) -> dict:
         sent += st["送入字符"]
         tasks.append({"article_id": r["id"], "title": r["title"], "pack": str(pack_path),
                       "pages": st["选中页"], "chars": st["送入字符"], "sha256": r["sha256"]})
-    out = pool.DATA / "extract_tasks.json"
+    tag = "all" if not chans else "-".join(chans)
+    out = pool.DATA / f"extract_tasks_{tag}.json"
     out.write_text(json.dumps({"instructions": INSTRUCTIONS, "tasks": tasks}, ensure_ascii=False, indent=1),
                    encoding="utf-8")
     return {"任务": len(tasks), "全文合计字符": full, "送入合计字符": sent,
@@ -63,10 +68,12 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("prepare")
     p.add_argument("--limit", type=int, default=10)
+    p.add_argument("--channel", default="", help="只取这些渠道（业界=broker,sina；学界=arxiv,openalex,archive）")
+    p.add_argument("--status", default="fetched,parsed")
     sub.add_parser("status")
     args = ap.parse_args()
     if args.cmd == "prepare":
-        print(json.dumps(prepare(args.limit), ensure_ascii=False, indent=1))
+        print(json.dumps(prepare(args.limit, args.channel, args.status), ensure_ascii=False, indent=1))
     else:
         print(json.dumps(status(), ensure_ascii=False, indent=1))
 

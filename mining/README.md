@@ -43,6 +43,13 @@ python3 scripts/audit_library.py          # 19 项体检，必须全绿再发布
 # 7 看池子
 python3 -m mining.queue status
 
+# 两个渠道各自的第二部分（同一条产线，只有 --channel / --src-type 不同）
+#   学界：--channel arxiv,openalex,university,archive --src-type 高校论文
+#   业界：--channel broker,sina                      --src-type 券商研报
+python3 -m mining.queue add --url "<研报或论文链接>" --title "<标题>" --channel broker
+python3 -m mining.fetch --channel broker --limit 10
+python3 -m mining.batch prepare --channel broker --limit 10
+
 # 省钱两件套（推荐每天都跑）
 python3 -m mining.batch prepare --limit 10   # 给已下载文献生成「取页包」+ 任务清单
 python3 -m mining.locate --article <id>      # 单篇：只取含 IC/因子定义/表格的那几页

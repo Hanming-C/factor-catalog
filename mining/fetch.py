@@ -35,13 +35,25 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="下载原文")
     ap.add_argument("--limit", type=int, default=5)
     ap.add_argument("--retry-failed", action="store_true")
+    ap.add_argument("--channel", default="", help="只处理这些渠道，逗号分隔（如 broker,sina）")
     args = ap.parse_args()
     db = pool.connect()
-    todo = list(pool.next_batch(db, "discovered", args.limit))
+    chans = [c.strip() for c in (args.channel or "").split(",") if c.strip()]
+    q = "SELECT * FROM articles WHERE status='discovered'"
+    params = []
+    if chans:
+        q += " AND channel IN (%s)" % ",".join("?" * len(chans))
+        params += chans
+    q += " ORDER BY discovered_at LIMIT ?"
+    todo = list(db.execute(q, (*params, args.limit)))
     if args.retry_failed:
-        todo += [r for r in db.execute(
-            "SELECT * FROM articles WHERE status='failed' AND attempts<3 ORDER BY updated_at LIMIT ?",
-            (args.limit,))]
+        q2 = "SELECT * FROM articles WHERE status='failed' AND attempts<3"
+        p2 = []
+        if chans:
+            q2 += " AND channel IN (" + ",".join("?" * len(chans)) + ")"
+            p2 += chans
+        q2 += " ORDER BY updated_at LIMIT ?"
+        todo += [r for r in db.execute(q2, (*p2, args.limit))]
     ok = fail = skip = 0
     for r in todo:
         raw = (r["pdf_url"] or r["url"] or "").strip()
