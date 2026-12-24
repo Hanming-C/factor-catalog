@@ -28,7 +28,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from factor_taxonomy import classify as _classify, freq_class as _freq_class
+from factor_taxonomy import classify as _classify, freq_class as _freq_class, cycle_of as _cycle_of
 
 
 def _taxonomy(name_cn: str, formula: str, old_cat: str, old_sub: str, data_source: str) -> dict:
@@ -304,6 +304,18 @@ def main() -> None:
         if not any(l["url"] for l in links) and (d.get("src_type") or "").strip() in ("券商研报", "高校论文"):
             links.append({"kind": "缺", "label": "尚未取到该报告的原文链接", "url": ""})
 
+        # 变化周期：主表直接读「推荐更新/调仓频率」；候选表（无该列）按 category/formula/data 关键词推定
+        _raw = (m.get("推荐更新/调仓频率") or "").strip() if m else ""
+        if _raw:
+            _cycle = CYCLE_MAP.get(_raw, "未标注")
+            _freq_raw = _raw
+        else:
+            _cycle, _freq_raw = _cycle_of(
+                (m.get("中文名称") if m else "") or d.get("zh_name") or fid,
+                d.get("formula") or "", d.get("data") or "",
+                f"{d.get('category') or ''}/{d.get('subcategory') or ''}")
+        _bucket = CYCLE_BUCKET.get(_cycle, "未标注")
+
         rec = {
             "factor_id": f"{NS}:{fid}",
             "name_cn": (m.get("中文名称") or d.get("zh_name") or fid).strip(),
@@ -346,9 +358,9 @@ def main() -> None:
             "application": application,
             "cautions": (m.get("A股实施注意事项") or "").strip(),
             # 因子字典 = 多多益善收录，不走验证器：不输出灯号、门禁、复现状态
-            "cycle": CYCLE_MAP.get((m.get("推荐更新/调仓频率") or "").strip(), "未标注"),
-            "cycle_bucket": CYCLE_BUCKET.get(CYCLE_MAP.get((m.get("推荐更新/调仓频率") or "").strip(), "未标注"), "未标注"),
-            "frequency_raw": (m.get("推荐更新/调仓频率") or "").strip(),
+            "cycle": _cycle,
+            "cycle_bucket": _bucket,
+            "frequency_raw": _freq_raw,
             "trust_tier": "未评级",
             "trust_evidence": ["多多益善收录（未走验证器）"],
             "priority": (m.get("优先级") or d.get("priority") or "").strip(),

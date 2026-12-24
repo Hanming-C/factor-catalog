@@ -93,3 +93,44 @@ def classify(name: str, formula: str, old_cat: str = "", old_sub: str = "") -> t
     if re.search(r"财务|资产负债|营收|利润|现金流", blob):
         return "基本面", "盈利质量"
     return FALLBACK
+
+# ---------- 因子变化周期（cycle / cycle_bucket） ----------
+# 只用关键词判定，规则从「最具体」到「最笼统」，命中即停；判不出来就留「未标注」。
+EVENT = re.compile(r"公告|预告|快报|PEAD|盈余公告|漂移|停复牌|复牌|解禁|并购|重组|股权转让|举牌|回购|减持|增持|质押|激励|指数调整|成分调整|纳入|剔除|新股|上市首日")
+SLOW_Y = re.compile(r"年度|每年|近\s*3\s*年|连续\s*\d+\s*年|分红年数|上市年限|成立年份|多年")
+SEASON = re.compile(r"营业收入|营收|净利润|归母|净资产|总资产|资产总额|总负债|负债|资产负债|现金流|经营活动现金|应计|毛利|ROE|ROA|EPS|BPS|每股|股息|分红|派息|财报|季报|年报|财务|股东户数|基金持仓|机构持仓|持仓比例|股权|质押比例|账面|权益|销售|盈利能力|成长|同比|环比|单季")
+ANALYST = re.compile(r"分析师|一致预期|预测|目标价|评级|覆盖|上调|下调|修正|SUE|盈余惊喜|超预期|乐观|悲观|预期净利润|预期营收|分歧|离散")
+FAST = re.compile(r"close|high|low|open|volume|amount|turnover|vwap|return|换手|成交|波动|振幅|动量|反转|均线|MA\d|K线|影线|收盘|开盘|最高|最低|涨停|跌停|量比|非流动|AMIHUD|BETA|tick|分钟|盘口|收益|涨跌|换手率", re.I)
+CAT_DEFAULT = {
+    "技术/量价": ("日频", "量价字段日频更新；周/月调仓"),
+    "量价": ("日频", "量价字段日频更新；周/月调仓"),
+    "机器学习": ("日频", "多数量价输入，日频更新；周/月调仓"),
+    "预期与分析师": ("月频", "分析师预期按月更新；月调仓"),
+    "文本/另类": ("月频", "文本/舆情按月更新；月调仓"),
+    "财务与基本面": ("季频", "财报季度更新；季度调仓"),
+    "机构与持仓": ("季频", "持仓/股东数据季度披露；季度调仓"),
+    "事件驱动": ("事件驱动", "按公告事件触发"),
+}
+
+
+MONTH = re.compile(r"月度|按月|月均")
+
+
+def cycle_of(name: str, formula: str, data_source: str, category: str = "") -> tuple[str, str]:
+    """返回 (cycle, frequency_raw)。cycle 取值：快变（日频）/中变（月频）/慢变（季频）/慢变（年度）/事件驱动/未标注。"""
+    blob = " ".join(x or "" for x in (name, formula))
+    allx = blob + " " + (data_source or "")
+    if EVENT.search(blob):
+        return "事件驱动", "公告/事件驱动；事件发生时更新"
+    if SLOW_Y.search(blob):
+        return "年度", "年度口径；年频更新"
+    if MONTH.search(allx):
+        return "月频", "月度口径/月频调仓"
+    if ANALYST.search(blob):
+        return "月频", "分析师预期按月更新；月调仓"
+    if SEASON.search(allx):
+        return "季频", "财报/披露字段季度更新；季度调仓"
+    if FAST.search(allx):
+        return "日频", "量价字段日频更新；周/月调仓"
+    cat = (category or "").split("/")[0].strip()
+    return CAT_DEFAULT.get(cat, ("月频", "按所属大类推定；月调仓"))
