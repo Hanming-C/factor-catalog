@@ -309,3 +309,10 @@ python3 ~/Desktop/agentmatrix-research/scripts/audit_library.py --json 报告.js
 ## 十一、归档与历史
 
 2026-12 上旬那套「按回测结果给因子分级」的产物已从仓库移出，只保留在本机 `_archive/`（只读存档）；仓库与站点只呈现本 README 描述的现行标准。
+
+## 代码目录
+
+| 目录 | 内容 |
+|---|---|
+| `src/` | 因子字典站点与数据快照的生成脚本 |
+| `mining/` | **A股因子自动挖掘流水线**（任务池 → 取文 → 抽取 → 门禁 → 去重 → 入库），见 [mining/README.md](mining/README.md) |
