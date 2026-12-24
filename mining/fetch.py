@@ -16,6 +16,7 @@ import urllib.error
 import urllib.request
 
 from . import queue as pool
+from .resolve import resolve_pdf
 
 AGENT = "FactorMiner/1.0 (research; contact: local)"
 
@@ -43,10 +44,22 @@ def main() -> None:
             (args.limit,))]
     ok = fail = skip = 0
     for r in todo:
-        url = (r["pdf_url"] or "").strip()
-        if not url:
-            pool.set_status(db, r["id"], "skipped", last_error="无 PDF 地址（只有摘要页）")
+        raw = (r["pdf_url"] or r["url"] or "").strip()
+        if not raw:
+            pool.set_status(db, r["id"], "skipped", last_error="无地址")
             skip += 1
+            continue
+        doi = ""
+        m = __import__("re").search(r"10\.\d{4,}/[^\s?&]+", r["url"] or "")
+        if m:
+            doi = m.group(0)
+        url, how = resolve_pdf(raw, doi)
+        if not url:
+            pool.set_status(db, r["id"], "failed",
+                            last_error=f"解析不到 PDF（{how}）：{raw[:160]}")
+            db.execute("UPDATE articles SET attempts=attempts+1 WHERE id=?", (r["id"],))
+            fail += 1
+            print(f"  × {r['title'][:52]:52s} {how}")
             continue
         dest = pool.PDF / f"{r['id']}.pdf"
         try:
@@ -58,7 +71,7 @@ def main() -> None:
             pool.set_status(db, r["id"], "fetched", file=str(dest), sha256=sha, pages=pages,
                             last_error=None)
             ok += 1
-            print(f"  ✓ {r['title'][:52]:52s} {pages:3d} 页 {size/1024:6.0f} KB")
+            print(f"  ✓ {r['title'][:52]:52s} {pages:3d} 页 {size/1024:6.0f} KB  [{how}]")
         except Exception as e:  # noqa: BLE001
             pool.set_status(db, r["id"], "failed", last_error=f"{type(e).__name__}: {e}"[:300])
             db.execute("UPDATE articles SET attempts=attempts+1 WHERE id=?", (r["id"],))

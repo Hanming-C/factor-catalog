@@ -42,6 +42,10 @@ python3 scripts/audit_library.py          # 19 项体检，必须全绿再发布
 
 # 7 看池子
 python3 -m mining.queue status
+
+# 省钱两件套（推荐每天都跑）
+python3 -m mining.batch prepare --limit 10   # 给已下载文献生成「取页包」+ 任务清单
+python3 -m mining.locate --article <id>      # 单篇：只取含 IC/因子定义/表格的那几页
 ```
 
 ## 任务池状态机
@@ -72,6 +76,16 @@ python3 -m mining.queue status
 ```
 
 门禁会拦下：字段缺、引文对不上页、IC 数值不在引文里、数值越界、sha256 不符、verified 不是 true。
+
+## 成本控制（把钱花在「抽取」上）
+
+| 手段 | 做什么 | 实测 |
+|---|---|---|
+| `resolve.py` | OA 落地页 → citation_pdf_url / 页内 PDF 链接 / Unpaywall / Semantic Scholar / arXiv 逐级回落 | 下载成功 1/6 → 5/14（失败的多是出版社 403 与 Zenodo 数据集 DOI） |
+| `locate.py` | 确定性「取页」：按 IC/多空/因子定义/表格/样本期打分，只把前几页送模型 | 单篇压缩 **69%–94%** |
+| `batch.py` | 一次给 N 篇生成取页包与任务清单（`data/mining/extract_tasks.json`） | 5 篇：181,764 → 28,800 字符，**省 84.2%** |
+
+换算成钱：整篇平均约 3.6 万字符/篇，取页包约 5.8 千字符/篇，模型这部分的 token 直接降八成。
 
 ## 去重三层
 
