@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T15:02:07+08:00",
+ "generated_at": "2026-12-24T15:11:03+08:00",
  "mode": "static-snapshot",
  "note": "自有因子字典快照：收录口径为「多多益善」，只要文献/研报给出因子定义与 IC / IR 值即可入库，不走验证器，因此不输出三色/门禁/分级字段；字段为自有一套（因子 ID / 名称 / 大类·子类 / 数据来源 / 频率·覆盖 / 样本起始 / 定义 / 公式 / 逻辑 / 应用 / 注意 / 来源与原文链接），分类按因子变化周期。",
  "stats": {
@@ -64825,24 +64825,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[8][9][10]",
-    "核心因子清单（[8][9][10]）"
+    "The Journal of Finance 1994",
+    "https://doi.org/10.1111/j.1540-6261.1994.tb04772.x",
+    "核心因子清单（The Journal of Finance 1994）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献 [9] · 海通证券-选股因子系列98",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
-    },
-    {
-     "kind": "缺",
-     "label": "原始文献 [10] 原文尚未入库",
-     "url": ""
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://doi.org/10.1111/j.1540-6261.1994.tb04772.x"
     }
    ],
    "added_at": "",
@@ -64892,24 +64883,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[8][9][10]",
-    "核心因子清单（[8][9][10]）"
+    "The Journal of Finance 1994",
+    "https://doi.org/10.1111/j.1540-6261.1994.tb04772.x",
+    "核心因子清单（The Journal of Finance 1994）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献 [9] · 海通证券-选股因子系列98",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
-    },
-    {
-     "kind": "缺",
-     "label": "原始文献 [10] 原文尚未入库",
-     "url": ""
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://doi.org/10.1111/j.1540-6261.1994.tb04772.x"
     }
    ],
    "added_at": "",
@@ -64959,19 +64941,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[8][9]",
-    "核心因子清单（[8][9]）"
+    "Journal of Accounting Research 2000",
+    "https://doi.org/10.2307/2672906",
+    "核心因子清单（Journal of Accounting Research 2000）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献 [9] · 海通证券-选股因子系列98",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://doi.org/10.2307/2672906"
     }
    ],
    "added_at": "",
@@ -65021,19 +64999,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[8][9]",
-    "核心因子清单（[8][9]）"
+    "Journal of Accounting Research 2000",
+    "https://doi.org/10.2307/2672906",
+    "核心因子清单（Journal of Accounting Research 2000）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献 [9] · 海通证券-选股因子系列98",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://doi.org/10.2307/2672906"
     }
    ],
    "added_at": "",
@@ -65083,19 +65057,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[8][9]",
-    "核心因子清单（[8][9]）"
+    "Journal of Accounting Research 2000",
+    "https://doi.org/10.2307/2672906",
+    "核心因子清单（Journal of Accounting Research 2000）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献 [9] · 海通证券-选股因子系列98",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://doi.org/10.2307/2672906"
     }
    ],
    "added_at": "",
@@ -65203,19 +65173,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[8][9]",
-    "核心因子清单（[8][9]）"
+    "The Journal of Finance 1996",
+    "https://doi.org/10.1111/j.1540-6261.1996.tb05222.x",
+    "核心因子清单（The Journal of Finance 1996）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献 [9] · 海通证券-选股因子系列98",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://doi.org/10.1111/j.1540-6261.1996.tb05222.x"
     }
    ],
    "added_at": "",
@@ -65265,19 +65231,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[8][9]",
-    "核心因子清单（[8][9]）"
+    "The Journal of Finance 1996",
+    "https://doi.org/10.1111/j.1540-6261.1996.tb05205.x",
+    "核心因子清单（The Journal of Finance 1996）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献 [9] · 海通证券-选股因子系列98",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://doi.org/10.1111/j.1540-6261.1996.tb05205.x"
     }
    ],
    "added_at": "",
@@ -65559,19 +65521,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[8][9]",
-    "核心因子清单（[8][9]）"
+    "The Journal of Finance 1999",
+    "https://doi.org/10.1111/0022-1082.00146",
+    "核心因子清单（The Journal of Finance 1999）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献 [9] · 海通证券-选股因子系列98",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://doi.org/10.1111/0022-1082.00146"
     }
    ],
    "added_at": "",
@@ -65737,29 +65695,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[5][8][9][10]",
-    "核心因子清单（[5][8][9][10]）"
+    "The Journal of Finance 2006",
+    "https://doi.org/10.1111/j.1540-6261.2006.00836.x",
+    "核心因子清单（The Journal of Finance 2006）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [5] · 申万宏源-中美股市风格共振 · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献 [9] · 海通证券-选股因子系列98",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
-    },
-    {
-     "kind": "缺",
-     "label": "原始文献 [10] 原文尚未入库",
-     "url": ""
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://doi.org/10.1111/j.1540-6261.2006.00836.x"
     }
    ],
    "added_at": "",
@@ -65809,29 +65753,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[5][8][9][10]",
-    "核心因子清单（[5][8][9][10]）"
+    "The Journal of Finance 2006",
+    "https://doi.org/10.1111/j.1540-6261.2006.00836.x",
+    "核心因子清单（The Journal of Finance 2006）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [5] · 申万宏源-中美股市风格共振 · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献 [9] · 海通证券-选股因子系列98",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
-    },
-    {
-     "kind": "缺",
-     "label": "原始文献 [10] 原文尚未入库",
-     "url": ""
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://doi.org/10.1111/j.1540-6261.2006.00836.x"
     }
    ],
    "added_at": "",
@@ -65939,24 +65869,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[8][9][10]",
-    "核心因子清单（[8][9][10]）"
+    "The Journal of Finance 2006",
+    "https://doi.org/10.1111/j.1540-6261.2006.00836.x",
+    "核心因子清单（The Journal of Finance 2006）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献 [9] · 海通证券-选股因子系列98",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
-    },
-    {
-     "kind": "缺",
-     "label": "原始文献 [10] 原文尚未入库",
-     "url": ""
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://doi.org/10.1111/j.1540-6261.2006.00836.x"
     }
    ],
    "added_at": "",
@@ -66064,24 +65985,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[5][8][10]",
-    "核心因子清单（[5][8][10]）"
+    "Journal of Financial Markets 1998",
+    "https://doi.org/10.1016/S1386-4181(97)00004-9",
+    "核心因子清单（Journal of Financial Markets 1998）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [5] · 申万宏源-中美股市风格共振 · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
-    },
-    {
-     "kind": "缺",
-     "label": "原始文献 [10] 原文尚未入库",
-     "url": ""
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://doi.org/10.1016/S1386-4181(97)00004-9"
     }
    ],
    "added_at": "",
@@ -66131,19 +66043,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[8][9]",
-    "核心因子清单（[8][9]）"
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%905-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%8D%A2%E6%89%8B%E7%8E%87%E7%B1%BB%E5%9B%A0%E5%AD%9020170109.pdf",
+    "华泰证券金融工程 2017-01-09",
+    "核心因子清单（华泰证券金融工程 2017-01-09）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献 [9] · 海通证券-选股因子系列98",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%905-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%8D%A2%E6%89%8B%E7%8E%87%E7%B1%BB%E5%9B%A0%E5%AD%9020170109.pdf"
     }
    ],
    "added_at": "",
@@ -66251,14 +66159,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[8]",
-    "核心因子清单（[8]）"
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%905-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%8D%A2%E6%89%8B%E7%8E%87%E7%B1%BB%E5%9B%A0%E5%AD%9020170109.pdf",
+    "华泰证券金融工程 2017-01-09",
+    "核心因子清单（华泰证券金融工程 2017-01-09）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%905-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%8D%A2%E6%89%8B%E7%8E%87%E7%B1%BB%E5%9B%A0%E5%AD%9020170109.pdf"
     }
    ],
    "added_at": "",
@@ -66308,29 +66217,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[5][8][9][10]",
-    "核心因子清单（[5][8][9][10]）"
+    "https://pdf.dfcfw.com/pdf/H301_AP202404091630092160_1.pdf",
+    "东方财富证券 2024-04-09",
+    "核心因子清单（东方财富证券 2024-04-09）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [5] · 申万宏源-中美股市风格共振 · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献 [9] · 海通证券-选股因子系列98",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf"
-    },
-    {
-     "kind": "缺",
-     "label": "原始文献 [10] 原文尚未入库",
-     "url": ""
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://pdf.dfcfw.com/pdf/H301_AP202404091630092160_1.pdf"
     }
    ],
    "added_at": "",
@@ -66438,14 +66333,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[8]",
-    "核心因子清单（[8]）"
+    "https://jmsc.tju.edu.cn/jmsc/Article/pdf/20230605",
+    "天津大学学报（社会科学版）2023 年第 26 卷第 6 期",
+    "核心因子清单（天津大学学报（社会科学版）2023 年第 26 卷第 6 期）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://jmsc.tju.edu.cn/jmsc/Article/pdf/20230605"
     }
    ],
    "added_at": "",
@@ -66553,14 +66449,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[8]",
-    "核心因子清单（[8]）"
+    "https://bigquant.com/papers/e7c8c34c-b3a0-4f09-bc02-4d85601eab1e",
+    "开源证券金融工程",
+    "核心因子清单（开源证券金融工程）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献 [8] · 东方证券-高波动风格强势 · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://bigquant.com/papers/e7c8c34c-b3a0-4f09-bc02-4d85601eab1e"
     }
    ],
    "added_at": "",
@@ -66610,14 +66507,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[东吴证券 2026-12-03 《技术分析拥抱选股因子(十七)：PLUS的新K线》]",
-    "核心因子清单（[东吴证券 2026-12-03 《技术分析拥抱选股因子(十七)：PLUS的新K线》]）"
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E4%B8%9C%E5%90%B4%E8%AF%81%E5%88%B8_%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E6%8B%A5%E6%8A%B1%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E5%8D%81%E4%B8%83_PLUS%E7%9A%84%E6%96%B0K%E7%BA%BF_20261203.pdf",
+    "东吴证券金融工程 2026-12-03",
+    "核心因子清单（东吴证券金融工程 2026-12-03）"
    ],
    "source_links": [
     {
-     "kind": "存档",
-     "label": "文献库存档 PDF · 技术分析拥抱选股因子系列（十七）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf"
+     "kind": "原文",
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E4%B8%9C%E5%90%B4%E8%AF%81%E5%88%B8_%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E6%8B%A5%E6%8A%B1%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E5%8D%81%E4%B8%83_PLUS%E7%9A%84%E6%96%B0K%E7%BA%BF_20261203.pdf"
     }
    ],
    "added_at": "",
@@ -66667,14 +66565,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[东吴证券 2026-12-03 《PLUS的新K线》]",
-    "核心因子清单（[东吴证券 2026-12-03 《PLUS的新K线》]）"
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E4%B8%9C%E5%90%B4%E8%AF%81%E5%88%B8_%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E6%8B%A5%E6%8A%B1%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E5%8D%81%E4%B8%83_PLUS%E7%9A%84%E6%96%B0K%E7%BA%BF_20261203.pdf",
+    "东吴证券金融工程 2026-12-03",
+    "核心因子清单（东吴证券金融工程 2026-12-03）"
    ],
    "source_links": [
     {
-     "kind": "存档",
-     "label": "文献库存档 PDF · 技术分析拥抱选股因子系列（十七）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf"
+     "kind": "原文",
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E4%B8%9C%E5%90%B4%E8%AF%81%E5%88%B8_%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E6%8B%A5%E6%8A%B1%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E5%8D%81%E4%B8%83_PLUS%E7%9A%84%E6%96%B0K%E7%BA%BF_20261203.pdf"
     }
    ],
    "added_at": "",
@@ -66724,14 +66623,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[东吴证券 2026-12-03 《PLUS的新K线》]",
-    "核心因子清单（[东吴证券 2026-12-03 《PLUS的新K线》]）"
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E4%B8%9C%E5%90%B4%E8%AF%81%E5%88%B8_%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E6%8B%A5%E6%8A%B1%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E5%8D%81%E4%B8%83_PLUS%E7%9A%84%E6%96%B0K%E7%BA%BF_20261203.pdf",
+    "东吴证券金融工程 2026-12-03",
+    "核心因子清单（东吴证券金融工程 2026-12-03）"
    ],
    "source_links": [
     {
-     "kind": "存档",
-     "label": "文献库存档 PDF · 技术分析拥抱选股因子系列（十七）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf"
+     "kind": "原文",
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E4%B8%9C%E5%90%B4%E8%AF%81%E5%88%B8_%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E6%8B%A5%E6%8A%B1%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E5%8D%81%E4%B8%83_PLUS%E7%9A%84%E6%96%B0K%E7%BA%BF_20261203.pdf"
     }
    ],
    "added_at": "",
@@ -66781,14 +66681,21 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[天风证券 2026-12-08 《因子选股双周报》]",
-    "核心因子清单（[天风证券 2026-12-08 《因子选股双周报》]）"
+    "http://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/850049231371/index.phtml",
+    "天风证券金融工程 2026-12-08",
+    "核心因子清单（天风证券金融工程 2026-12-08）"
    ],
-   "source_links": [],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "http://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/850049231371/index.phtml"
+    }
+   ],
    "added_at": "",
    "src_type": "核心因子清单",
-   "link_status": "来源未存档（有引用无原件）",
-   "link_note": "已登记原文出处，但文献库暂无对应 PDF",
+   "link_status": "可打开（文献库存档）",
+   "link_note": "来源编号已对应文献库 PDF",
    "factor_set": "本库复现（按文献口径）",
    "is_new": false
   },
@@ -66832,19 +66739,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[方正证券 2026-11-29 综合量价；东吴 2026-12-03 影线讨论]",
-    "核心因子清单（[方正证券 2026-11-29 综合量价；东吴 2026-12-03 影线讨论]）"
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E4%B8%9C%E5%90%B4%E8%AF%81%E5%88%B8_%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E6%8B%A5%E6%8A%B1%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E5%8D%81%E4%B8%83_PLUS%E7%9A%84%E6%96%B0K%E7%BA%BF_20261203.pdf",
+    "东吴证券金融工程 2026-12-03",
+    "核心因子清单（东吴证券金融工程 2026-12-03）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献（东吴） · 可打开（文献库存档）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf"
-    },
-    {
-     "kind": "原文",
-     "label": "原始文献（方正）",
-     "url": "https://finance.sina.com.cn/roll/2026-12-01/doc-inkarnqf2924307.shtml"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E4%B8%9C%E5%90%B4%E8%AF%81%E5%88%B8_%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E6%8B%A5%E6%8A%B1%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E5%8D%81%E4%B8%83_PLUS%E7%9A%84%E6%96%B0K%E7%BA%BF_20261203.pdf"
     }
    ],
    "added_at": "",
@@ -66894,14 +66797,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[东吴证券 2026-12-03 《PLUS的新K线》]",
-    "核心因子清单（[东吴证券 2026-12-03 《PLUS的新K线》]）"
+    "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E4%B8%9C%E5%90%B4%E8%AF%81%E5%88%B8_%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E6%8B%A5%E6%8A%B1%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E5%8D%81%E4%B8%83_PLUS%E7%9A%84%E6%96%B0K%E7%BA%BF_20261203.pdf",
+    "东吴证券金融工程 2026-12-03",
+    "核心因子清单（东吴证券金融工程 2026-12-03）"
    ],
    "source_links": [
     {
-     "kind": "存档",
-     "label": "文献库存档 PDF · 技术分析拥抱选股因子系列（十七）",
-     "url": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf"
+     "kind": "原文",
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E4%B8%9C%E5%90%B4%E8%AF%81%E5%88%B8_%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E6%8B%A5%E6%8A%B1%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E5%8D%81%E4%B8%83_PLUS%E7%9A%84%E6%96%B0K%E7%BA%BF_20261203.pdf"
     }
    ],
    "added_at": "",
@@ -66951,14 +66855,15 @@
     "evidence": "未验证"
    },
    "source_refs": [
-    "[Detzel 2026-11-30 SSRN 7731819；库内 IVOL_60 补全]",
-    "核心因子清单（[Detzel 2026-11-30 SSRN 7731819；库内 IVOL_60 补全]）"
+    "The Journal of Finance 2006",
+    "https://doi.org/10.1111/j.1540-6261.2006.00836.x",
+    "核心因子清单（The Journal of Finance 2006）"
    ],
    "source_links": [
     {
      "kind": "原文",
-     "label": "原始文献（Detzel） · 可打开（文献库存档）",
-     "url": "https://doi.org/10.2139/ssrn.7731819"
+     "label": "原文链接 · 可打开（文献库存档）",
+     "url": "https://doi.org/10.1111/j.1540-6261.2006.00836.x"
     }
    ],
    "added_at": "",
@@ -103465,7 +103370,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_original": "https://doi.org/10.1111/j.1540-6261.1994.tb04772.x",
    "link_archive": ""
   },
   {
@@ -103498,7 +103403,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_original": "https://doi.org/10.1111/j.1540-6261.1994.tb04772.x",
    "link_archive": ""
   },
   {
@@ -103531,7 +103436,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_original": "https://doi.org/10.2307/2672906",
    "link_archive": ""
   },
   {
@@ -103564,7 +103469,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_original": "https://doi.org/10.2307/2672906",
    "link_archive": ""
   },
   {
@@ -103597,7 +103502,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_original": "https://doi.org/10.2307/2672906",
    "link_archive": ""
   },
   {
@@ -103663,7 +103568,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_original": "https://doi.org/10.1111/j.1540-6261.1996.tb05222.x",
    "link_archive": ""
   },
   {
@@ -103696,7 +103601,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_original": "https://doi.org/10.1111/j.1540-6261.1996.tb05205.x",
    "link_archive": ""
   },
   {
@@ -103861,7 +103766,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_original": "https://doi.org/10.1111/0022-1082.00146",
    "link_archive": ""
   },
   {
@@ -103960,7 +103865,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_original": "https://doi.org/10.1111/j.1540-6261.2006.00836.x",
    "link_archive": ""
   },
   {
@@ -103993,7 +103898,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_original": "https://doi.org/10.1111/j.1540-6261.2006.00836.x",
    "link_archive": ""
   },
   {
@@ -104059,7 +103964,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_original": "https://doi.org/10.1111/j.1540-6261.2006.00836.x",
    "link_archive": ""
   },
   {
@@ -104125,7 +104030,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+   "link_original": "https://doi.org/10.1016/S1386-4181(97)00004-9",
    "link_archive": ""
   },
   {
@@ -104158,7 +104063,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%905-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%8D%A2%E6%89%8B%E7%8E%87%E7%B1%BB%E5%9B%A0%E5%AD%9020170109.pdf",
    "link_archive": ""
   },
   {
@@ -104224,7 +104129,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B7%A5_%E5%A4%9A%E5%9B%A0%E5%AD%905-%E5%8D%8E%E6%B3%B0%E5%8D%95%E5%9B%A0%E5%AD%90%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%8D%A2%E6%89%8B%E7%8E%87%E7%B1%BB%E5%9B%A0%E5%AD%9020170109.pdf",
    "link_archive": ""
   },
   {
@@ -104257,7 +104162,7 @@
    "freq_reason": "财报/事件/季频口径",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[5]申万宏源-中美股市风格共振.pdf ; https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf ; https://hanming-c.github.io/factor-lit/pdf/[9]海通证券-选股因子系列98.pdf",
+   "link_original": "https://pdf.dfcfw.com/pdf/H301_AP202404091630092160_1.pdf",
    "link_archive": ""
   },
   {
@@ -104323,7 +104228,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+   "link_original": "https://jmsc.tju.edu.cn/jmsc/Article/pdf/20230605",
    "link_archive": ""
   },
   {
@@ -104389,7 +104294,7 @@
    "freq_reason": "财报/事件/季频口径",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/[8]东方证券-高波动风格强势.pdf",
+   "link_original": "https://bigquant.com/papers/e7c8c34c-b3a0-4f09-bc02-4d85601eab1e",
    "link_archive": ""
   },
   {
@@ -104422,8 +104327,8 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "",
-   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf"
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E4%B8%9C%E5%90%B4%E8%AF%81%E5%88%B8_%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E6%8B%A5%E6%8A%B1%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E5%8D%81%E4%B8%83_PLUS%E7%9A%84%E6%96%B0K%E7%BA%BF_20261203.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:PLUS_20",
@@ -104455,8 +104360,8 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "",
-   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf"
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E4%B8%9C%E5%90%B4%E8%AF%81%E5%88%B8_%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E6%8B%A5%E6%8A%B1%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E5%8D%81%E4%B8%83_PLUS%E7%9A%84%E6%96%B0K%E7%BA%BF_20261203.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:NRET_20",
@@ -104488,8 +104393,8 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "",
-   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf"
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E4%B8%9C%E5%90%B4%E8%AF%81%E5%88%B8_%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E6%8B%A5%E6%8A%B1%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E5%8D%81%E4%B8%83_PLUS%E7%9A%84%E6%96%B0K%E7%BA%BF_20261203.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:INTRADAY_REV_20",
@@ -104520,8 +104425,8 @@
    "freq_class": "中低频",
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
-   "link_status": "来源未存档（有引用无原件）",
-   "link_original": "",
+   "link_status": "可打开（文献库存档）",
+   "link_original": "http://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/850049231371/index.phtml",
    "link_archive": ""
   },
   {
@@ -104554,7 +104459,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf ; https://finance.sina.com.cn/roll/2026-12-01/doc-inkarnqf2924307.shtml",
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E4%B8%9C%E5%90%B4%E8%AF%81%E5%88%B8_%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E6%8B%A5%E6%8A%B1%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E5%8D%81%E4%B8%83_PLUS%E7%9A%84%E6%96%B0K%E7%BA%BF_20261203.pdf",
    "link_archive": ""
   },
   {
@@ -104587,8 +104492,8 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "",
-   "link_archive": "https://hanming-c.github.io/factor-lit/pdf/券商研报_东吴证券_技术分析拥抱选股因子十七_PLUS的新K线_20261203.pdf"
+   "link_original": "https://raw.githubusercontent.com/Hanming-C/factor-lit/main/pdf/%E5%88%B8%E5%95%86%E7%A0%94%E6%8A%A5_%E4%B8%9C%E5%90%B4%E8%AF%81%E5%88%B8_%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E6%8B%A5%E6%8A%B1%E9%80%89%E8%82%A1%E5%9B%A0%E5%AD%90%E5%8D%81%E4%B8%83_PLUS%E7%9A%84%E6%96%B0K%E7%BA%BF_20261203.pdf",
+   "link_archive": ""
   },
   {
    "factor_id": "HM:IVOL_60_MKT",
@@ -104620,7 +104525,7 @@
    "freq_reason": "日频行情或财务字段，日/周/月调仓",
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
-   "link_original": "https://doi.org/10.2139/ssrn.7731819",
+   "link_original": "https://doi.org/10.1111/j.1540-6261.2006.00836.x",
    "link_archive": ""
   }
  ]
