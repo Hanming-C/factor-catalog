@@ -15,7 +15,7 @@ maturity: production
 **合格文章/研报里的因子 → 直接进「因子字典」**；但它必须是**真因子**（有具体构造）且**看得到原文**。
 字典是「多多益善」的全集目录，**不跑验证器、不打红黄绿、不分 S/A/B/C/D、不等复现**——「待复现/未验证」**不是**拒收理由。
 
-> 分工：本 skill 只管「这个因子能不能收进字典」；怎么找文章看 `university-paper-discovery`（高校）/ `securities-factor-direction`（券商）；文献本身怎么打分看 `factor-literature-screening`；入库后的上线链看 `factor-lab-validation`。
+> 分工：本 skill 只管「单条因子能不能收进字典」；怎么找、怎么抽（含“一篇要抽全”的产量口径）看 `university-paper-discovery`（高校）/ `securities-factor-direction`（券商）；文献本身怎么打分看 `factor-literature-screening`；上线链看 `factor-lab-validation`。
 
 ---
 
@@ -29,7 +29,7 @@ maturity: production
 | B 单因子深度构造型 | 通篇一个/一组因子，给公式 + IC/ICIR 表 + 分层 | 优先收，通常 A 级 |
 | C 表现监控型 | 周报/月度跟踪，只有「近一周/近一月/今年以来」收益排名，无新构造 | **不新增因子**；只作已有因子的业绩旁证，进 `evidence` |
 | D 方法论 / 框架型 | 因子筛选框架、择时、轮动、组合构建、风险模型参数 | 拒收（除非同篇给出具体表达式 + 可核对 IC/ICIR） |
-| E 平台 / 公式体系 | 通达信、Barra、RQData、JoinQuant API | 收，`link` 可空并标「无公开原文（平台字段/公式体系）」 |
+| E 平台 / 公式体系 | 通达信、Barra、RQData、JoinQuant API | 收；链接分两档：能找到**可打开的平台公式字典页**就填它并标「平台入口页（需站内检索）」，实在找不到才 `link` 留空并标「无公开原文（平台字段/公式体系）」 |
 | F 二手转述 / 综述 | 新闻稿、公众号、AI 摘要、复述他人论文 | 拒收 |
 
 对外共享版（含 A 类标准样例逐条体检与一页判定清单）：`~/Desktop/quant_research/docs/因子来源收录标准_文章类型约束.md`（线上 <https://hanming-c.github.io/factor-catalog/docs/因子来源收录标准_文章类型约束.md>）。**改口径时先改这份文件，再回改本 skill**。
@@ -43,7 +43,11 @@ maturity: production
 | ① | **相关性** | 与股票截面收益 / 因子研究直接相关（A 股中低频优先；海外证据可收但要在备注里标市场） |
 | ② | **具体构造 formula** | 说得清「怎么算」：变量 + 窗口/回看期 + 频率 + 数据字段。写成一句话口号、或只写「用 XX 模型预测」而不给特征与训练口径，**不算构造** |
 | ③ | **可核对的结果证据** | 原文的 **IC / ICIR 数值**，或**分层 / 多空收益**等可复核测试结果——**至少其一**（文章级 `article_ok` / `ic_source`，或该因子自己的 `ic` / `icir`） |
-| ④ | **可点开的原文出处 link** | 原文链接（arXiv / SSRN / doi / 期刊页 / 研报页 / PDF）**或**我们文献库里已存档的原文 PDF。**看不到原文不收**——不要拿搜索结果页、聚合页导航、本库 CSV 兜底。链接要实测并落 `link_status`：404 的必须换源（RePEc/ideas → Crossref 查 DOI；SSRN 直链 → `10.2139/ssrn.<id>`；研报列表页 → 该报告存档 PDF）；出版社/SSRN 反爬标「需人工」，浏览器能开不算失效。实测与换源流程见 `factor-literature-library` skill 的「来源链接校验」一节 |
+| ④ | **可点开的原文出处 link** | 原文链接（arXiv / SSRN / doi / 期刊页 / 研报页 / PDF）**或**我们文献库里已存档的原文 PDF。**看不到原文不收**——不要拿搜索结果页、聚合页导航、本库 CSV 兜底。链接要实测并落 `link_status`：404 的必须换源（RePEc/ideas → Crossref 查 DOI；SSRN 直链 → `10.2139/ssrn.<id>`；研报列表页 → 该报告存档 PDF）；出版社/SSRN 反爬标「需人工」，浏览器能开不算失效。
+
+**③ 只认「IC/ICIR 数值」与「分层/多空百分数」两类**：截面回归系数 + t 值（如“ACC 系数 −0.1699，t=−5.81”）目前**不算**可核对结果——它证明有关系，但不给因子的排序能力；A 股实证论文大量只给这个。要不要把「单因子截面回归系数 + t 值」接纳为第三类，需用户明确拍板（同时改 `add_dict_factors.py` 的字段校验与本节），**单个会话不得自行放宽门禁把这类当成证据入库**；不确定时按“不入库”处理并在产出里报告被拦原因。
+
+**新浪研报有两种 URL，一种能开、一种是空壳**：`stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/<id>/index.phtml` 是研报详情页（有标题、核心观点、常带 IC/多空数字）；`stock/view/paper.php?reportid=<id>` 只返回「A股-研报详情」几个字。判空壳的办法：取回来 `len(strip_html(text)) < 100` 就换到 `vReport_Show` 形态；两者都不行再找券商官网/存档 PDF。摘要页只能当「摘要级证据」，其可复现性按页面正文实际内容判，不按「无原文封顶 6 分」统一给分（打分细则见 `factor-literature-screening`）。实测与换源流程见 `factor-literature-library` skill 的「来源链接校验」一节 |
 
 同时：**同名重复不收**（候选表 / `因子字典.csv` / 主表里已有的不再重复入库）。
 
@@ -82,7 +86,13 @@ maturity: production
 
 **没登记 ≠ 原文没有**：原文给了 IC/RankIC/ICIR 但我们没抄进字段时，标「原文未登记 IC/ICIR」而不是「原文未披露」——后者是对原文的断言，写错等于编造。补充占位状态前先存档被改的表（如 `factor-library/_archive/<日期>-候选表-补状态前.csv`）。
 
+**复现进度与实测数值不进字典侧文件**：`核心因子清单.csv`（原「主表」）与因子字典/站点页面不得出现 `ICIR_实测_日频`、`ICIR口径`、`复现状态` 这类验证器产物——用户口径是「字典不走验证器」。要重算字典分级时，`build_factor_dictionary.py` 里来自 `data/factor_lab/validation_runs/` 的 Tier A 段要整段摘除（留注释说明原因），并回算 A+B+C = 总数与 README 数字。验证结论只活在验证交付物（validation summary / 生命周期看板 / 指定三色表）里；两套口径混住一张表，用户第一眼就会问「你不是说不要走 8 门验证器吗」。
+
 ---
+
+### 1.5.2 全库无链接 / 死链的批量处置
+
+用户口径：**原文或链接是进库最基本的东西；找不到原文的移出**。三条分支不混：平台/公式体系（通达信、Barra、聚宽）→ 补可打开的平台公式字典页并标「平台入口页」；内部私有表（无任何公开文档）→ 移出到 `因子字典_移出记录.csv`；自有复现（`deterministic_validation` 这类）→ 不默默删，先问用户是指向库内复现记录还是同样移出。补完链接必须 `add_paper.py` 登记进来源库（`data/literature.json` 与根副本**两份都改**，体检读根副本），否则体检第 19 项必挂。完整命令、可用文档页清单、404/403/file:// 的判读、以及**经典因子补学术原文的两段式 Crossref 核对法（DOI 先行、标题回校、宁缺毋滥）**见 `references/link-remediation.md`。
 
 ## 1.6 去重与合并（细到可执行）
 
@@ -130,11 +140,25 @@ maturity: production
 
 ---
 
+## 3.1 `data`（数据来源）用一句人话写口径，不许拿公式顶替
+
+批量导入最容易坏的就是这一栏：把 `formula` 又抄进 `data`、或留空、或写「同上」。一旦如此，页面上「数据来源」与「表达式」两栏内容一模一样，用户一眼就看出是应付。
+
+- **判定坏值（任一命中就改）**：空 / 与 `formula` 归一化后相等 / 短于 6 字 / 与 `formula` 互相包含。
+- **写法 = 数据字段 + 频率 + 怎么算**，一句；**按数据大类各写一句**，同类共用、跨类必须分开：
+  - 量价/技术：`日频行情：开盘价、最高价、最低价、收盘价、成交量、成交额、换手率（复权后），按交易日逐日计算`
+  - 财务：`季度财报：净利润、营业收入、净资产、经营现金流（按公告日可得，Point-in-Time）`
+  - 文本/情绪：`研报文本、新闻标题、分析师预期（按发布日可得）`
+  - 资金流：`日频资金流向：主力/大单净流入、成交额、换手率`
+- **批量修只上“规则 + 一句模板”，不要逐条手写几百条描述**（用户口径：不要改得太复杂）。改前把候选表备份到 `factor-library/_archive/`，按**现有表头**整体写回（见 4 节的删列事故）。
+- 改完两件回算：坏值条数 = 0；`data` 的不同取值数应等于“数据大类个数”（全库只剩一句 = 模板套全部，与公式顶替一样是潦草）。
+- 例外词要单独映射：`同上`、`见前` 这类改成实际来源描述，别硬套量价模板。
+
 ## 3.5 验收必须落到「原文引文」，字段非空不算核验
 
 `add_dict_factors.py` 现在只校验**字段在不在**（name / formula / source / link / IC 非空）。**字段非空 ≠ 引文对得上**：链接可以是打不开的页、IC 可以抄错、公式可以自己编。`--audit` 全绿只说明「表单填了」，不说明「原文里确实这么写」。
 
-可执行的校验口径（完整清单、可移植实现与评分参数见 `references/quote-level-verification.md`）：
+可执行的校验口径（完整清单、可移植实现、评分参数、以及**表格式报告怎么取引文**见 `references/quote-level-verification.md`）：
 
 1. `definition` / `result` 必须**逐字出现在指定页**（记 `definition_page` / `result_page`；归一化 = NFKC + 去全部空白 + `−` 换 `-`）
 2. `original`（原文里的公式或明确算法）必须包含在 `definition` 里
@@ -163,11 +187,26 @@ python3 scripts/build_factor_dictionary.py && python3 scripts/render_factor_dict
  && python3 scripts/prepare_pages_bundle.py     # 再把发布包推到 Hanming-C/factor-catalog
 ```
 
-- **只写 `factor-library/因子字典_候选.csv`**：`因子字典.csv` 是生成物，直改会被下次重建冲掉；因子**不要硬编码进生成脚本**。
+- **只写 `factor-library/因子字典_候选.csv`**：`因子字典.csv` 是生成物，直改不会保留，重建即覆盖。
+- **写回必须用「文件现有表头」，不能用脚本里写死的列清单**：候选表后来加过 `factor_set` / `link_status` / `link_note`，按老的 20 列 `fieldnames` 重写会把这三列整列删掉（一千多行一起丢，页面立刻变成「因子集 2 个」）。改 `add_dict_factors.py` 时要读 `next(csv.reader(fh))` 当表头；写完立刻 `head -1` 数一遍列数。
+- **删列事故的恢复路径**（比重新补数据快得多）：`git show HEAD:factor-library/因子字典_候选.csv > /tmp/old.csv` 拿回上一版，按 name 对齐补列；注意 git 输出带 BOM，解析时先 `c.strip('\ufeff')`，否则首列键会变成 `\ufeffname`，`r["name"]` 直接 KeyError，写回时名称列还会变空。
 - **`--src-type` 必带**（`高校论文` / `券商研报`）：漏了该因子在站点「来源」筛选里落空（脚本兜底值「未标注」只是补救）。
-- 入库前先查自家资料：`factor-lit/literature.json`（有存档全文就按全文判定）、`factor-library/因子字典*.csv`（已在字典标「已在字典」，不重复入库）。
+- **入库前先查自家资料**：`factor-lit/literature.json`（有存档全文就按全文判定）、`factor-library/因子字典*.csv`（已在字典标「已在字典」，不重复入库）。
+- **改库文件名/字段名要全域清扫**：`factor-library/` 下的文件被 9 个以上脚本（`build_factor_dictionary.py`、`build_factor_db_snapshot.py`、`audit_library.py`、`prepare_pages_bundle.py`、`add_dict_factors.py`、`apply_status_colors.py`、`render_lit_site.py` …）、`~/.hermes/cron/jobs.json` 的 prompt、以及 docs 引用；改名后跑一次 `grep -rn "<旧名>" scripts ~/.hermes/skills ~/.hermes/cron/jobs.json ~/Desktop/quant_research` 应为 0，然后重跑整条上线链 + 体检。漏一个引用的表现是构建脚本 `FileNotFoundError`，漏在 cron prompt 里则会静默跑挂。
+- **pandas 读空单元格会给 `nan`，别把它当链接写进字典**：`str(row.get("原文链接"))` 会把空值写成字面 `nan`，体检第 19 项于是报「因子引用 URL 不在来源库：nan」。取值一律过一个小函数（`"" if v is None else str(v).strip()`，且 `lower() in ("nan","none","")` 归空）。
+- **程序化改脚本前把路径定成常量，写完立刻核对**：用行内 Python 批量改文件时，读的文件与写的文件必须是同一个路径变量。写错目标的表现是「这个脚本被另一个脚本的内容覆盖」（实测把 `build_factor_db_snapshot.py` 的内容写进了 `build_factor_dictionary.py`），恢复用 `git checkout -- <file>`，改完 `head -3 <file>` 与 `git status --short` 各看一次再继续——批量改脚本不需要大胆，需要可回退。
+- **整段删除构建脚本里的代码后要立刻跑一遍**：被删段落里常夹着下文还要用的初始化（删 `m = measured()` 那段时把 `entries = []` 一起带走 → `NameError: entries is not defined`）。删完马上执行 `python3 scripts/build_factor_dictionary.py`，确认条数与分级合计正常再回写文档里的数字。
 
 ---
+
+## 4.6 回扫：把「扫过但只抽了 1 条」的文献补回来
+
+结论：**来源只贡献 1 条，通常不是它只有 1 个因子，而是当时只抽了 1 条**。多因子合集一篇常有 10–30 个因子家族成员（一个换手率系列 12 条、一个动量系列 13 条、一张遗传规划表 24 条）。
+完整可执行流程（找漏的统计命令、券商单因子测试类报告的取数版面、行序解析代码、两个必然撞上的体检/来源库坑）见 `references/backscan-archived-reports.md`。三条硬规则：
+
+1. **用统计找漏**：按 `source` 统计候选表条数，再对照 `~/Desktop/factor-lit/raw`、`pdf/` 里已有的 PDF——**有全文、候选却 0 条**的才是漏点；只有摘要页的先跳过。
+2. **数值必须从 PDF 逐行解析，不许手抄**：长表格手抄必错（同一张表里抄错一个 `21.18%`→`21.08%` 就会进库、进 evidence、进页面）。解析完逐值回校页面文本，失败为 0 才继续。
+3. **家族一次全取、窗口算不同因子、重叠写 note**：`turn_1m/3m/6m` 三条都要；与库里已有同构造不同口径的，在 `note` 里写明差异，不静默当新因子。
 
 ## 5. 移出机制（留痕，不丢资料）
 
@@ -188,3 +227,5 @@ python3 scripts/build_factor_dictionary.py && python3 scripts/render_factor_dict
 - [ ] 历史条目带 `sample_start` / `sample_end`，且站点「历史起始」展示的是原文样本起点（不是 2020-01-02 这类面板起点）
 - [ ] `--audit` 输出「不合规条数: 0」
 - [ ] 站点「来源」筛选里没有落空（`未标注`）条目
+- [ ] `python3 ~/Desktop/agentmatrix-research/scripts/audit_library.py` **20 项全绿**才发布：计数一致、唯一性、必填字段、证据与复现不混、分级合计、因子集合计、`link_status` 合计、无链接已标注、历史起始有来源、海外样本 market、**因子变化周期无未标注**（`cycle`/`cycle_bucket` 不得留「未标注」）、禁用词、来源库无垃圾标题、因子引用的每个 URL 都能在来源库找到。体检不通过先查数据，**不要为了让体检变绿去删行或改口径**。
+- [ ] 新增因子后同步两处：来源库（`sync_sources_to_lit.py` 会把新 URL 补进去）与站点页脚统计（读 `literature.json` 实时算，不写死）。

@@ -13,6 +13,14 @@ related_skills: [equity-factor-paper-monitor, grounded-citations]
 
 # University Paper Discovery for Equity-Factor Research
 
+## 找完之后的出因子：产量口径
+
+找材料见下文流程；找到之后的出因子仍按本 skill 的「因子入库」一节执行（不再另立定时任务）。
+
+- **产量低的主因不是源少，是每篇只交 1–2 条**：多因子合集一篇常有 10–30 个因子。实测华泰《再探基于遗传规划的选股因子挖掘》(人工智能23) 一篇 → 24 条候选，门禁 24/24 通过、去重后入库 23 条。抽的时候要遍历报告里每张因子表，不是挑“最好的那个”。
+- 表格式结果：`result` 引文要写成「指标名（RankIC/IC/多空）→ 目标行末」的连续原文，否则指标标签与数值无法同时落在引文里，门禁会判“没有 IC 标签”。
+- 同一篇里只差窗口/参数的近似因子也要都交，交给去重判定（窗口不同就是不同因子）。
+
 ## When to Use
 Use this skill for systematic or recurring discovery of university-authored research related to equity factors, stock-return prediction, empirical asset pricing, quantitative investing, or China/A-share markets. It complements a paper-monitor skill: this skill governs retrieval and source verification; the monitor skill governs relevance classification and digest production.
 
@@ -153,16 +161,16 @@ Produce a concise Chinese report with:
 4. Coverage log: platforms/source tiers queried, query families used, access failures, unavailable full texts, and whether no eligible papers were found.
 5. Citations/links attached to claims. For sourced deliverables, follow the grounded-citations skill: register retrieved sources, cite only verified sources, and render the Sources block from the ledger.
 
-### 9. 交付物：每日归档（Markdown + PDF）
-每次运行在生成日报后，除作为最终响应外，还应在工作目录的 `digests/` 下归档两份文件，供人与 AI 阅读（文件名带主题后缀，与券商研报日报并列区分）：
-- `<YYYY-MM-DD>-高校论文.md`：日报正文（纯 Markdown，不含 cron 提示词/boilerplate）。
-- `<YYYY-MM-DD>-高校论文.pdf`：由该 Markdown 渲染的同名 PDF（A4、含中文字体）。
+### 9. 交付物：每日归档（只留 PDF）
+每次运行在生成日报后，除作为最终响应外，还应在工作目录的 `digests/` 下归档，供人与 AI 阅读（文件名带主题后缀，与券商研报日报并列区分）：
+- **`<YYYY-MM-DD>-高校论文.pdf`**：唯一保留的归档件（A4、含中文字体）。
+- **`digests/` 里不留 `.md`**（用户口径：「每日扫描日报里面只保留 pdf 就可以」）。md 只是渲染 PDF 的中间件：写到 `/tmp`（如 `/tmp/digest.md`），渲染完即删；发布包与站点文档中心也只列 PDF。历史遗下的 md 不要硬删，`mv` 进 `_archive/digests_md/`。
 
 步骤：
-1. 用 write/file 工具将日报正文写入 `<workdir>/digests/<YYYY-MM-DD>-高校论文.md`，文件名日期取运行当日（Asia/Shanghai）。正文不含提示词、不含模型自述（如“现在开始输出”）。
+1. 用 write/file 工具将日报正文写入**临时文件** `/tmp/<YYYY-MM-DD>-高校论文.md`（日期取运行当日，Asia/Shanghai）。正文不含提示词、不含模型自述（如“现在开始输出”）。
 2. 运行渲染脚本生成 PDF：
-   `python3 <this_skill_dir>/scripts/render_digest.py --input <workdir>/digests/<YYYY-MM-DD>-高校论文.md --output <workdir>/digests/<YYYY-MM-DD>-高校论文.pdf`
-   该脚本用 headless Chrome/Chromium/Edge 打印，内置 CJK 字体栈（PingFang SC / Hiragino Sans GB / STHeiti）；运行时依赖 `markdown` 包与一个 Chromium 系浏览器。
+   `python3 <this_skill_dir>/scripts/render_digest.py --input /tmp/<YYYY-MM-DD>-高校论文.md --output <workdir>/digests/<YYYY-MM-DD>-高校论文.pdf`
+   该脚本用 headless Chrome/Chromium/Edge 打印，内置 CJK 字体栈（PingFang SC / Hiragino Sans GB / STHeiti）；运行时依赖 `markdown` 包与一个 Chromium 系浏览器。渲染后删除临时 md。
    该脚本也被因子库/因子字典等交付文档复用（见 factor-lab-validation skill），因此以下限制对所有调用它的文档生效——写正文时就要按这些约束写：
    - **不支持数学公式**：`$x$` 与 `$$...$$` 会被当作普通文本原样打印成 `\text{}` / `\frac{}`。公式必须写成纯文本/Unicode（如 `MOM(i,t) = P(i,t−21) / P(i,t−252) − 1`）；确实需要 LaTeX 时，只放进围栏代码块作为可复制文本。
    - **表格无颜色**：Markdown 表格不支持单元格填色。需要彩色 PDF（状态灯、分行高亮）时，自己生成 HTML（内联 `style="background:#..."`）再用同一套 Chrome headless 参数打印：`--headless=new --disable-gpu --no-pdf-header-footer --no-sandbox --print-to-pdf=<out.pdf> file://<in.html>`，不要试图在 Markdown 里上色。
@@ -172,9 +180,11 @@ Produce a concise Chinese report with:
    - **交付前逐页看一眼，不要只相信“渲染成功”**：`pip install pymupdf`，然后
      `python3 -c "import pymupdf;d=pymupdf.open('x.pdf');[d[i].get_pixmap(dpi=110).save(f'/tmp/p{i+1}.png') for i in range(len(d))]"`
      把每页转成 PNG 再用 vision 查：列是否被压成竖排、代码块/表格是否被截断、有无空白字形（emoji 常见）、页尾是否完整。这一眼能拓到排版级错误，而脚本自报的 `OK PDF` 什么也不保证。
-3. 在覆盖说明末尾注明当日两份归档文件的路径。
-4. 无新增日：即使按 monitor 规则最终响应为 `[SILENT]`，也必须**先**写入并渲染当日归档（正文为简短扫描状态行：完成/部分完成｜窗口｜新增数｜失败来源），**再**输出 `[SILENT]`。
-5. **归档后必须提交并发布，无新增、`[SILENT]` 的运行也一样**：在 `~/Desktop/quant_research` 执行 `git add -A digests && git commit`，再运行 `python3 ~/Desktop/agentmatrix-research/scripts/prepare_pages_bundle.py` 并把发布包 `~/Desktop/factor-catalog` 推到 `Hanming-C/factor-catalog`，使站点「每日扫描日报」区块出现当天两份文件。漏掉这一步的运行，日报只留在本地、站上看不到。
+3. 在覆盖说明末尾注明当日归档 PDF 的路径。
+4. 无新增日：即使按 monitor 规则最终响应为 `[SILENT]`，也必须**先**渲染并归档当日 PDF（正文为简短扫描状态行：完成/部分完成｜窗口｜新增数｜失败来源），**再**输出 `[SILENT]`。
+5. **归档后必须提交并发布，无新增、`[SILENT]` 的运行也一样**：在 `~/Desktop/quant_research` 执行 `git add -A digests && git commit`，再运行 `python3 ~/Desktop/agentmatrix-research/scripts/prepare_pages_bundle.py` 并把发布包 `~/Desktop/factor-catalog` 推到 `Hanming-C/factor-catalog`，使站点「每日扫描日报」区块出现当天 PDF（`prepare_pages_bundle.py` 复制 `digests` 时会跳过 `*.md`，文档中心的日报列表也只列 PDF）。漏掉这一步的运行，日报只留在本地、站上看不到。
+   - **站点仓库里只保留 `prepare_pages_bundle.py` 生成的东西**：发布是用 `rsync --delete` 把 `~/Desktop/factor-catalog`（构建输出）同步进发布克隆的，手工往仓库里加的目录（代码、笔记、子项目）会在下一次发布时被静默删掉。要放代码或文档进站点仓库，就先把它们纳入构建输出，或放到另一个仓库；否则下一次发布就把自己的东西弄丢。
+   - **发布克隆与远端分叉时的固定修法**（本地 `git pull --rebase` 会在这类生成物上冲出一堆冲突）：`git -C ~/Desktop/factor-catalog-publish fetch origin && git reset --hard origin/main`，再 `rsync -a --delete --exclude .git ~/Desktop/factor-catalog/ ./`，然后重新 commit + push。站点文件全是生成物，重置后重建比合冲突快、也比合冲突安全。
 6. 日报里的「扫描完成时间」填**当天实际完成时间**，不要写预估值：查 `~/.hermes/cron/executions.db`（表 `executions`）里本次任务最近一条记录的 `finished_at`，按 `job_id` 匹配。
 
 兜底/还原：若某次运行漏写，或需从 Hermes 自动保存的原始输出重建，运行
@@ -244,13 +254,16 @@ python3 scripts/build_factor_dictionary.py && python3 scripts/render_factor_dict
 - 完整链路、路径常量与验收见 `factor-lab-validation` skill。
 
 ## Reliable recurring monitoring
+
+**不要为提速新增并行自动化**。本项目的节奏是：周一 09:00 高校扫描、09:30 券商扫描，两次扫描各自完成「找 → 抽 → 入库 → 发布」。用户明确否决过另建产线去提速（新增 08:00 独立挖掘任务、任务池/batch/取页那套脚本、给工作目录改名），理由是这样会出现两套口径、两处入库、两份 token 账，后面的改进容易乱。产量低时的正确改法是在同一次扫描里抽得更全（见开头「产量口径」一节），不是加一条定时任务、不是搬目录、也不是把仓库改名。真要改架构，先说明会多出哪几条口径，等用户点头再动，并保证可一键回退。
+
 A Skill describes a procedure; it does not execute itself on a clock. For recurring scans, pair this skill with a durable scheduler such as Hermes cron, configured in the user's timezone, delivered to the Desktop Inbox, with catch-up enabled so a missed run is attempted once when the scheduler returns.
 
 **Cadence is a user preference, not a fixed default**: this project has already moved from a daily scan to a weekly one (Mondays, 09:00 Asia/Shanghai), so read the live cron job before describing or changing the schedule. When the cadence changes, update three things together — the schedule, the prompt wording (a job that still says 每日 while firing weekly contradicts itself), and the search window (a weekly run covers roughly 7 days; the 72-hour overlap rule still applies). Change the paired broker-report job in the same pass so both windows stay aligned.
 
 **To edit a cron prompt, read the full text from `~/.hermes/cron/jobs.json` first.** `cronjob_manage action=list` returns only a truncated `prompt_preview`, and `action=update` REPLACES the whole prompt — rewriting from the preview silently truncates the job's instructions. Look up the stored `prompt` for that job id, apply targeted replacements, then send the complete string back.
 
-**核实一次定时任务究竟跑没跑**（用户会直接问“几点了几点了，执行了吗”）：`~/.hermes/cron/executions.db`（sqlite）的 `executions` 表是权威记录——`select job_id,status,started_at,finished_at,delivery_outcome from executions order by rowid desc limit 3`。两种读法别读反：`status=running` 且 `finished_at` 为空 = **正在跑**（此时 `jobs.json` 的 `next_run_at` 已经滚到下一周、`last_run_at` 仍停在上一次完成时间，据 `last_run_at` 说“没跑”是错的）；`completed` + `delivered` = 跑完并投递。再核产物（`digests/<date>-*.md|pdf` 是否出现、字典/候选表 mtime 是否变化）。一次扫描全程约 6–12 分钟，过早断言失败是误判。
+**核实一次定时任务究竟跑没跑**（用户会直接问“几点了几点了，执行了吗”）：`~/.hermes/cron/executions.db`（sqlite）的 `executions` 表是权威记录——`select job_id,status,started_at,finished_at,delivery_outcome from executions order by rowid desc limit 3`。两种读法别读反：`status=running` 且 `finished_at` 为空 = **正在跑**（此时 `jobs.json` 的 `next_run_at` 已经滚到下一周、`last_run_at` 仍停在上一次完成时间，据 `last_run_at` 说“没跑”是错的）；`completed` + `delivered` = 跑完并投递。再核产物（`digests/<date>-*.pdf` 是否出现、字典/候选表 mtime 是否变化）。一次扫描全程约 6–12 分钟，过早断言失败是误判。
 
 At each run:
 - Record `scan_started_at`, `scan_completed_at`, timezone, prior successful scan, and the exact search-window start/end.

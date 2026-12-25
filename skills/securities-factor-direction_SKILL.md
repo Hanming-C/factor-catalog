@@ -13,6 +13,14 @@ related_skills: [university-paper-discovery, equity-factor-paper-monitor, ground
 
 # Securities Factor Direction Discovery
 
+## 找完之后的出因子：产量口径
+
+找研报与方向见下文流程；找到之后的出因子仍按本 skill 的「因子入库」一节执行（不再另立定时任务）。
+
+- **产量低的主因不是源少，是每篇只交 1–2 条**：券商金工系列、AI/遗传规划选股、101 Alphas 这类报告一张表就是 10–30 个因子。实测华泰人工智能23 一篇 → 24 条候选全过门禁、入库 23 条。抽的时候遍历每张因子表。
+- 表格式结果：`result` 引文写「指标名（RankIC/IC/多空）→ 目标行末」的连续原文，否则门禁判“没有 IC 标签”。
+- 只差窗口/参数的近似因子也要都交，交给去重判定。
+
 ## When to Use
 Use this skill to continuously discover securities company (券商) research materials and turn them into a recommended research direction — especially for A-share mid/low-frequency factor and multi-factor work. It is guidance-oriented: it does not just collect reports; it ranks candidate directions by evidence strength, A-share fit, and implementation cost, then tells you what to study next. It complements the university-paper skill: broker reports give practitioner/industry evidence and implementation detail; academic papers give theory and long-sample evidence.
 
@@ -38,6 +46,8 @@ This skill is built to keep finding new materials, not just to answer once. Two 
   - an explicit "完成 / 部分完成 / 失败" status, listing any failed source so coverage watermark is not mistaken for full coverage,
   - a one-line status even when nothing new is found.
 - Do not promise zero latency: scheduling, source indexing, and network delays mean even a scheduled scan surfaces updates at the next run, not at publication. **Cadence is a user preference, not a fixed default** — this project currently scans **weekly (Mondays 09:30 Asia/Shanghai)**, so read the live cron job instead of assuming a daily scan, and keep the paired university-paper job on the same cadence so both scan windows cover the same interval.
+
+**不要为提速新增并行自动化**：用户否决过另建一条独立挖掘任务（08:00 那条）、独立的队列/批处理脚本、以及给工作目录/仓库改名——理由是同一天三条任务都在抽因子、两处入库、两份账，后面的改进会乱。产量不够时改的是**这一次扫描里抽得更全**（见开头「产量口径」），不是加任务、搬目录、改仓库名。真要动架构，先说清会多出哪几条口径、怎么一键回退，等用户点头。
 
 ## Workflow
 
@@ -145,17 +155,18 @@ Do not convert a report's claimed historical performance into a claim of present
 ## Direction guidance vs report collection
 This skill is guidance-oriented. If the user only wants a list of recent reports, say so and produce a list; but the default output is a ranked direction recommendation with reasons, so the user can decide what to study next. When a direction is recommended, always state what would falsify or weaken it (e.g. "if the IC decays after 2023, the crowding hypothesis is supported").
 
-## 每期归档交付物（Markdown + PDF）
-每次运行（尤其定时扫描，现为每周一次）在生成中文日报后，除作为最终响应外，还应在工作目录的 `digests/` 下归档两份文件，供人与 AI 阅读（与高校论文日报并列区分）：
-- `<YYYY-MM-DD>-券商研报.md`：日报正文（纯 Markdown，不含 cron 提示词/boilerplate）。
-- `<YYYY-MM-DD>-券商研报.pdf`：由该 Markdown 渲染的同名 PDF（A4、含中文字体）。
+## 每期归档交付物（只留 PDF）
+每次运行（尤其定时扫描，现为每周一次）在生成中文日报后，除作为最终响应外，还应在工作目录的 `digests/` 下归档，供人与 AI 阅读（与高校论文日报并列区分）：
+- **`<YYYY-MM-DD>-券商研报.pdf`**：唯一保留的归档件（A4、含中文字体）。
+- **`digests/` 里不留 `.md`**（用户口径：日报只保留 PDF）。md 只是中间件：写到 `/tmp`，渲染完即删；`prepare_pages_bundle.py` 复制 `digests` 时跳过 `*.md`，站点文档中心的日报列表也只列 PDF。历史 md 不硬删，`mv` 进 `_archive/digests_md/`。
 
 步骤：
-1. 用 write/file 工具将日报正文写入 `<workdir>/digests/<YYYY-MM-DD>-券商研报.md`（日期取运行当日，Asia/Shanghai）。
+1. 用 write/file 工具将日报正文写入**临时文件** `/tmp/<YYYY-MM-DD>-券商研报.md`（日期取运行当日，Asia/Shanghai）。
 2. 运行渲染脚本生成 PDF（脚本位于 university-paper-discovery skill 的 `scripts/` 下，两套日报共用）：
-   `python3 ~/.hermes/skills/university-paper-discovery/scripts/render_digest.py --input <workdir>/digests/<YYYY-MM-DD>-券商研报.md --output <workdir>/digests/<YYYY-MM-DD>-券商研报.pdf`
-3. 在覆盖说明末尾注明当日两份归档文件的路径。
-4. 无新增日：即使最终响应为 `[SILENT]`，也必须先完成归档写入与渲染，再输出 `[SILENT]`。
+   `python3 ~/.hermes/skills/university-paper-discovery/scripts/render_digest.py --input /tmp/<YYYY-MM-DD>-券商研报.md --output <workdir>/digests/<YYYY-MM-DD>-券商研报.pdf`
+   渲染后删掉临时 md。
+3. 在覆盖说明末尾注明当日归档 PDF 的路径。
+4. 无新增日：即使最终响应为 `[SILENT]`，也必须先完成归档渲染，再输出 `[SILENT]`。
 
 兜底/还原：`python3 ~/.hermes/skills/university-paper-discovery/scripts/export_digest.py --job-id <券商任务job_id>` 可从 `~/.hermes/cron/output/<job_id>/` 的最新输出重建同样的 md+pdf（幂等）。
 
@@ -226,9 +237,9 @@ python3 scripts/build_factor_dictionary.py && python3 scripts/render_factor_dict
 - 日报末尾追加「本次入库」：新增因子名 + 来源 + 原文 IC/ICIR；无合格新增就写「本次无新增入库」+ 理由。
 
 ### 4. 日报归档与发布（每期必做，无新增/`[SILENT]` 也一样）
-1. 写 `digests/<YYYY-MM-DD>-券商研报.md` 并用 `~/.hermes/skills/university-paper-discovery/scripts/render_digest.py` 产出同名 `.pdf`。
+1. 写临时 `/tmp/<YYYY-MM-DD>-券商研报.md`，用 `~/.hermes/skills/university-paper-discovery/scripts/render_digest.py` 产出 `digests/<YYYY-MM-DD>-券商研报.pdf`，随即删掉临时 md（`digests/` 只留 PDF）。
 2. 在 `~/Desktop/quant_research` 提交 `digests/`（以及本次改动的 `factor-library/`、`site/`）。
-3. 跑 `python3 ~/Desktop/agentmatrix-research/scripts/prepare_pages_bundle.py` 并把发布包 `~/Desktop/factor-catalog` 推到 `Hanming-C/factor-catalog`（**只推自己的仓库**），使站点「每日扫描日报」出现当天两份文件；漏掉这一步日报只留在本地。
+3. 跑 `python3 ~/Desktop/agentmatrix-research/scripts/prepare_pages_bundle.py` 并把发布包 `~/Desktop/factor-catalog` 推到 `Hanming-C/factor-catalog`（**只推自己的仓库**），使站点「每日扫描日报」出现当天 PDF（复制时跳过 `*.md`，文档中心只列 PDF）；漏掉这一步日报只留在本地。发布是用 `rsync --delete` 同步构建输出的，**手工往站点仓库里加的目录下一次发布会被静默删掉**；克隆与远端分叉时用 `fetch + reset --hard origin/main` 再 rsync 重建，不要 `pull --rebase`（生成物必冲突）。详法见 `university-paper-discovery` §9。
 4. 日报「扫描完成时间」填实际完成时间（查 `~/.hermes/cron/executions.db`），不写预估值；发布或推送失败要在日报里写明失败环节与错误信息。
 
 ## Search-log template
