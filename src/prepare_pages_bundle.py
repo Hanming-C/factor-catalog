@@ -140,10 +140,26 @@ def main() -> None:
         lit_pdf = sum(1 for e in lit_entries if e.get("file_published"))
     except Exception:
         pass
+    # 算子字典页：源在 quant_research/site/operators/（factor-ops 的 tools/operator_dictionary.py 生成）。
+    # 必须打进发布包，否则 rsync --delete 会把线上已有的 /operators/ 删掉（2026-12-25 就是这么丢的）。
+    operator_page = QR / "site" / "operators" / "index.html"
+    if operator_page.is_file():
+        (PUB / "operators").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(operator_page, PUB / "operators" / "index.html")
+        copied.append("operators/index.html")
+    else:
+        print(f"  ! 缺少算子字典页：{operator_page}（先跑 factor-ops 的 tools/operator_dictionary.py）")
     data["ext_links"] = [
         [f"A股因子来源库（{lit_n} 条来源 · {lit_pdf} 份原文）", "https://hanming-c.github.io/factor-lit/"],
+        ["算子字典（算子的定义、公式、源码与测试）", "operators/index.html"],
     ]
     html = html[:m.start(2)] + json.dumps(data, ensure_ascii=False) + html[m.end(2):]
+    # 页头也放一个入口：footer 列表之外再给一个显眼按钮
+    if operator_page.is_file() and "operators/index.html" not in html.split("</head>")[0]:
+        if '<button class="btn" id="themeBtn">' in html:
+            html = html.replace('<button class="btn" id="themeBtn">',
+                '<a class="btn" href="operators/index.html" style="text-decoration:none;white-space:nowrap">算子字典 ↗</a>'
+                '<button class="btn" id="themeBtn">', 1)
     (PUB / "index.html").write_text(html, encoding="utf-8")
     (PUB / ".nojekyll").write_text("", encoding="utf-8")
 
@@ -165,6 +181,10 @@ a{color:#2563eb}</style></head><body>
 
     # ---- 自检：清单里的每个路径都必须存在 ----
     missing = [p for _, p in data["docs_center"]["core"] + data["docs_center"]["digests"] if not (PUB / p).exists()]
+    if operator_page.is_file() and not (PUB / "operators" / "index.html").is_file():
+        print("  ! 算子字典页没有进发布包：rsync --delete 会删掉线上已有的 /operators/")
+    if not operator_page.is_file():
+        print("  ! 本次发布包不含 /operators/：线上算子字典链接会 404")
     out = {
         "bundle": str(PUB),
         "files": len(copied) + 2,
