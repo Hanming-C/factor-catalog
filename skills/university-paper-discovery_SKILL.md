@@ -184,6 +184,7 @@ Produce a concise Chinese report with:
 4. 无新增日：即使按 monitor 规则最终响应为 `[SILENT]`，也必须**先**渲染并归档当日 PDF（正文为简短扫描状态行：完成/部分完成｜窗口｜新增数｜失败来源），**再**输出 `[SILENT]`。
 5. **归档后必须提交并发布，无新增、`[SILENT]` 的运行也一样**：在 `~/Desktop/quant_research` 执行 `git add -A digests && git commit`，再运行 `python3 ~/Desktop/agentmatrix-research/scripts/prepare_pages_bundle.py` 并把发布包 `~/Desktop/factor-catalog` 推到 `Hanming-C/factor-catalog`，使站点「每日扫描日报」区块出现当天 PDF（`prepare_pages_bundle.py` 复制 `digests` 时会跳过 `*.md`，文档中心的日报列表也只列 PDF）。漏掉这一步的运行，日报只留在本地、站上看不到。
    - **站点仓库里只保留 `prepare_pages_bundle.py` 生成的东西**：发布是用 `rsync --delete` 把 `~/Desktop/factor-catalog`（构建输出）同步进发布克隆的，手工往仓库里加的目录（代码、笔记、子项目）会在下一次发布时被静默删掉。要放代码或文档进站点仓库，就先把它们纳入构建输出，或放到另一个仓库；否则下一次发布就把自己的东西弄丢。
+   - **发布包里必须带算子字典页**：`/operators/` 的源在 `~/Desktop/quant_research/site/operators/index.html`（factor-ops 的 `tools/operator_dictionary.py` 生成）。构建脚本（桌面上的两份都要改）负责把它拷进 `~/Desktop/factor-catalog/operators/`，并把入口写进首页 `ext_links` 与页头按钮；漏了就会在下一次 `rsync --delete` 时被静默删掉（2026-12-25 发生过：线上 /operators/ 404、首页入口消失）。发布后固定核一句：首页 `curl -fsSL .../factor-catalog/ | grep -c "operators/index.html"` 应为 2，且 `curl -s -o /dev/null -w '%{http_code}' .../operators/` 为 200。
    - **发布克隆与远端分叉时的固定修法**（本地 `git pull --rebase` 会在这类生成物上冲出一堆冲突）：`git -C ~/Desktop/factor-catalog-publish fetch origin && git reset --hard origin/main`，再 `rsync -a --delete --exclude .git ~/Desktop/factor-catalog/ ./`，然后重新 commit + push。站点文件全是生成物，重置后重建比合冲突快、也比合冲突安全。
 6. 日报里的「扫描完成时间」填**当天实际完成时间**，不要写预估值：查 `~/.hermes/cron/executions.db`（表 `executions`）里本次任务最近一条记录的 `finished_at`，按 `job_id` 匹配。
 
