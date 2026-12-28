@@ -1,6 +1,6 @@
 {
   "tool": "factor-ops 1.3.0",
-  "generated_at": "2026-12-28T10:27:51+08:00",
+  "generated_at": "2026-12-28T10:36:24+08:00",
   "upstream": {
     "available": true,
     "root": "/Users/hanmingcui/Desktop/factor-ops/upstream/agentmatrix-research",
@@ -114,8 +114,8 @@
     "BLOCKED_SYNTAX": 132,
     "BLOCKED_FIELDS": 12,
     "NATIVE_UNVERIFIED": 735,
-    "BLOCKED_UPSTREAM_OP": 193,
-    "BLOCKED_MODEL": 7,
+    "BLOCKED_UPSTREAM_OP": 192,
+    "BLOCKED_MODEL": 8,
     "NATIVE_DEMO_WINDOW": 1,
     "NATIVE_FAILED": 8,
     "NATIVE_VERIFIED": 17,
@@ -364,9 +364,6 @@
     "ZSCORE": [
       "HM:研报文本复合因子"
     ],
-    "agent_mine": [
-      "HM:AlphaResearch 自进化因子挖掘信号"
-    ],
     "rank_div": [
       "HM:Alpha13（量价·遗传规划）",
       "HM:Alpha17（量价·遗传规划）",
@@ -410,6 +407,10 @@
   },
   "patch_ops": {},
   "model_blocked": [
+    {
+      "factor_id": "HM:AlphaResearch 自进化因子挖掘信号",
+      "reason": "agent_mine 属于模型/映射类实现，不是算子库能补的：需要先确定模型与输入口径"
+    },
     {
       "factor_id": "HM:深度学习全频段融合因子",
       "reason": "dl_predict 属于模型/映射类实现，不是算子库能补的：需要先确定模型与输入口径"
@@ -1979,17 +1980,15 @@
     {
       "factor_id": "HM:AlphaResearch 自进化因子挖掘信号",
       "slug": "alpharesearch",
-      "status": "BLOCKED_UPSTREAM_OP",
+      "status": "BLOCKED_MODEL",
       "expression": "agent_mine(method=PFFR(hypothesis_gen + factor_eval + trajectory_evolution + pairwise_feedback_refinement + skill_distillation), features=[price, volume, OHLCV])",
       "source_column": "formula_expr",
       "native_formula": null,
       "required_fields": [],
-      "missing": [
-        "agent_mine"
-      ],
+      "missing": [],
       "requires_patch": [],
       "notes": [],
-      "reason": "目标算子库没有 agent_mine"
+      "reason": "agent_mine 属于模型/映射类实现，不是算子库能补的：需要先确定模型与输入口径"
     },
     {
       "factor_id": "HM:深度学习全频段融合因子",
@@ -15220,9 +15219,9 @@
           "evaluation": {
             "coverage_ratio": 0.9406,
             "non_null_count": 2408,
-            "rank_ic_mean": 0.057302,
-            "rank_ic_ir": 0.149407,
-            "long_short_mean": 0.057302,
+            "rank_ic_mean": 0.063651,
+            "rank_ic_ir": 0.165453,
+            "long_short_mean": 0.063651,
             "cross_section_count": 320
           },
           "reason": ""
@@ -15403,9 +15402,9 @@
           "evaluation": {
             "coverage_ratio": 0.9219,
             "non_null_count": 2360,
-            "rank_ic_mean": 0.067784,
-            "rank_ic_ir": 0.177118,
-            "long_short_mean": 0.067784,
+            "rank_ic_mean": 0.061953,
+            "rank_ic_ir": 0.162473,
+            "long_short_mean": 0.061953,
             "cross_section_count": 320
           },
           "reason": ""
@@ -23022,9 +23021,9 @@
           "evaluation": {
             "coverage_ratio": 0.8156,
             "non_null_count": 2088,
-            "rank_ic_mean": -0.033974,
-            "rank_ic_ir": -0.090436,
-            "long_short_mean": -0.033974,
+            "rank_ic_mean": 0.03022,
+            "rank_ic_ir": 0.079017,
+            "long_short_mean": 0.03022,
             "cross_section_count": 320
           },
           "reason": ""
@@ -26359,9 +26358,9 @@
           "evaluation": {
             "coverage_ratio": 0.9719,
             "non_null_count": 2488,
-            "rank_ic_mean": -0.006221,
-            "rank_ic_ir": -0.016444,
-            "long_short_mean": -0.006221,
+            "rank_ic_mean": -0.017819,
+            "rank_ic_ir": -0.048123,
+            "long_short_mean": -0.017819,
             "cross_section_count": 320
           },
           "reason": ""
