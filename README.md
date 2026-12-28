@@ -6,7 +6,18 @@
 
 ---
 
-## 一、当前规模（2026-12-22）
+## 从这里开始
+
+| 想看什么 | 入口 |
+|---|---|
+| 因子数据 | [因子字典](factor-library/因子字典.csv) · [核心因子](factor-library/核心因子清单.csv) |
+| 找论文、研报 | [高校扫描](skills/university-paper-discovery_SKILL.md) · [券商扫描和固定渠道](skills/securities-factor-direction_SKILL.md) |
+| 判断因子能否收取 | [唯一入库标准](skills/因子收取标准_独立skill.md) §3.5–4，逐因子核验，文章级结果不能放行 |
+| 看扫描结果 | [扫描日报](digests/) · [来源与原文](https://hanming-c.github.io/factor-lit/) |
+
+本地项目的 `工作资料/` 按用途归类：编译与审计、数据需求、算子与公式、方案与评估、分享与培训、参考资料、交付包。历史文件在 `_archive/桌面整理/`，移动清单可反查原位置。两者不随站点发布。`pipeline_state.json` 是自动任务状态，勿移。Skill 正文和说明以 Markdown 为准，旧 PDF 只用于兼容，不再默认配套生成。
+
+## 一、历史规模快照（2026-12-22）
 
 | 指标 | 数值 | 说明 |
 |---|---:|---|
@@ -25,7 +36,9 @@
 
 ---
 
-## 二、收录标准（谁进、谁不进）
+## 二、历史收录口径与字段说明
+
+> 下列为历史快照，不是新因子放行依据。现行准入按上方唯一入库标准，缺少可核对的逐因子证据时仅记待核。
 
 > **一句话判据**：能不能对着一份公开原文，把这条因子的**构造**复述出来、把**业绩数字**指到具体的表或图？能 → 收；不能 → 不进，或降级标注后收。
 >
@@ -220,7 +233,7 @@ factor-catalog/
 ├── index.html            # 「因子字典」单页（数据内嵌，可直接打开）
 ├── factor-db/            # 同页分离资源 + data/（factors.json 等，供程序读取）
 ├── factor-library/       # 主表、候选表、字典 csv/md/pdf、分类映射、频率审计、移出记录
-├── digests/              # 每日 / 每周扫描日报（md + 同名 pdf）
+├── digests/              # 扫描日报（只留 PDF）
 ├── docs/                 # 规范、来源地图、培训讲稿、工作说明
 ├── skills/               # 抓取与筛选 skill 正文
 └── src/                  # 站点构建源码（数据快照、页面生成、打包）
@@ -230,29 +243,18 @@ factor-catalog/
 
 ## 七、更新与自动化
 
-### 7.1 日常流程（原地更新，不产生 v2 / 日期副本）
+### 7.1 日常更新
 
-```bash
-cd ~/Desktop/agentmatrix-research
-
-# 1) 新因子入候选表（校验：名称 / 公式 / 来源 / 原文链接 / 非因子拦截 / 同名去重）
-python3 scripts/add_dict_factors.py <payload.json>
-
-# 2) 重建字典 → 数据快照 → 单页
-python3 scripts/build_factor_dictionary.py
-python3 scripts/build_factor_db_snapshot.py   # 分类、频率判定、因子集在此统一计算
-python3 scripts/build_factor_dict_page.py     # 公式渲染为 SVG
-
-# 3) 打包 + 发布（脚本自检清单里每个路径都存在）
-python3 scripts/prepare_pages_bundle.py
-```
+- 只维护一份 Markdown。原始论文、研报和规定的扫描日报保留 PDF；按需导出分享件。
+- 本机执行源在 `~/.hermes/skills/`。两条扫描分别负责发现，`factor-intake-standard` 负责准入，`factor-literature-library` 负责文献评分与发布。旧文献筛选文件只作兼容跳转。
+- 本机运行 `~/Desktop/quant_research/scripts/add_dict_factors.py`，按标准 §4 先审计、再试跑，核对后才能写入；不直接改 CSV。发布包由 `site/src/prepare_pages_bundle.py` 生成。
 
 ### 7.2 定时任务（北京时间）
 
 | 任务 | 频率 | 产出 |
 |---|---|---|
-| 高校因子论文扫描 | 每周一 09:00 | `digests/YYYY-MM-DD-高校论文.{md,pdf}` |
-| 券商研报因子方向 | 每周一 09:30 | `digests/YYYY-MM-DD-券商研报.{md,pdf}` |
+| 高校因子论文扫描 | 每周一 09:00 | `digests/YYYY-MM-DD-高校论文.pdf` |
+| 券商研报因子方向 | 每周一 09:30 | `digests/YYYY-MM-DD-券商研报.pdf` |
 | 四处一致性检查 | 每日 09:00 | 本机 / 桌面 / GitHub / wolai 差异 + 来源库同步 + 库体检 |
 
 ### 7.3 抓取来源（都可点开核对）
