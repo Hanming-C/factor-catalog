@@ -12,10 +12,10 @@ maturity: production
 
 ## 0. 一句话
 
-**合格文章/研报里的因子 → 直接进「因子字典」**；但它必须是**真因子**（有具体构造）且**看得到原文**。
+**逐条收取，不按文章放行。** 文献收录、候选提取、因子写入分别计数。高校论文和券商研报只能走 §4；本规则也适用于手动补扫、历史补录和用户催更。允许零新增。
 字典是「多多益善」的全集目录，**不跑验证器、不打红黄绿、不分 S/A/B/C/D、不等复现**——「待复现/未验证」**不是**拒收理由。
 
-> 分工：本 skill 只管「单条因子能不能收进字典」；怎么找、怎么抽（含“一篇要抽全”的产量口径）看 `university-paper-discovery`（高校）/ `securities-factor-direction`（券商）；文献本身怎么打分看 `factor-literature-screening`；上线链看 `factor-lab-validation`。
+> 检索分别由 `university-paper-discovery` 和 `securities-factor-direction` 负责；文献评分、归档与站点发布归 `factor-literature-library`；本 skill 是唯一因子准入规范。
 
 ---
 
@@ -25,16 +25,16 @@ maturity: production
 
 | 类型 | 特征 | 处置 |
 |---|---|---|
-| A 因子库清单型 | 主体是「因子名 + 计算方式」的表（国泰君安 191、华泰 WQ101、Qlib、**东方证券 DFQ-2020 因子库**） | 整份收为 `factor_set`，逐条抽构造；有 IC/ICIR 进 A 级，其余 B 级 |
+| A 因子库清单型 | 多因子表、公式集 | 全部提取但逐条核验。独立平台的公开定义集另行处理，不允许把论文或研报改标为因子集来绕开 §4。 |
 | B 单因子深度构造型 | 通篇一个/一组因子，给公式 + IC/ICIR 表 + 分层 | 优先收，通常 A 级 |
 | C 表现监控型 | 周报/月度跟踪，只有「近一周/近一月/今年以来」收益排名，无新构造 | **不新增因子**；只作已有因子的业绩旁证，进 `evidence` |
 | D 方法论 / 框架型 | 因子筛选框架、择时、轮动、组合构建、风险模型参数 | 拒收（除非同篇给出具体表达式 + 可核对 IC/ICIR） |
 | E 平台 / 公式体系 | 通达信、Barra、RQData、JoinQuant API | 收；链接分两档：能找到**可打开的平台公式字典页**就填它并标「平台入口页（需站内检索）」，实在找不到才 `link` 留空并标「无公开原文（平台字段/公式体系）」 |
 | F 二手转述 / 综述 | 新闻稿、公众号、AI 摘要、复述他人论文 | 拒收 |
 
-对外共享版（含 A 类标准样例逐条体检与一页判定清单）：`~/Desktop/quant_research/docs/因子来源收录标准_文章类型约束.md`（线上 <https://hanming-c.github.io/factor-catalog/docs/因子来源收录标准_文章类型约束.md>）。**改口径时先改这份文件，再回改本 skill**。
+对外共享版（含 A 类标准样例逐条体检与一页判定清单）：`~/Desktop/quant_research/docs/因子来源收录标准_文章类型约束.md`（线上 <https://hanming-c.github.io/factor-catalog/docs/因子来源收录标准_文章类型约束.md>）。此文件为说明副本，不得另定宽松准入条件。
 
-> 标准样例结论：东方证券《高波动风格强势…》(2024-03-03, 19 页) 属 **A 类（因子库清单型）+ C 类（表现监控）** 混合；图 3 因子库表给「因子计算方式」可照抄，但全文 **IC 1 次 / ICIR 0 次** → 只能定 **B 级**（有构造、无数值），不能升 A。
+> 东方证券 DFQ-2020 等有构造但只有跟踪表现时，作为补证线索，不从组合业绩推断单因子指标。
 
 ## 1. 收取的四个必要条件（缺一不可）
 
@@ -42,12 +42,12 @@ maturity: production
 |---|---|---|
 | ① | **相关性** | 与股票截面收益 / 因子研究直接相关（A 股中低频优先；海外证据可收但要在备注里标市场） |
 | ② | **具体构造 formula** | 说得清「怎么算」：变量 + 窗口/回看期 + 频率 + 数据字段。写成一句话口号、或只写「用 XX 模型预测」而不给特征与训练口径，**不算构造** |
-| ③ | **可核对的结果证据** | 原文的 **IC / ICIR 数值**，或**分层 / 多空收益**等可复核测试结果——**至少其一**（文章级 `article_ok` / `ic_source`，或该因子自己的 `ic` / `icir`） |
+| ③ | **独立结果** | 原件中该因子的精确 IC、Rank IC、ICIR、Rank ICIR 或分层/多空收益百分数。`article_ok`、`ic_source` 仅供定位，不能放行。 |
 | ④ | **可点开的原文出处 link** | 原文链接（arXiv / SSRN / doi / 期刊页 / 研报页 / PDF）**或**我们文献库里已存档的原文 PDF。**看不到原文不收**——不要拿搜索结果页、聚合页导航、本库 CSV 兜底。链接要实测并落 `link_status`：404 的必须换源（RePEc/ideas → Crossref 查 DOI；SSRN 直链 → `10.2139/ssrn.<id>`；研报列表页 → 该报告存档 PDF）；出版社/SSRN 反爬标「需人工」，浏览器能开不算失效。
 
 **③ 只认「IC/ICIR 数值」与「分层/多空百分数」两类**：截面回归系数 + t 值（如“ACC 系数 −0.1699，t=−5.81”）目前**不算**可核对结果——它证明有关系，但不给因子的排序能力；A 股实证论文大量只给这个。要不要把「单因子截面回归系数 + t 值」接纳为第三类，需用户明确拍板（同时改 `add_dict_factors.py` 的字段校验与本节），**单个会话不得自行放宽门禁把这类当成证据入库**；不确定时按“不入库”处理并在产出里报告被拦原因。
 
-**新浪研报有两种 URL，一种能开、一种是空壳**：`stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/<id>/index.phtml` 是研报详情页（有标题、核心观点、常带 IC/多空数字）；`stock/view/paper.php?reportid=<id>` 只返回「A股-研报详情」几个字。判空壳的办法：取回来 `len(strip_html(text)) < 100` 就换到 `vReport_Show` 形态；两者都不行再找券商官网/存档 PDF。摘要页只能当「摘要级证据」，其可复现性按页面正文实际内容判，不按「无原文封顶 6 分」统一给分（打分细则见 `factor-literature-screening`）。实测与换源流程见 `factor-literature-library` skill 的「来源链接校验」一节 |
+**新浪研报有两种 URL，一种能开、一种是空壳**：`stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/<id>/index.phtml` 是研报详情页（有标题、核心观点、常带 IC/多空数字）；`stock/view/paper.php?reportid=<id>` 只返回「A股-研报详情」几个字。判空壳的办法：取回来 `len(strip_html(text)) < 100` 就换到 `vReport_Show` 形态；两者都不行再找券商官网/存档 PDF。摘要页只能当「摘要级证据」，其可复现性按页面正文实际内容判，不按「无原文封顶 6 分」统一给分（打分细则见 `factor-literature-library`）。实测与换源流程见 `factor-literature-library` skill 的「来源链接校验」一节 |
 
 同时：**同名重复不收**（候选表 / `因子字典.csv` / 主表里已有的不再重复入库）。
 
@@ -58,8 +58,8 @@ maturity: production
 | 级别 | 定义 | 字段表现 |
 |---|---|---|
 | **A 有数值** | 原文给出 IC 或 ICIR（至少一项）+ 样本区间 | `ic` / `icir` / `icir_basis` 填齐，`metrics` 有值 |
-| **B 有构造无数值** | 构造清楚，原文只给分层图 / 多空收益 / 不给指标 | `status` = 公开定义（无原文 IC），`prio` = 低，数值留空 |
-| **C 待开发** | 依赖未公开模型 / 高频数据 / 语料 | `status` = 待开发（具体原因） |
+| **B 有构造无数值** | 构造清楚，有可核对分层/多空百分数，或独立平台的公开定义 | `status` = 公开定义（无原文 IC），`prio` = 低，数值留空 |
+| **C 待开发** | 证据已足但尚需数据或算力；未公开关键构造不收 | `status` = 待开发（具体原因） |
 
 分级只表示证据强度，**不影响收不收**；但写进 README / 汇报时必须满足 `A + B + C + 待观察 = 总数`，写完回算一遍（常见错误：把 A 级重复算进「无证据」）。
 
@@ -69,7 +69,7 @@ maturity: production
 
 - **Rank IC ≠ ICIR**，量纲不同，绝不互相折算；只有 IC 没有 ICIR 就把 `icir` 留空。
 - 年化 / 多空收益写进 `evidence` 文字，**不塞进 `ic` 字段**。
-- 原文没给区间 → `sample_start` / `sample_end` 留空，不猜。
+- 原文无法核对区间 → 待核不写，不猜。
 - 多口径（不同中性化 / 不同池）逐条写 `icir_basis`，如「Rank IC / 未中性化 / T=20 / 全A」。
 - 披露值与复现值**分列存放**，互不覆盖。
 - 海外样本：收，但 `market` 写明样本市场与区间，**不当本地证据**；条目应来自单篇原文（SSRN / arXiv / 期刊），目录类项目（如 Open Source Asset Pricing）只当「线索清单」用来找原论文，不直接导库。
@@ -110,7 +110,7 @@ maturity: production
 - 只罗列因子名称的、只给定性结论的、只有行情观点的 → 可在日报里作边界记录，但**不作为正文条目入库**
 - 同名重复条目
 
-**例外**：上述类型若给出**可核对的 IC/ICIR 数值**，就按因子正常收。
+**边界**：方法论文中确有独立因子，按构造和对应 IC/ICIR 核验；方法本身、重复项和列名不能借用例外。
 
 ### 反例（2026-12-14 实际移出，4 条）
 
@@ -133,10 +133,10 @@ maturity: production
 | `formula` | ✅ | 构造（原文口径；能落成变量 + 窗口就落成变量 + 窗口） |
 | `source` | ✅ | 来源写**原始血缘**：机构 + 日期 + 文章标题 / 论文作者 + arXiv·DOI / 开源库正式名称。**不写聚合平台或中转仓库名**（对方目录名、「本仓库实现」之类），也不因二次收录把出处改成中间人；上线前全量 grep 这类名字应为 0 |
 | `link` | ✅ | **可点开的原文链接**（文献/研报来源必填）。**「本库复现」不是例外**：它必须给出编号/文献出处（主表 `文献/报告来源` 的 `[2][5][6][7][8][9]` 对到 factor-lit 的 `pdf/[n]….pdf`）；只有平台字段或公开公式体系（通达信、Quant API、Barra 风格）才允许 `link` 为空并标「无公开原文（平台字段/公式体系）」 |
-| `article_ok` 或 `ic` / `icir` | ✅（至少其一） | 结果证据：文章级位置说明，或该因子数值 |
-| `src_type` | ✅ | `高校论文` / `券商研报` / `自有复现（真实A股）` / `库内既有` |
-| `sample_start` / `sample_end` | ✅（历史因子必填） | 原文样本区间（不是我们的回测起点）。它是「历史」能不能立住的唯一依据，也是站点「历史起始」的来源；原文只在图里给区间又抠不出来时，不入库，写进缺口 |
-| `category` `data` `market` `evidence` `note` `prio` | 可选 | 类别 / 数据与样本 / 市场 / 证据级别（摘要·全文）/ 备注 / 优先级 |
+| `definition` / `original` / `result` / `metric` / `value` | 两条扫描必填 | 见 §3.5，原文位置和原件不可省略 |
+| `src_type` | ✅ | 两条扫描只允许 `高校论文` / `券商研报`，不得借用其他通道 |
+| `sample_start` / `sample_end` | ✅（两条扫描均必填） | 原文样本区间（不是我们的回测起点）。它是「历史」能不能立住的唯一依据，也是站点「历史起始」的来源；原文只在图里给区间又抠不出来时，不入库，写进缺口 |
+| `data` `market` `frequency` | 两条扫描必填 | 数据字段、频率、股票池、窗口及必要时滞，不能靠标题补猜 |
 
 ---
 
@@ -154,43 +154,35 @@ maturity: production
 - 改完两件回算：坏值条数 = 0；`data` 的不同取值数应等于“数据大类个数”（全库只剩一句 = 模板套全部，与公式顶替一样是潦草）。
 - 例外词要单独映射：`同上`、`见前` 这类改成实际来源描述，别硬套量价模板。
 
-## 3.5 验收必须落到「原文引文」，字段非空不算核验
+## 3.5 逐因子原件核验（适用于两条扫描）
 
-`add_dict_factors.py` 现在只校验**字段在不在**（name / formula / source / link / IC 非空）。**字段非空 ≠ 引文对得上**：链接可以是打不开的页、IC 可以抄错、公式可以自己编。`--audit` 全绿只说明「表单填了」，不说明「原文里确实这么写」。
+先确定发现渠道 `src_type` 与实际原始材料 `source_kind`，两者不能混用。后者选期刊论文、券商专题、券商定期跟踪、公司财报、工作论文、预印本、学位论文、会议论文或其他原始研究。必填布尔 `journal_derived`：因子构造或结果实质源自期刊则 true，含券商引述或复用；不能确定就待核。不要因只在参考文献出现而误标。
 
-可执行的校验口径（完整清单、可移植实现、评分参数、以及**表格式报告怎么取引文**见 `references/quote-level-verification.md`）：
+**【期刊来源·重点复核】**：原刊及实质引用均要在日报（含未入库项）、来源库备注、字典 source 和 note 显示。逐项核对刊名、作者、年份、版本、原刊链接或 DOI、引述位置、原市场及 A 股独立证据。券商独立重测时另记券商样本和口径，不跨稿拼装结果。财务变量回查公告原件和更正日，记录财报字段、公告日可得性或不适用。公司财报只能佐证字段；标志不是对期刊质量的统一降分，不替代测试。周报/月报标【定期跟踪】，只有排名不新增。
 
-1. `definition` / `result` 必须**逐字出现在指定页**（记 `definition_page` / `result_page`；归一化 = NFKC + 去全部空白 + `−` 换 `-`）
-2. `original`（原文里的公式或明确算法）必须包含在 `definition` 里
-3. `metric` 标签（IC / Rank IC / ICIR）必须出现在 `result` 引文里
-4. `value` 必须**作为数字**出现在 `result` 引文里（保留符号与百分号，先归一化符号周围的空格）
-5. IC 越界检查：|值| ≤ 1（不带百分号）或 ≤ 100（带百分号）
-6. `sha256` 必须与 scan 时抓到的原件一致——换稿/串稿直接拒，避免「引文来自 A 文、指标来自 B 文」
-7. `verified` 必须显式为 true：没核对过「因子—表头—数值」的对应关系就不许入库
+1. 对同版原始 PDF 核对题名作者、链接和 SHA-256；转载摘要、导航页、占位 PDF、自制摘录不算原件。定义与结果必须逐字位于声明页，页码从 1 开始。保留原式，不能将标题、口号或推测写成算法。
+2. 逐条核对原式与 `formula` 的变量、算子、窗口、频率、时滞、处理顺序。检查目标行、表头、单位、正负号、样本、市场和持有期，确认后才能填 `verified: true`。原文不清、图表无法判列或依赖未披露参数则待核；核验程序不能替代语义审阅。
+3. 集体声称不是数值。不得把“所有因子的 RankICIR 绝对值均在 3.5 以上”拆成 16 行或改成 3.5；补页码、改备注、改来源类型均不能放行。组合收益不可分给成分。不同因子结果碰巧相同，若各有独立证据则不因同值拒收。分层、多空收益不得填在 IC 栏。
+4. 去重按 §1.6，程序能识别的重复之外仍需检查跨文献同构和口径冲突。仅缺证据待核；矛盾、冒名或非因子拒绝；重复另计。待核和拒绝都只记日报，不加入候选 CSV，不建新队列。不追删存量。
 
-批处理时**不要用 0 补缺、也不要猜值**：材料不足整条留「待核」，同一批里合格条目照常入库，回执逐行给 status。
+### 3.6 统一 CLI 输入契约（两渠道共用）
 
-把标准文档导出 PDF 分享：`python3 ~/Desktop/agentmatrix-research/scripts/md_to_pdf.py <某文档.md>`（Chrome 无头打印，A4，表格不跨页断行；本机无 weasyprint/pandoc 时用它）。
-
-可执行核验：`python3 scripts/verify_page_quotes.py --pdf <原件.pdf> --entries <entries.json>`（本 skill 的 `scripts/` 下）。它按上面七条逐条校，打印 PDF 页数与 sha256，不过的行标「待核」并以退出码 1 结束。批量入库前先跑它，再跑 `add_dict_factors.py --dry-run`——两者分工：这个查「引文对不对」，那个查「字段全不全」。
+- `--in` 为单个 JSON 对象或对象数组，不要外包 `factors`。逐条提交下列字段，禁止附加未知键或传入 `ic`、`icir`、`article_ok`、`ic_source`；这些不是可自行填写的准入证据。
+- 身份：`name` 是单个原文标识，`source` 为首页可查的作者或机构《原文标题》，不附日期或自行加标签；日期、期刊出处及复核说明放 `note`。`source_kind` 按实际提交的原件填，券商原件引自原刊则类型仍填券商专题或券商定期跟踪、`journal_derived: true`。单独以期刊原件提交走高校论文通道，保留发现渠道并跨渠道去重。只在文末出现期刊词的，程序记【期刊线索·非来源认定】，需查上下文；不能确认即待核，不误报归属。
+- 原件：`pdf` 为持久原件路径，`sha256` 为完整原件哈希；`link` 为来源库同稿 HTTPS URL 或可实测下载同一原件的 HTTPS 直链。可信存档匹配不等于公网链接已实测，另核可访问性。
+- 从 PyMuPDF `page.get_text(sort=True)` 取完整行，`definition_page`、`result_page`、`sample_page` 均为从 1 起的整数。`definition` 是“标识 空格 原式”完整行；`original` 与 `formula` 均填原式，不改写，`data` 另写字段及频率。
+- `header` 是完整表头，`result` 仅目标数据行（不拼表头），`metric` 是该列原标签，`value` 为含符号、精度及单位的原始字符串。`sample` 是区间完整行，`sample_start`、`sample_end` 同精度 YYYY、YYYY-MM 或 YYYY-MM-DD；`market`、`frequency` 必须可在样本行或表头正上方核到。
+- `verified` 必须为布尔 true；`journal_derived` 必须为布尔值。可选 `src_type`（与命令行一致）、`note`、`category`、`prio`、`factor_set`。非标准列、复杂跨行、扫描件等不支持时待核，不改造原件。详见 `references/quote-level-verification.md`。程序拒绝项按原因在日报区分待核、重复和错误。
 
 ## 4. 入库流程（唯一入口）
 
-```bash
-cd ~/Desktop/agentmatrix-research
-python3 scripts/add_dict_factors.py --in new_factors.json --dry-run --src-type 高校论文   # 先看拒绝明细
-python3 scripts/add_dict_factors.py --audit                                              # 候选表自查：不合规应为 0
-python3 scripts/add_dict_factors.py --in new_factors.json --src-type 高校论文             # 正式入库（只写候选表）
-# 上线链（顺序不能换）：
-python3 scripts/build_factor_dictionary.py && python3 scripts/render_factor_dictionary_print.py \
- && python3 scripts/build_factor_db_snapshot.py && python3 scripts/build_factor_dict_page.py \
- && python3 scripts/prepare_pages_bundle.py     # 再把发布包推到 Hanming-C/factor-catalog
-```
+固定执行 `/usr/local/bin/python3 ~/Desktop/quant_research/scripts/add_dict_factors.py`。先 `--audit` 看存量结构（不是逐条原文核验证明），再 `--in <本批.json> --src-type 高校论文 --dry-run`，券商用 `--src-type 券商研报`。核对逐项回执，只有证据通过且去重后的行可以正式提交，去掉 `--dry-run` 后重新核验。程序异常、缺依赖、原件不可核或契约不明确时停止相应写入并报告，不得改数、换旧脚本、伪装成公开因子集、绕过检查或直接改 CSV。读取候选表和证据记录核对后才算新增；按 `factor-literature-library` 生成与发布，核对页面可见的来源与标记。
 
+- 退出码 2 可能表示部分写入，逐条读回执，不重放整个批次。正式写入后再执行 `--audit`，失败停发。凭证在 `quant_research/.factor-intake/`，首次正式写入冻结存量名单，须保留原件和凭证、单独本地备份，不能发布凭证或将存量未核说成审核通过。旧 `verify_page_quotes.py` 不是准入入口。
 - **只写 `factor-library/因子字典_候选.csv`**：`因子字典.csv` 是生成物，直改不会保留，重建即覆盖。
 - **写回必须用「文件现有表头」，不能用脚本里写死的列清单**：候选表后来加过 `factor_set` / `link_status` / `link_note`，按老的 20 列 `fieldnames` 重写会把这三列整列删掉（一千多行一起丢，页面立刻变成「因子集 2 个」）。改 `add_dict_factors.py` 时要读 `next(csv.reader(fh))` 当表头；写完立刻 `head -1` 数一遍列数。
 - **删列事故的恢复路径**（比重新补数据快得多）：`git show HEAD:factor-library/因子字典_候选.csv > /tmp/old.csv` 拿回上一版，按 name 对齐补列；注意 git 输出带 BOM，解析时先 `c.strip('\ufeff')`，否则首列键会变成 `\ufeffname`，`r["name"]` 直接 KeyError，写回时名称列还会变空。
-- **`--src-type` 必带**（`高校论文` / `券商研报`）：漏了该因子在站点「来源」筛选里落空（脚本兜底值「未标注」只是补救）。
+- 必须显式指定 `--src-type`（高校论文 / 券商研报），发现渠道不得覆盖原刊血缘。
 - **入库前先查自家资料**：`factor-lit/literature.json`（有存档全文就按全文判定）、`factor-library/因子字典*.csv`（已在字典标「已在字典」，不重复入库）。
 - **改库文件名/字段名要全域清扫**：`factor-library/` 下的文件被 9 个以上脚本（`build_factor_dictionary.py`、`build_factor_db_snapshot.py`、`audit_library.py`、`prepare_pages_bundle.py`、`add_dict_factors.py`、`apply_status_colors.py`、`render_lit_site.py` …）、`~/.hermes/cron/jobs.json` 的 prompt、以及 docs 引用；改名后跑一次 `grep -rn "<旧名>" scripts ~/.hermes/skills ~/.hermes/cron/jobs.json ~/Desktop/quant_research` 应为 0，然后重跑整条上线链 + 体检。漏一个引用的表现是构建脚本 `FileNotFoundError`，漏在 cron prompt 里则会静默跑挂。
 - **pandas 读空单元格会给 `nan`，别把它当链接写进字典**：`str(row.get("原文链接"))` 会把空值写成字面 `nan`，体检第 19 项于是报「因子引用 URL 不在来源库：nan」。取值一律过一个小函数（`"" if v is None else str(v).strip()`，且 `lower() in ("nan","none","")` 归空）。
@@ -208,6 +200,8 @@ python3 scripts/build_factor_dictionary.py && python3 scripts/render_factor_dict
 2. **数值必须从 PDF 逐行解析，不许手抄**：长表格手抄必错（同一张表里抄错一个 `21.18%`→`21.08%` 就会进库、进 evidence、进页面）。解析完逐值回校页面文本，失败为 0 才继续。
 3. **家族一次全取、窗口算不同因子、重叠写 note**：`turn_1m/3m/6m` 三条都要；与库里已有同构造不同口径的，在 `note` 里写明差异，不静默当新因子。
 
+> 「抽全」只对**有逐因子构造 + 结果列的真表**成立。只有因子名列表、或一句集体声称（「所有因子 ICIR 都在 X 以上」）的不算表——那种按 §3.5 交 0 条，别把名字拆成多条。「产量口径」推你多抽，不等于可以把线索当因子凑数。
+
 ## 5. 移出机制（留痕，不丢资料）
 
 已入库但不符合标准的条目，从**候选表**移出并写一行到 `factor-library/因子字典_移出记录.csv`：
@@ -223,9 +217,9 @@ python3 scripts/build_factor_dictionary.py && python3 scripts/render_factor_dict
 - [ ] 每条都能回答「怎么算」（有变量/窗口，不是口号）
 - [ ] 每条都有 IC/ICIR 或分层·多空结果；我们没登记数值的写「原文未登记 IC/ICIR」（**不要写「原文未披露」**——除非真的翻过原文确认没有，否则那是把我们没抄写成原文没有）
 - [ ] 方法论 / 框架 / 复现口径 / 择时轮动类**一条都没进**
-- [ ] 引文级核验过：`definition` / `result` 逐字落在声明的页上，`metric` 与 `value` 出现在 `result` 引文里，`sha256` 与原件一致（细则见 `references/quote-level-verification.md`；实跑 `scripts/verify_page_quotes.py`）
+- [ ] 统一程序核对原件及逐页引文，人工或模型逐项复核语义、样本、原始来源和期刊标记。
 - [ ] 历史条目带 `sample_start` / `sample_end`，且站点「历史起始」展示的是原文样本起点（不是 2020-01-02 这类面板起点）
-- [ ] `--audit` 输出「不合规条数: 0」
+- [ ] `--audit` 存量结构正常，新增试跑与正式回执、候选表回读一致。
 - [ ] 站点「来源」筛选里没有落空（`未标注`）条目
 - [ ] `python3 ~/Desktop/agentmatrix-research/scripts/audit_library.py` **20 项全绿**才发布：计数一致、唯一性、必填字段、证据与复现不混、分级合计、因子集合计、`link_status` 合计、无链接已标注、历史起始有来源、海外样本 market、**因子变化周期无未标注**（`cycle`/`cycle_bucket` 不得留「未标注」）、禁用词、来源库无垃圾标题、因子引用的每个 URL 都能在来源库找到。体检不通过先查数据，**不要为了让体检变绿去删行或改口径**。
 - [ ] 新增因子后同步两处：来源库（`sync_sources_to_lit.py` 会把新 URL 补进去）与站点页脚统计（读 `literature.json` 实时算，不写死）。

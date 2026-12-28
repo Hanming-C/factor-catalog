@@ -1,20 +1,18 @@
 # 证券公司因子方向 Skill 使用说明
 
-**使用说明与持续发现机制｜版本 1.3（2026-12-21 检索扩充）**
+**使用说明与持续发现机制｜2026-12-28 逐因子核验与来源标记**
 
 这份 Skill 用来从证券公司（券商）研报中持续发现材料，并把材料整理成可执行的研究方向建议——重点面向 A 股中低频因子与多因子研究。它规定"怎么找、怎么核验、怎么评估、怎么推荐"，不等于研报数据库，也不承诺穷尽所有券商报告。
 
 > **核心定位**：引导性为主。它不只是收集报告，而是按证据强度、A 股适配性、实现成本三个维度给候选方向打分排序，告诉你下一步该研究什么。
 
-> **现行口径（2026-12-14 起）**：合格研报提取出来的因子直接进「因子字典」——字典是多多益善的目录，**不走验证器、不打红黄绿、不等复现**。合格 = 能落到"具体因子构造 + 可核对的 IC/ICIR 或分层·多空结果"。
+> **统一收取口径**：文献合格不代表因子合格。按[因子收取标准](因子收取标准_独立skill.md)逐条核验构造、样本和对应结果；缺证待核，不写入字典，不用组合成绩或集体阈值代替单因子数值。入库不等于有效性验证。
 
 ---
 
-## 1. Skill 定位与分工
+## 1. 职责
 
-- **securities-factor-direction**：负责券商研报的持续发现、核验、方向评估与推荐。券商研报提供实务/行业证据与实现细节（公式、样本、调仓频率、成本），以及把合格研报的因子入库到因子字典。
-- **university-paper-discovery**：负责高校论文的检索与核验，提供理论与长样本证据。两者互补：研报给"怎么做"，论文给"为什么"。
-- **equity-factor-paper-monitor**：负责新增论文的分类与日报。主表（在用因子库）作为只读对照目标，检查候选方向是否重复或扩展已有条目。
+`securities-factor-direction` 负责检索、候选提取、追踪与日报；`factor-intake-standard` 统一执行因子收取；`factor-literature-library` 负责文献评分、归档、站点与发布。
 
 ## 2. 持续发现（默认模式）
 
@@ -62,28 +60,25 @@
 
 额外风险标记：**拥挤/衰减风险**（研报提到因子拥挤、容量限制或随时间衰减）；**方向冲突**（相反符号或分阶段结果——列出，不静默二选一）；**点时风险**（是否用最终财报而无公告日，即前视偏差）。
 
-## 5. 因子入库（现行口径：合格就入库，不走验证器）
+## 5. 候选提取与因子入库
 
-把本次从**合格研报**里提取的因子写成 JSON（字段与判准见 `scripts/add_dict_factors.py` 头部：`name` / `formula` / `source` 必填，`article_ok` 或 `ic` / `icir` 至少其一），然后：
+本渠道负责检索、获取原件、遍历正文与附录的全部构造及结果表、登记证据和出日报。先查本地来源库及字典。抽全是避免遗漏，不以篇数或新增数考核。对只列名字的周报追溯首篇定义报告；只差窗口也逐项登记，再按构造去重。
 
-```bash
-cd ~/Desktop/agentmatrix-research
-python3 scripts/add_dict_factors.py --in new_factors.json --dry-run --src-type 券商研报   # 先看拒绝明细
-python3 scripts/add_dict_factors.py --in new_factors.json --src-type 券商研报            # 正式入库
-# 上线链（顺序不能换）：
-python3 scripts/build_factor_dictionary.py && python3 scripts/render_factor_dictionary_print.py \
- && python3 scripts/build_factor_db_snapshot.py && python3 scripts/build_factor_dict_page.py \
- && python3 scripts/prepare_pages_bundle.py
-```
+每次加载 `factor-intake-standard` §3.5–4，按其契约使用 `~/Desktop/quant_research/scripts/add_dict_factors.py`，本渠道固定 `--src-type 券商研报`。文献评分和发布调用 `factor-literature-library`，不替代因子准入。原件不全、程序不可用或检查失败均不得降级到旧脚本、修改数值或直接写 CSV。允许零新增。日报分列合格写入、重复、待核、拒绝及原因，保留原始链接、原指标单位和【期刊来源·重点复核】标记。只将正式回读成功的记录计为新增。
 
-- **必带 `--src-type 券商研报`**：漏了会让因子在站点"来源"筛选里落空（脚本兜底值"未标注"只是补救）。
-- 入库只写 `factor-library/因子字典_候选.csv`；不要直改 `因子字典.csv`、也不要把因子硬编码进生成脚本。
-- 入库前先查自家资料：`factor-lit/literature.json`（含已存档全文 PDF）与 `factor-library/因子字典*.csv`；有全文按全文判定，已在字典里的标"已在字典"，不重复入库。
-- 日报末尾追加「本次入库」：新增因子名 + 来源 + 原文 IC/ICIR；无合格新增就写"本次无新增入库"+ 理由。
-- **两条硬门槛（2026-12-14 起，不满足就不入库）**：
-  1. **必须给可点开的原文链接**——看不到原文的条目不收；来源只放点开能看正文的链接，不拿"本库 CSV"当兜底。
-  2. **方法论 / 框架 / 复现筛选口径 / 因子轮动类不算因子**——除非给出可核对的 IC/ICIR 数值，否则留在文献库、不进因子字典。
-- 入库前跑一次 `python3 scripts/add_dict_factors.py --audit` 自查候选表（逐条回显缺什么）；确实不该收的（无公式、无出处、框架类）记进 `factor-library/因子字典_移出记录.csv`：日期 / 名称 / 来源 / 原文出处 / 理由 / 原公式字段。
+### 3.0 固定入口与来源登记（Phase 1，2026-12-28 核对）
+
+每次先检查以下入口，再沿团队、标题、期号回到原件。以下为导航，不是因子 link；HTTP 200 只代表当次入口可访问，不代表全文开放。逐次记时间、入口、实际落地链接、查询、状态、限制与原件链接。允许新公开渠道，核实后才列入固定清单。
+
+| 类别 | 固定入口 | 取证用途 |
+|---|---|---|
+| 券商官网 | [华泰证券](https://www.htsc.com.cn/) · [中信证券](https://www.citics.com/newsite/) | 核机构与团队；用 `site:crm.htsc.com.cn 单因子测试` 等定位机构公开 PDF，禁止拼造网址 |
+| 研报中心 | [东方财富](https://data.eastmoney.com/report/) · [新浪财经](https://stock.finance.sina.com.cn/stock/go.php/vReport_List/kind/lastest/index.phtml) | 从标题、机构、日期核到具体报告，区分转载日与发布日期；东方财富 PDF 分发域 pdf.dfcfw.com 不是券商官网 |
+| 商业研报平台 | [发现报告·金工量化](https://www.fxbaogao.com/category/18) · [未来智库](https://www.vzkoo.com/) · [萝卜投研](https://robo.datayes.com/) · [股票报告网](https://www.nxny.com/) | 只查公开部分，目录、节选、截图、转载和摘要不能冒充原件 |
+| 受限入口 | [慧博](https://www.hibor.com.cn/) · [西南证券](https://www.swsc.com.cn/) · [方正证券](https://www.foundersc.com/) | 本次依次为提示页、403、连接失败；每期复查，失败另记，不作零命中 |
+| 上市公司原始披露 | [巨潮资讯](https://www.cninfo.com.cn/) · [上交所](https://www.sse.com.cn/disclosure/listedinfo/announcement/) · [深交所](https://www.szse.cn/disclosure/listed/notice/index.html) | 按证券代码、报告期、公告日查财报及更正；保留当期可得版本，不能用最新修订回填历史 |
+
+**期刊专项**：逐篇查正文、表注、参考文献。券商采用期刊提出的构造或引用其测试结果，哪怕经商业平台发现，也按 `factor-intake-standard` 标【期刊来源·重点复核】，同时列出券商原件和原刊题名、作者、刊名、年份、DOI/原刊链接、引用位置、原市场和独立 A 股证据。仅一般背景引用不算。未追到原刊或口径冲突记待核，不能转成券商自研。日报必列“期刊来源重点复核”（含待核、重复、拒绝和零命中）；券商周月报另标【定期跟踪】，不是期刊论文。财务类另附公司公告链接和字段对照；量价类注明财报不适用。
 
 ## 6. 防止误用与边界
 
@@ -98,9 +93,9 @@ python3 scripts/build_factor_dictionary.py && python3 scripts/render_factor_dict
 
 Skill 本身不会自动运行，定时执行由 Hermes cron 负责。当前项目配置：**每周一北京时间 09:30** 扫描一次（券商研报），结果投递到 Desktop Inbox，并启用错过任务后的补跑。
 
-1. 写 `digests/<YYYY-MM-DD>-券商研报.md` 并用 `~/.hermes/skills/university-paper-discovery/scripts/render_digest.py` 产出同名 PDF。
+1. 用临时 Markdown 渲染 `digests/YYYY-MM-DD-券商研报.pdf`，仅归档 PDF。
 2. 在 `~/Desktop/quant_research` 提交 `digests/`（以及本次改动的 `factor-library/`、`site/`）。
-3. 跑 `python3 ~/Desktop/agentmatrix-research/scripts/prepare_pages_bundle.py` 并把发布包 `~/Desktop/factor-catalog` 推到 `Hanming-C/factor-catalog`（只推自己的仓库），使站点"每日扫描日报"出现当天两份；漏掉这一步日报只留在本地。
+3. 跑 `python3 ~/Desktop/quant_research/site/src/prepare_pages_bundle.py` 并把发布包 `~/Desktop/factor-catalog` 推到 `Hanming-C/factor-catalog`（只推自己的仓库），使站点"每日扫描日报"出现当天两份；漏掉这一步日报只留在本地。
 4. 日报"扫描完成时间"填**实际**完成时间（查 `~/.hermes/cron/executions.db`），不写预估值；发布或推送失败要在日报里写明失败环节与错误信息。
 
 ## 8. 可调整的项目参数
@@ -111,6 +106,6 @@ Skill 本身不会自动运行，定时执行由 Hermes cron 负责。当前项�
 
 ## 9. 参考来源
 
-- 本 Skill 关联：`university-paper-discovery`（高校论文检索核验）、`equity-factor-paper-monitor`（论文日报）、`grounded-citations`（引用与来源账本）。
+- 本 Skill 关联：`university-paper-discovery`（高校论文检索核验）、`factor-intake-standard`（因子准入）、`grounded-citations`（引用与来源账本）。
 
-**文件用途**：本 Markdown 是《证券公司因子方向 Skill 使用说明》的文本版（同内容 PDF 为 `证券公司因子方向Skill_使用说明.pdf`）；配套的 `securities-factor-direction_SKILL.md` 是可上传的实际 Skill 文件。三个文件都在 `~/Desktop/quant_research/skills/`，并随发布包上线到 `factor-catalog` 的 `skills/` 目录。
+**维护方式**：以本 Markdown 为准。保留的历史 PDF 只为兼容旧链接，不再自动生成。

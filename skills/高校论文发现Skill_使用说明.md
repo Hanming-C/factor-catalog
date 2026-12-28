@@ -1,19 +1,18 @@
 # 高校论文发现 Skill 使用说明
 
-**使用说明与 QS 排名优先级｜版本 1.4（2026-12-21 检索扩充）**
+**使用说明与 QS 排名优先级｜2026-12-28 逐因子核验与来源标记**
 
 这份 Skill 用来系统发现、核验和筛选与股票因子、股票收益预测、实证资产定价及 A 股相关的大学研究。它规定"怎么找、怎么核验、怎么记录"，不等于论文数据库，也不承诺穷尽所有高校论文。
 
 > **核心原则**：先判断论文与研究问题是否相关，再用学校排名安排深入阅读顺序。QS 排名是高校层面的优先级信号，不是单篇论文的质量分，也不能代替实证复现。
 
-> **现行口径（2026-12-14 起）**：合格文章提取出来的因子直接进「因子字典」——字典是多多益善的目录，**不走验证器、不打红黄绿、不等复现**。合格 = 能落到"具体因子构造 + 可核对的 IC/ICIR 或分层·多空结果"。
+> **统一收取口径**：文献合格不代表因子合格。按[因子收取标准](因子收取标准_独立skill.md)逐条核验构造、样本和对应结果；缺证待核，不写入字典，不用组合成绩或集体阈值代替单因子数值。入库不等于有效性验证。
 
 ---
 
-## 1. Skill 与每周扫描任务的分工
+## 1. 职责
 
-- **university-paper-discovery**：负责检索边界、双语检索词、来源层级、学校与论文信息核验、QS 排名标注、版本去重、检索覆盖说明，以及把合格文章的因子入库到因子字典。
-- **equity-factor-paper-monitor**：负责新增论文的相关度分类、摘要、因子候选信息提取和中文日报格式。定时任务按这两个 Skill 的顺序工作；主表（在用因子库）作为只读参考，不会被自动改写。
+`university-paper-discovery` 负责检索、候选提取、追踪与日报；`factor-intake-standard` 统一执行因子收取；`factor-literature-library` 负责文献评分、归档、站点与发布。
 
 ## 2. 检索流程
 
@@ -57,28 +56,13 @@ Skill 查询最新官方 QS World University Rankings（QS WUR），不把固定
 - **研究**：市场/样本期、摘要或全文证据等级、因子原式/标准化解释、字段与频率、点时可用规则、评估方法、结果与限制。
 - **覆盖**：检索日期、范围假设、来源层级、关键词族、访问失败、未获取全文的来源。
 
-## 5. 因子入库（现行口径：合格就入库，不走验证器）
+## 5. 候选提取与因子入库
 
-把本次从**合格文章**里提取的因子写成 JSON（字段与判准见 `scripts/add_dict_factors.py` 头部：`name` / `formula` / `source` 必填，`article_ok` 或 `ic` / `icir` 至少其一），然后：
+本渠道负责检索、获取原件、遍历正文与附录的全部构造及结果表、登记证据和出日报。先查本地来源库及字典。抽全是避免遗漏，不以篇数或新增数考核。对只列名字的周报追溯首篇定义报告；只差窗口也逐项登记，再按构造去重。
 
-```bash
-cd ~/Desktop/agentmatrix-research
-python3 scripts/add_dict_factors.py --in new_factors.json --dry-run --src-type 高校论文   # 先看拒绝明细
-python3 scripts/add_dict_factors.py --in new_factors.json --src-type 高校论文            # 正式入库
-# 再跑上线链（顺序不能换）：
-python3 scripts/build_factor_dictionary.py && python3 scripts/render_factor_dictionary_print.py \
- && python3 scripts/build_factor_db_snapshot.py && python3 scripts/build_factor_dict_page.py \
- && python3 scripts/prepare_pages_bundle.py
-```
+每次加载 `factor-intake-standard` §3.5–4，按其契约使用 `~/Desktop/quant_research/scripts/add_dict_factors.py`，本渠道固定 `--src-type 高校论文`。文献评分和发布调用 `factor-literature-library`，不替代因子准入。原件不全、程序不可用或检查失败均不得降级到旧脚本、修改数值或直接写 CSV。允许零新增。日报分列合格写入、重复、待核、拒绝及原因，保留原始链接、原指标单位和【期刊来源·重点复核】标记。只将正式回读成功的记录计为新增。
 
-- **必带 `--src-type 高校论文`**：漏了会让因子在站点"来源"筛选里落空（脚本兜底值"未标注"只是补救）。
-- 入库只写 `factor-library/因子字典_候选.csv`；不要直改 `因子字典.csv`、也不要把因子硬编码进生成脚本（那是生成物，下次重建会冲掉）。
-- 日报末尾追加「本次入库」：新增因子名 + 来源 + 原文 IC/ICIR；没有合格新增就写"本次无新增入库"+ 理由。
-- 入库前先查自家资料：`factor-lit/literature.json`（含已存档全文 PDF）与 `factor-library/因子字典*.csv`；有全文按全文判定，已在字典里的标"已在字典"，不重复入库。
-- **两条硬门槛（2026-12-14 起，不满足就不入库）**：
-  1. **必须给可点开的原文链接**——看不到原文的条目不收；来源只放点开能看正文的链接，不拿"本库 CSV"当兜底。
-  2. **方法论 / 框架 / 复现筛选口径 / 因子轮动类不算因子**——除非给出可核对的 IC/ICIR 数值，否则留在文献库、不进因子字典。
-- 入库前跑一次 `python3 scripts/add_dict_factors.py --audit` 自查候选表（逐条回显缺什么）；确实不该收的（无公式、无出处、框架类）记进 `factor-library/因子字典_移出记录.csv`：日期 / 名称 / 来源 / 原文出处 / 理由 / 原公式字段。
+核对期刊、工作论文与预印本版本的对应关系。期刊来源必须注明原刊、DOI 或原刊链接、原始市场、样本与 A 股证据。
 
 ## 6. 每周扫描、归档与发布
 
@@ -88,7 +72,7 @@ Skill 本身不会自动运行，定时执行由 Hermes cron 负责。当前项�
 - **来源日志**：逐条记录来源、关键词、窗口和结果；临时超时或服务器错误尽量重试一次或改用备用官方/索引源。
 - **完成状态**：只有计划内的来源层级和关键词族都尝试并记录后才标记"完成"；关键来源失败时标记"部分完成"并列出失败源，不把覆盖水位误标为完整。
 - **无新增也报告**：即使没有新论文，也发送一行状态：完成/部分完成｜窗口｜新增数｜失败来源。
-- **归档与发布（每期必做）**：写 `digests/<YYYY-MM-DD>-高校论文.md` 并用 `render_digest.py` 产出同名 PDF；在 `~/Desktop/quant_research` 提交 `digests`；跑 `prepare_pages_bundle.py` 并推发布包到 `Hanming-C/factor-catalog`，使站点"每日扫描日报"出现当天两份。
+- **归档与发布（每期必做）**：用临时 Markdown 渲染 `digests/YYYY-MM-DD-高校论文.pdf`，仅归档 PDF；在 `~/Desktop/quant_research` 提交 `digests`；跑 `prepare_pages_bundle.py` 并推发布包到 `Hanming-C/factor-catalog`，使站点"每日扫描日报"出现当天两份。
 - **"扫描完成时间"填当天实际完成时间**（查 `~/.hermes/cron/executions.db` 里本次任务的 `finished_at`），不写预估值；发布或推送失败要在日报里写明失败环节。
 
 > "每周扫描"意味着更新在下次计划运行时呈现，而不是论文发布瞬间。出版社、机构库和元数据索引收录存在延迟，网络或调度器故障也可能推迟投递；不要承诺零延迟或永不中断。
@@ -104,4 +88,4 @@ Skill 本身不会自动运行，定时执行由 Hermes cron 负责。当前项�
 - [11] QS World University Rankings 官方榜单：https://www.topuniversities.com/qs-top-uni-wur
 - [12] QS World University Rankings 官方方法说明：https://www.topuniversities.com/world-university-rankings/methodology
 
-**文件用途**：本 Markdown 是《高校论文发现 Skill 使用说明》的文本版（同内容 PDF 为 `高校论文发现Skill_使用说明.pdf`）；配套的 `university-paper-discovery_SKILL.md` 是可上传的实际 Skill 文件。三个文件都在 `~/Desktop/quant_research/skills/`，并随发布包上线到 `factor-catalog` 的 `skills/` 目录。
+**维护方式**：以本 Markdown 为准。保留的历史 PDF 只为兼容旧链接，不再自动生成。
