@@ -10,9 +10,9 @@
 
 **2026-12-29 字典快照：1,144 条记录**（核心清单 48 条、候选表 1,096 条）。这不是有效因子数量。最新规模以[全量字典](factor-db/data/dictionary.csv)为准，文献和计算报告各有独立的统计日期。
 
-[查询因子](https://hanming-c.github.io/factor-catalog/) → [核对原文](https://hanming-c.github.io/factor-lit/) → [查看算子口径](https://hanming-c.github.io/factor-catalog/operators/) → [原生格式对照（12 月 28 日快照）](https://hanming-c.github.io/factor-catalog/agentmatrix/)
+[查询因子](https://hanming-c.github.io/factor-catalog/) → [核对原文](https://hanming-c.github.io/factor-lit/)
 
-对照页用于检查格式和计算路径，不是因子收益或有效性证明。字段来源和数据授权信息不在公开仓库维护。
+公开版保留因子定义、原始公式与来源，不提供算子实现、编译产物或内部报告。字段来源和数据授权信息不在公开仓库维护。
 
 | 想看什么 | 入口 |
 |---|---|
