@@ -14,6 +14,7 @@
 | 找论文、研报 | [高校扫描](skills/university-paper-discovery_SKILL.md) · [券商扫描和固定渠道](skills/securities-factor-direction_SKILL.md) |
 | 判断因子能否收取 | [唯一入库标准](skills/因子收取标准_独立skill.md) §3.5–4，逐因子核验，文章级结果不能放行 |
 | 看扫描结果 | [扫描日报](digests/) · [来源与原文](https://hanming-c.github.io/factor-lit/) |
+| 多 agent 分工 | [来源发现员 + 来源审查员](agents/README.md)（一个只登记、一个只判定，标准只有一份） |
 
 本地项目的 `工作资料/` 按用途归类：编译与审计、数据需求、算子与公式、方案与评估、分享与培训、参考资料、交付包。历史文件在 `_archive/桌面整理/`，移动清单可反查原位置。两者不随站点发布。`pipeline_state.json` 是自动任务状态，勿移。Skill 正文和说明以 Markdown 为准，旧 PDF 只用于兼容，不再默认配套生成。
 

@@ -47,7 +47,7 @@ CORE = [
 ]
 
 # 直接整目录复制的部分（源目录 → 发布目录，同名）
-DIRS = ("digests", "skills", "factor-library", "docs")
+DIRS = ("digests", "skills", "factor-library", "docs", "agents")
 # 站点源码里需要打进发布包的子目录：本地下级目录 → 发布路径
 # 只把数据目录打进 /factor-db/data/（页面本身现在发布为仓库根 index.html）
 SITE_DIRS = {"site/factor-db/data": "factor-db/data", "site/src": "src"}
@@ -86,6 +86,15 @@ def main() -> None:
                 continue   # 日报只发 PDF，md 是渲染中间件
             shutil.copy2(f, dst_dir / f.name)
             copied.append(f"{d}/{f.name}")
+
+        # 子目录整棵带上（例如 agents/examples/）
+        for sub in sorted(p for p in src_dir.iterdir() if p.is_dir()):
+            if sub.name.startswith((".", "_")) or sub.name == "__pycache__":
+                continue   # _archive 这类历史目录不发（保持仓库精简）
+            shutil.copytree(sub, dst_dir / sub.name, dirs_exist_ok=True)
+            for f in sorted((dst_dir / sub.name).rglob("*")):
+                if f.is_file():
+                    copied.append(str(f.relative_to(PUB)))
 
     for src_rel, dst_rel in SITE_DIRS.items():
         src_dir = QR / src_rel
