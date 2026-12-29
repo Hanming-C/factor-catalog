@@ -1,0 +1,8 @@
+# Private research outputs must not be staged on the public site.
+/operators/
+/agentmatrix/
+**/native_report.json
+**/operator_parity.json
+**/operator_audit.json
+**/factor.py
+**/test_factor.py
