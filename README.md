@@ -8,6 +8,12 @@
 
 ## 从这里开始
 
+**2026-12-29 字典快照：1,144 条记录**（核心清单 48 条、候选表 1,096 条）。这不是有效因子数量。最新规模以[全量字典](factor-db/data/dictionary.csv)为准，文献和计算报告各有独立的统计日期。
+
+[查询因子](https://hanming-c.github.io/factor-catalog/) → [核对原文](https://hanming-c.github.io/factor-lit/) → [查看算子口径](https://hanming-c.github.io/factor-catalog/operators/) → [原生格式对照（12 月 28 日快照）](https://hanming-c.github.io/factor-catalog/agentmatrix/)
+
+对照页用于检查格式和计算路径，不是因子收益或有效性证明。字段来源和数据授权信息不在公开仓库维护。
+
 | 想看什么 | 入口 |
 |---|---|
 | 因子数据 | [因子字典](factor-library/因子字典.csv) · [核心因子](factor-library/核心因子清单.csv) |
@@ -141,6 +147,8 @@
 
 ---
 
+> 以下至第六节的统计沿用 2026-12-22 快照，不代表当前规模。
+
 ## 三、中低频的判定口径
 
 | 判定 | 条件 | 本库数量 |
@@ -256,7 +264,6 @@ factor-catalog/
 |---|---|---|
 | 高校因子论文扫描 | 每周一 09:00 | `digests/YYYY-MM-DD-高校论文.pdf` |
 | 券商研报因子方向 | 每周一 09:30 | `digests/YYYY-MM-DD-券商研报.pdf` |
-| 四处一致性检查 | 每日 09:00 | 本机 / 桌面 / GitHub / wolai 差异 + 来源库同步 + 库体检 |
 
 ### 7.3 抓取来源（都可点开核对）
 
@@ -265,7 +272,7 @@ factor-catalog/
 - **线索清单**：Open Source Asset Pricing（OSAP，openassetpricing.com）——它把 200 多篇已发表异象的构造、代码、数据整理成一份目录，**样本是美股**。我们只用它回答「这个想法有没有人研究过、原论文是哪篇」，不用它的任何数字；要入库某个因子，必须回到那篇原论文核对构造，再在 A 股数据上另行计算，并按第二节标 `market`。
 - 因子集：Qlib、聚宽、通达信公式、Barra 文档。
 
-配套**「A股因子来源库」**（原文献库）：<https://hanming-c.github.io/factor-lit/> —— 收录因子库引用的全部来源（**97 条**：原文 PDF 64 份 + 仅链接/平台定义 33 条），由 `src/sync_sources.py` 从因子字典自动同步，页面标注每条的链接状态与被多少条因子引用。**因子引用的每个 URL 都必须能在来源库里找到对应条目**（`audit_library.py` 会卡这一条，arXiv / DOI / SSRN / 存档 PDF 四种写法都做归一）。
+配套**「A股因子来源库」**（原文献库）：<https://hanming-c.github.io/factor-lit/> —— 来源清单与存档数量以[来源库登记表](https://github.com/Hanming-C/factor-lit/blob/main/literature.json)为准。由 `src/sync_sources.py` 从因子字典自动同步，页面标注每条的链接状态与被多少条因子引用。**因子引用的每个 URL 都必须能在来源库里找到对应条目**（`audit_library.py` 会卡这一条，arXiv / DOI / SSRN / 存档 PDF 四种写法都做归一）。
 
 入口与优先级详见 `docs/因子来源地图.md`。
 
@@ -277,7 +284,7 @@ python3 ~/Desktop/agentmatrix-research/scripts/audit_library.py --json 报告.js
 ```
 
 检查项：计数一致（字典 = 站点 = 主表 + 候选）、`factor_id` / 名称唯一、必填字段非空、证据状态与复现状态不混、A/B/C + 待观察合计、因子集 13 个、`link_status` 合计、无链接条目已标注、`history_start` 都有来源、海外样本 `market` 已标、禁用词 0 命中、因子引用的 URL 全部能在来源库找到。
-当前状态：**19 / 19 通过**（2026-12-22）。报告落在 `digests/2026-12-22-库体检报告.json`。
+历史体检：**19 / 19 通过**（2026-12-22）。报告落在 `digests/2026-12-22-库体检报告.json`。
 
 ---
 
