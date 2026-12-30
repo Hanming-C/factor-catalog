@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-28T10:02:38+08:00",
+ "generated_at": "2026-12-29T11:07:19+08:00",
  "mode": "static-snapshot",
  "note": "自有因子字典快照：收录口径为「多多益善」，只要文献/研报给出因子定义与 IC / IR 值即可入库，不走验证器，因此不输出三色/门禁/分级字段；字段为自有一套（因子 ID / 名称 / 大类·子类 / 数据来源 / 频率·覆盖 / 样本起始 / 定义 / 公式 / 逻辑 / 应用 / 注意 / 来源与原文链接），分类按因子变化周期。",
  "stats": {
-  "total_factors": 1144,
+  "total_factors": 1145,
   "by_source": {
    "券商研报": 270,
-   "高校论文": 113,
+   "高校论文": 114,
    "因子集": 694,
    "库内既有": 19,
    "核心因子清单": 48
   },
   "by_category": {
-   "量价": 871,
+   "量价": 872,
    "基本面": 26,
    "机器学习": 41,
    "风险与风格": 150,
@@ -261,7 +261,7 @@
    "link_status": "可打开（网页实测）",
    "link_note": "",
    "factor_set": "西南证券 因子选股系列",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:可解释ML因子（XGBoost+SHAP 分解，A股）",
@@ -4649,7 +4649,7 @@
    "link_status": "可打开（网页实测）",
    "link_note": "",
    "factor_set": "西南证券 因子选股系列",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:股票关联中心性因子 Katz",
@@ -4707,7 +4707,7 @@
    "link_status": "可打开（网页实测）",
    "link_note": "",
    "factor_set": "西南证券 因子选股系列",
-   "is_new": true
+   "is_new": false
   },
   {
    "factor_id": "HM:行业盈利质量因子 ROE_TTM 环比增量",
@@ -67045,6 +67045,63 @@
    "link_note": "来源编号已对应文献库 PDF",
    "factor_set": "本库复现（按文献口径）",
    "is_new": false
+  },
+  {
+   "factor_id": "HM:RSI 相对强弱指标（NYSE 市场中性多因子 · 高校论文）",
+   "name_cn": "RSI 相对强弱指标（NYSE 市场中性多因子 · 高校论文）",
+   "name_en": "",
+   "category": "量价",
+   "subcategory": "超买超卖",
+   "freq_class": "中低频",
+   "freq_reason": "日频行情或财务字段，日/周/月调仓",
+   "data_source": "日频行情：复权收盘价（NYSE），逐日算涨跌幅，对涨/跌幅做 n 期均值",
+   "frequency": "",
+   "coverage": "美股 NYSE（训练 2000–2010 / 验证 2011–2015 / 测试 2016–2024，不当 A 股证据）（未实测）",
+   "market": "美股 NYSE（训练 2000–2010 / 验证 2011–2015 / 测试 2016–2024，不当 A 股证据）",
+   "history_start": "",
+   "history_basis": "",
+   "evidence_status": "公开定义（无原文 IC）",
+   "repro_status": "",
+   "definition": "",
+   "calc_logic": "RSI = 100 − 100/(1 + RS)，其中 RS = n 期平均涨幅 / n 期平均跌幅（原文 §2.2，式 100/(1+RS) 为分式排版）",
+   "formula_expr": "RSI = 100 − 100/(1 + RS)，其中 RS = n 期平均涨幅 / n 期平均跌幅（原文 §2.2，式 100/(1+RS) 为分式排版）",
+   "formula_latex": "",
+   "formula_impl": "RSI = 100 − 100/(1 + RS)，其中 RS = n 期平均涨幅 / n 期平均跌幅（原文 §2.2，式 100/(1+RS) 为分式排版）",
+   "calc_expr": "",
+   "formula_note": "",
+   "logic_notes": "ICIR 口径：原文未披露因子级 IC/ICIR（仅组合层 Table 2/3 的 Sharpe / beta / 最大回撤）",
+   "application": "",
+   "cautions": "",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "量价字段日频更新；周/月调仓",
+   "trust_tier": "未评级",
+   "trust_evidence": [
+    "多多益善收录（未走验证器）"
+   ],
+   "priority": "低",
+   "next_step": "边界条件：原文明写 n periods 但未给 n 默认值，n=14 为任务卡指定（业界通行默认）；涨幅/跌幅取正值均值，故 0≤RSI≤100（原文：越高越超买、越低越超卖）；§2.3 列为 11 个入选因子之一；同库另有 6/12/14/24 日通达信版 RSI，出处不同未合并",
+   "metrics": {
+    "icir_basis": "原文未披露因子级 IC/ICIR（仅组合层 Table 2/3 的 Sharpe / beta / 最大回撤）",
+    "evidence": "全文（arXiv:2412.12350 PDF，第3页 §2.2 公式逐字核对）"
+   },
+   "source_refs": [
+    "Gkolemis / Lee / Roudani（Columbia University）2024-12-16 arXiv:2412.12350《A multi-factor market-neutral investment strategy for New York Stock Exchange equities》",
+    "https://arxiv.org/pdf/2412.12350"
+   ],
+   "source_links": [
+    {
+     "kind": "原文",
+     "label": "原文链接 · 可打开（PDF 实测）",
+     "url": "https://arxiv.org/pdf/2412.12350"
+    }
+   ],
+   "added_at": "2026-12-29",
+   "src_type": "高校论文",
+   "link_status": "可打开（PDF 实测）",
+   "link_note": "http 200，711,686 bytes，pdftotext 抽取 531 行",
+   "factor_set": "单篇研报/论文",
+   "is_new": true
   }
  ],
  "dictionary": [
@@ -104798,6 +104855,39 @@
    "factor_set": "本库复现（按文献口径）",
    "link_status": "可打开（文献库存档）",
    "link_original": "https://doi.org/10.1111/j.1540-6261.2006.00836.x",
+   "link_archive": ""
+  },
+  {
+   "factor_id": "HM:RSI 相对强弱指标（NYSE 市场中性多因子 · 高校论文）",
+   "name_cn": "RSI 相对强弱指标（NYSE 市场中性多因子 · 高校论文）",
+   "name_en": "",
+   "category": "量价",
+   "subcategory": "超买超卖",
+   "data_source": "日频行情：复权收盘价（NYSE），逐日算涨跌幅，对涨/跌幅做 n 期均值",
+   "frequency": "",
+   "coverage": "美股 NYSE（训练 2000–2010 / 验证 2011–2015 / 测试 2016–2024，不当 A 股证据）（未实测）",
+   "history_start": "",
+   "history_basis": "",
+   "market": "美股 NYSE（训练 2000–2010 / 验证 2011–2015 / 测试 2016–2024，不当 A 股证据）",
+   "evidence_status": "公开定义（无原文 IC）",
+   "repro_status": "",
+   "definition": "",
+   "formula_expr": "RSI = 100 − 100/(1 + RS)，其中 RS = n 期平均涨幅 / n 期平均跌幅（原文 §2.2，式 100/(1+RS) 为分式排版）",
+   "formula_latex": "",
+   "formula_impl": "RSI = 100 − 100/(1 + RS)，其中 RS = n 期平均涨幅 / n 期平均跌幅（原文 §2.2，式 100/(1+RS) 为分式排版）",
+   "calc_expr": "",
+   "application": "",
+   "cautions": "",
+   "cycle": "日频",
+   "cycle_bucket": "快变（日频）",
+   "frequency_raw": "量价字段日频更新；周/月调仓",
+   "trust_tier": "未评级",
+   "priority": "低",
+   "freq_class": "中低频",
+   "freq_reason": "日频行情或财务字段，日/周/月调仓",
+   "factor_set": "单篇研报/论文",
+   "link_status": "可打开（PDF 实测）",
+   "link_original": "https://arxiv.org/pdf/2412.12350",
    "link_archive": ""
   }
  ]
